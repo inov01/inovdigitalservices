@@ -69,6 +69,10 @@ export interface LeadItem {
   tier?: string
   qty: number
   price: number
+  /** What the service consists of (shown in the proforma description block). */
+  desc?: string
+  /** What the service is useful for. */
+  use?: string
 }
 export interface Lead {
   id: string

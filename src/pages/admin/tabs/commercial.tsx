@@ -23,6 +23,8 @@ import { useSessionTimeout, ADMIN_SESSION_POLICY } from "../../../hooks/useSessi
 import { supabase } from "../../../lib/supabaseClient"
 import { adminApi, api, type Lead, type LeadItem, type Subscriber, type SiteSettings, type PaymentConfig, type Campaign, type AdminService, type AdminWork, type AdminAlbum, type AdminBlog, type AssistantMessage, type Testimonial, type Formation, type Collaborateur, type Eventualite, type EventualiteInput } from "../../../lib/api"
 import { useSettings } from "../../../context/AppSettings"
+import { downloadHtmlDocument, type DocumentDownloadFormat } from "../../../lib/downloadHtmlDocument"
+import { describeCatalogService, describeCustomService } from "../../../lib/serviceDescriptions"
 import logoDark from "../../../imports/logo_pour_fond_noir.webp"
 import logoLight from "../../../imports/logo.webp"
 import { SITE_URL, EMAIL_LOGO_DARK, NL_LANGS, NL_INTRO, STATUSES, STATUS_LABEL, STATUS_COLOR, PAY_STATUS_LABEL, SORT_LABEL, TIER_FR, shell, card, btn, btnPrimary, input, STYLE, sectionTitle, smallLabel, Stat, Toolbar, Chip, matchLead, sortLeads, downloadCsv, withLocalAmounts, esc, fmtMoney, receiptNo, localMultiplier, svcLineAmount, firstName, replyGreeting, amountLabel, mailtoReply, waReply, waServiceReply, buildReceiptHtml, printReceipt, buildProformaHtml, buildDeliveryHtml, printDoc, ListSkeleton, Field, BriefAttachments, EditField, ProcedureCard, Empty, buildNewsletterHtml, AdminStyle, type SortKey, type SvcLine, type NlArticle } from "../shared"
@@ -291,6 +293,7 @@ function PaymentsTab({ leads, loading, onChange }: { leads: Lead[]; loading: boo
   const [sort, setSort] = useState<SortKey>("recent")
   const [copied, setCopied] = useState<string | null>(null)
   const [sendingId, setSendingId] = useState<string | null>(null)
+  const [docBusy, setDocBusy] = useState<string | null>(null)
   const [notice, setNotice] = useState<{ id: string; ok: boolean; text: string } | null>(null)
 
   const view = useMemo(() => {
@@ -302,6 +305,19 @@ function PaymentsTab({ leads, loading, onChange }: { leads: Lead[]; loading: boo
   function flash(id: string, ok: boolean, text: string) {
     setNotice({ id, ok, text })
     setTimeout(() => setNotice((n) => (n && n.id === id ? null : n)), 6000)
+  }
+
+  async function downloadReceipt(l: Lead, format: DocumentDownloadFormat) {
+    const key = `${l.id}:${format}`
+    setDocBusy(key)
+    try {
+      await downloadHtmlDocument(buildReceiptHtml(l), format)
+      flash(l.id, true, `Reçu ${format.toUpperCase()} téléchargé.`)
+    } catch {
+      flash(l.id, false, `Impossible de générer le ${format.toUpperCase()}. Réessayez.`)
+    } finally {
+      setDocBusy(null)
+    }
   }
 
   async function setStatus(id: string, status: Lead["status"]) {
@@ -481,7 +497,13 @@ function PaymentsTab({ leads, loading, onChange }: { leads: Lead[]; loading: boo
                         </a>
                       )}
                       <button onClick={() => printReceipt(l)} style={{ ...btn, padding: "5px 11px", fontSize: 12.5 }}>
-                        <Receipt size={13} /> Aperçu / PDF
+                        <Eye size={13} /> Aperçu
+                      </button>
+                      <button onClick={() => downloadReceipt(l, "pdf")} disabled={docBusy !== null} style={{ ...btn, padding: "5px 11px", fontSize: 12.5, opacity: docBusy && docBusy !== `${l.id}:pdf` ? 0.55 : 1 }}>
+                        {docBusy === `${l.id}:pdf` ? <Loader2 size={13} className="spin" /> : <Download size={13} />} PDF
+                      </button>
+                      <button onClick={() => downloadReceipt(l, "png")} disabled={docBusy !== null} style={{ ...btn, padding: "5px 11px", fontSize: 12.5, opacity: docBusy && docBusy !== `${l.id}:png` ? 0.55 : 1 }}>
+                        {docBusy === `${l.id}:png` ? <Loader2 size={13} className="spin" /> : <ImageIcon size={13} />} PNG
                       </button>
                       <button onClick={() => sendReceipt(l)} disabled={sendingId === l.id || !l.email}
                         style={{ ...btnPrimary, padding: "5px 11px", fontSize: 12.5, opacity: sendingId === l.id || !l.email ? 0.6 : 1 }}>
@@ -607,7 +629,9 @@ const FMT_TYPE: Record<NonNullable<Formation["type"]>, string> = { cours: "Cours
 const TYPE_COLOR: Record<NonNullable<Formation["type"]>, string> = { cours: "#1D4ED8", live: "#DC2626", conference: "#7C3AED", replay: "#059669" }
 
 
-type DocLine = { sid: number; tier: TierKey; qty: number }
+// A line is either a catalogue service (sid > 0, with a formula) or a custom service
+// typed by hand (custom set): name, unit price in USD and an optional description.
+type DocLine = { sid: number; tier: TierKey; qty: number; custom?: { name: string; price: string; desc: string } }
 
 function DocumentsTab({ leads, onChange }: { leads: Lead[]; onChange: () => void }) {
   const [overrides, setOverrides] = useState<Record<string, number>>({})
@@ -621,8 +645,10 @@ function DocumentsTab({ leads, onChange }: { leads: Lead[]; onChange: () => void
   const [payMethod, setPayMethod] = useState("MonCash")
   const [reference, setReference] = useState("")
   const [deliveryRef, setDeliveryRef] = useState("")
-  const [busy, setBusy] = useState<"" | "dl" | "send">("")
+  const [busy, setBusy] = useState<"" | "pdf" | "png" | "send">("")
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
+  // Proforma only: add an automatic "what it is / what it is for" text per service.
+  const [withDesc, setWithDesc] = useState(true)
 
   useEffect(() => {
     adminApi.getSettings().then((r) => setOverrides(r.settings.pricing ?? {})).catch(() => {})
@@ -632,12 +658,21 @@ function DocumentsTab({ leads, onChange }: { leads: Lead[]; onChange: () => void
   const basePrice = (s: PricingService) => (typeof overrides[s.id] === "number" ? overrides[s.id] : s.price)
   const selectable = pricingServices.filter((s) => !s.quoteOnly && basePrice(s) > 0)
 
+  const showDesc = docType === "proforma" && withDesc
   const items: LeadItem[] = lines
-    .filter((li) => li.qty > 0 && svc(li.sid))
+    .filter((li) => li.qty > 0 && (li.custom ? li.custom.name.trim() !== "" : svc(li.sid)))
     .map((li) => {
+      if (li.custom) {
+        const name = li.custom.name.trim()
+        const auto = describeCustomService(name)
+        const manual = li.custom.desc.trim()
+        const price = Math.max(0, parseFloat(li.custom.price.replace(",", ".")) || 0)
+        return { name, tier: "", qty: li.qty, price, ...(showDesc ? { desc: manual || auto.desc, use: auto.use } : {}) }
+      }
       const s = svc(li.sid)!
       const price = tierValues({ ...s, price: basePrice(s) }, li.tier).price
-      return { name: s.name, tier: TIER_FR[li.tier], qty: li.qty, price }
+      const blurb = describeCatalogService(s)
+      return { name: s.name, tier: TIER_FR[li.tier], qty: li.qty, price, ...(showDesc ? { desc: blurb.desc, use: blurb.use } : {}) }
     })
 
   const total = items.reduce((sum, it) => sum + it.price * it.qty, 0)
@@ -682,14 +717,30 @@ function DocumentsTab({ leads, onChange }: { leads: Lead[]; onChange: () => void
   const canGenerate = name.trim() !== "" && items.length > 0
   const canSend = canGenerate && /\S+@\S+\.\S+/.test(email)
 
-  function download() {
-    if (!canGenerate) return
-    setBusy("dl")
+  function documentHtml(): string {
     const l = buildLead()
-    if (docType === "proforma") printDoc(buildProformaHtml(l))
-    else if (docType === "receipt") printReceipt(l)
-    else printDoc(buildDeliveryHtml(l))
-    setBusy("")
+    if (docType === "proforma") return buildProformaHtml(l)
+    if (docType === "receipt") return buildReceiptHtml(l)
+    return buildDeliveryHtml(l)
+  }
+
+  async function download(format: DocumentDownloadFormat) {
+    if (!canGenerate) return
+    setBusy(format)
+    setMsg(null)
+    try {
+      await downloadHtmlDocument(documentHtml(), format)
+      setMsg({ ok: true, text: `${format.toUpperCase()} téléchargé.` })
+    } catch {
+      setMsg({ ok: false, text: `Impossible de générer le ${format.toUpperCase()}. Réessayez.` })
+    } finally {
+      setBusy("")
+    }
+  }
+
+  function preview() {
+    if (!canGenerate) return
+    printDoc(documentHtml())
   }
 
   async function send() {
@@ -742,7 +793,7 @@ function DocumentsTab({ leads, onChange }: { leads: Lead[]; onChange: () => void
         <div>
           <h2 style={{ margin: 0, fontSize: 18, fontWeight: 800, fontFamily: "var(--font-space), sans-serif" }}>Générer un document</h2>
           <p style={{ margin: "6px 0 0", fontSize: 13.5, color: "var(--ds-text-muted)", lineHeight: 1.5 }}>
-            Composez une proforma ou un reçu à partir des services et formules, puis téléchargez-le ou envoyez-le au client.
+            Composez une proforma, un reçu ou une fiche de livraison, puis téléchargez-la directement en PDF ou PNG, ou envoyez-la au client.
           </p>
         </div>
 
@@ -750,7 +801,7 @@ function DocumentsTab({ leads, onChange }: { leads: Lead[]; onChange: () => void
         <div style={{ display: "flex", gap: 8 }}>
           <button style={seg(docType === "proforma")} onClick={() => setDocType("proforma")}><FileText size={15} style={{ verticalAlign: "-2px", marginRight: 6 }} />Proforma</button>
           <button style={seg(docType === "receipt")} onClick={() => setDocType("receipt")}><Receipt size={15} style={{ verticalAlign: "-2px", marginRight: 6 }} />Reçu</button>
-          <button style={seg(docType === "delivery")} onClick={() => setDocType("delivery")}><Send size={15} style={{ verticalAlign: "-2px", marginRight: 6 }} />Livraison</button>
+          <button style={seg(docType === "delivery")} onClick={() => setDocType("delivery")}><Send size={15} style={{ verticalAlign: "-2px", marginRight: 6 }} />Fiche de livraison</button>
         </div>
 
         {/* Client */}
@@ -778,7 +829,32 @@ function DocumentsTab({ leads, onChange }: { leads: Lead[]; onChange: () => void
         <div>
           <span style={lbl}>Services</span>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {lines.map((li, i) => (
+            {lines.map((li, i) => li.custom ? (
+              <div key={i} style={{ display: "grid", gap: 8, padding: 12, borderRadius: "var(--r-md)", border: "1.5px dashed var(--ds-border-strong, var(--ds-border))", background: "var(--ds-bg-sec)" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 110px 66px 32px", gap: 8, alignItems: "center" }}>
+                  <input style={{ ...input, padding: "9px 12px" }} placeholder="Nom du service (hors catalogue)" value={li.custom.name}
+                    onChange={(e) => setLines((p) => p.map((x, j) => j === i && x.custom ? { ...x, custom: { ...x.custom, name: e.target.value } } : x))} />
+                  <input style={{ ...input, padding: "9px 10px", textAlign: "right" }} inputMode="decimal" placeholder="Prix $US" aria-label="Prix unitaire en dollars US" value={li.custom.price}
+                    onChange={(e) => setLines((p) => p.map((x, j) => j === i && x.custom ? { ...x, custom: { ...x.custom, price: e.target.value } } : x))} />
+                  <input type="number" min={1} style={{ ...input, padding: "9px 10px", textAlign: "center" }} aria-label="Quantité" value={li.qty}
+                    onChange={(e) => setLines((p) => p.map((x, j) => j === i ? { ...x, qty: Math.max(1, Number(e.target.value) || 1) } : x))} />
+                  <button style={{ ...btn, padding: 8, justifyContent: "center" }} aria-label="Supprimer la ligne" onClick={() => setLines((p) => p.filter((_, j) => j !== i))}><Trash2 size={15} /></button>
+                </div>
+                {docType === "proforma" && withDesc && (
+                  <div>
+                    <textarea rows={2} style={{ ...input, resize: "vertical", fontSize: 12.5, lineHeight: 1.5 }}
+                      placeholder="Description (laissez vide pour le texte automatique)"
+                      value={li.custom.desc}
+                      onChange={(e) => setLines((p) => p.map((x, j) => j === i && x.custom ? { ...x, custom: { ...x.custom, desc: e.target.value } } : x))} />
+                    {li.custom.name.trim() !== "" && (
+                      <span style={{ display: "block", marginTop: 5, fontSize: 11.5, lineHeight: 1.45, color: "var(--ds-text-faint)" }}>
+                        <strong>Texte automatique :</strong> {describeCustomService(li.custom.name).desc} <strong>Utilité :</strong> {describeCustomService(li.custom.name).use}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+            ) : (
               <div key={i} style={{ display: "grid", gridTemplateColumns: "1fr 130px 66px 32px", gap: 8, alignItems: "center" }}>
                 <select style={{ ...input, padding: "9px 12px" }} value={li.sid}
                   onChange={(e) => setLines((p) => p.map((x, j) => j === i ? { ...x, sid: Number(e.target.value) } : x))}>
@@ -797,6 +873,16 @@ function DocumentsTab({ leads, onChange }: { leads: Lead[]; onChange: () => void
               onClick={() => setLines((p) => [...p, { sid: selectable[0]?.id ?? pricingServices[0].id, tier: "standard", qty: 1 }])}>
               <Plus size={15} /> Ajouter un service
             </button>
+            <button style={{ ...btn, alignSelf: "flex-start" }}
+              onClick={() => setLines((p) => [...p, { sid: 0, tier: "standard", qty: 1, custom: { name: "", price: "", desc: "" } }])}>
+              <Plus size={15} /> Ajouter un service hors catalogue
+            </button>
+            {docType === "proforma" && (
+              <label style={{ display: "flex", alignItems: "flex-start", gap: 9, fontSize: 13, color: "var(--ds-text-sec)", cursor: "pointer", lineHeight: 1.45 }}>
+                <input type="checkbox" checked={withDesc} onChange={(e) => setWithDesc(e.target.checked)} style={{ marginTop: 3 }} />
+                <span><strong style={{ color: "var(--ds-text)" }}>Ajouter la description des services</strong> et leur utilité dans le proforma (texte automatique, modifiable pour les services hors catalogue).</span>
+              </label>
+            )}
           </div>
         </div>
 
@@ -837,7 +923,7 @@ function DocumentsTab({ leads, onChange }: { leads: Lead[]; onChange: () => void
           {items.length === 0 && <span style={{ fontSize: 13, color: "var(--ds-text-faint)" }}>Aucun service ajouté.</span>}
           {items.map((it, i) => (
             <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 13 }}>
-              <span style={{ color: "var(--ds-text-sec)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{it.name} · {it.tier} ×{it.qty}</span>
+              <span style={{ color: "var(--ds-text-sec)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{it.name}{it.tier ? ` · ${it.tier}` : ""} ×{it.qty}</span>
               <span style={{ fontWeight: 700, fontFamily: "var(--font-space), monospace", whiteSpace: "nowrap" }}>{fmtMoney(it.price * it.qty, "USD")}</span>
             </div>
           ))}
@@ -861,9 +947,17 @@ function DocumentsTab({ leads, onChange }: { leads: Lead[]; onChange: () => void
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
-          <button style={{ ...btn, justifyContent: "center", opacity: canGenerate ? 1 : 0.5 }} disabled={!canGenerate || busy !== ""} onClick={download}>
-            {busy === "dl" ? <Loader2 size={15} style={{ animation: "spin 0.8s linear infinite" }} /> : <Download size={15} />} Télécharger
+          <button style={{ ...btn, justifyContent: "center", opacity: canGenerate && busy === "" ? 1 : 0.5 }} disabled={!canGenerate || busy !== ""} onClick={preview}>
+            <Eye size={15} /> Aperçu
           </button>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+            <button style={{ ...btn, justifyContent: "center", opacity: canGenerate && busy === "" ? 1 : 0.5 }} disabled={!canGenerate || busy !== ""} onClick={() => download("pdf")}>
+              {busy === "pdf" ? <Loader2 size={15} style={{ animation: "spin 0.8s linear infinite" }} /> : <Download size={15} />} PDF
+            </button>
+            <button style={{ ...btn, justifyContent: "center", opacity: canGenerate && busy === "" ? 1 : 0.5 }} disabled={!canGenerate || busy !== ""} onClick={() => download("png")}>
+              {busy === "png" ? <Loader2 size={15} style={{ animation: "spin 0.8s linear infinite" }} /> : <ImageIcon size={15} />} PNG
+            </button>
+          </div>
           <button style={{ ...btnPrimary, justifyContent: "center", opacity: canSend && busy === "" ? 1 : 0.5 }} disabled={!canSend || busy !== ""} onClick={send}>
             {busy === "send" ? <Loader2 size={15} style={{ animation: "spin 0.8s linear infinite" }} /> : <Send size={15} />} Envoyer au client
           </button>

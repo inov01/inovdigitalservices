@@ -579,6 +579,21 @@ function buildProformaHtml(l: Lead): string {
       : "",
   ].join("")
 
+  // Automatic description of each service and what it is useful for.
+  const described = (l.items ?? []).filter((it) => it.desc || it.use)
+  const descriptionsHtml = described.length
+    ? `<div style="margin-bottom:28px;">
+        <div style="background:#111;color:#fff;padding:11px 18px;font-size:13px;font-weight:800;letter-spacing:0.03em;">DESCRIPTION DES SERVICES</div>
+        <div style="border:1.5px solid #111;border-top:none;">
+          ${described.map((it, i) => `<div style="padding:13px 18px;${i > 0 ? "border-top:1px solid #ccc;" : ""}page-break-inside:avoid;">
+            <div style="font-weight:800;font-size:13px;margin-bottom:4px;">${esc(it.name + (it.tier ? ` (${it.tier})` : ""))}</div>
+            ${it.desc ? `<div style="font-size:12.5px;line-height:1.55;color:#333;">${esc(it.desc)}</div>` : ""}
+            ${it.use ? `<div style="font-size:12.5px;line-height:1.55;color:#333;margin-top:4px;"><strong style="color:#111;">Utilité :</strong> ${esc(it.use)}</div>` : ""}
+          </div>`).join("")}
+        </div>
+      </div>`
+    : ""
+
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <title>Proforma ${esc(proformaNo)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -629,6 +644,7 @@ function buildProformaHtml(l: Lead): string {
         <div style="display:flex;justify-content:flex-end;margin-bottom:28px;">
           <table style="border-collapse:collapse;min-width:320px;">${totalsRows}</table>
         </div>
+        ${descriptionsHtml}
         <div style="margin-top:8px;padding:12px 16px;border:1.5px dashed #111;background:#fafafa;font-size:11.5px;line-height:1.6;color:#333;">
           <strong style="display:block;font-size:12px;color:#111;margin-bottom:3px;text-transform:uppercase;letter-spacing:0.03em;">Important</strong>
           Ce document est une facture proforma : il ne constitue pas un reçu ni une preuve de paiement. Pour obtenir votre reçu officiel, veuillez effectuer le paiement puis nous transmettre une confirmation valable, soit le code / identifiant (ID) de la transaction, soit une capture d'écran lisible du paiement.

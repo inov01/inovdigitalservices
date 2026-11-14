@@ -975,6 +975,381 @@ export const SERVICE_OPTIONS: Record<number, ServiceOptionGroup[]> = {
       ],
     },
   ],
+
+  // 30, Conception de Boîte (Packaging carton)
+  30: [
+    {
+      id: "kind",
+      label: "Type de boîte",
+      kind: "single",
+      intro: "Le type de boîte détermine le plan de découpe. Dites-nous les dimensions de votre produit, nous adaptons la structure pour qu'il tienne parfaitement.",
+      options: [
+        { id: "box", label: "Boîte produit simple (étui, boîte à rabats)", delta: 0 },
+        { id: "gift", label: "Coffret cadeau (base et couvercle)", delta: 20, help: "Boîte en deux parties, pensée pour offrir : un rendu plus premium avec un couvercle qui se pose sur la base." },
+        { id: "food", label: "Boîte alimentaire (pâtisserie, pizza, repas)", delta: 15, help: "Structure adaptée aux aliments, avec zones de colle et fermeture sécurisée. Le matériau alimentaire est à valider avec votre imprimeur." },
+        { id: "custom", label: "Forme spéciale sur mesure", delta: 40, help: "Tiroir, boîte à fenêtre, présentoir ou forme particulière : nous dessinons la structure complète." },
+      ],
+    },
+    {
+      id: "faces",
+      label: "Surfaces à habiller",
+      kind: "single",
+      intro: "Une face est un côté de la boîte (dessus, dessous, côtés, rabats). Plus la boîte est décorée, plus le travail est long.",
+      options: [
+        { id: "main", label: "Faces principales (dessus et côtés visibles)", delta: 0 },
+        { id: "all", label: "Toutes les faces, intérieur compris", delta: 18, help: "Même l'intérieur est décoré, pour une expérience de déballage soignée." },
+      ],
+    },
+    {
+      id: "range",
+      label: "Gamme de produits",
+      kind: "single",
+      intro: "Pour plusieurs produits, nous déclinons le même design avec des couleurs ou visuels différents.",
+      options: [
+        { id: "one", label: "1 boîte", delta: 0 },
+        { id: "three", label: "Jusqu'à 3 variantes", delta: 30 },
+        { id: "six", label: "Jusqu'à 6 variantes", delta: 60 },
+      ],
+    },
+    {
+      id: "extras",
+      label: "Options",
+      kind: "multi",
+      options: [
+        { id: "dieline", label: "Plan de découpe technique pour l'imprimeur", delta: 0, help: "Dessin à plat avec traits de coupe, plis et colle. Inclus dans le service, il vous suffit de le transmettre à l'imprimeur." },
+        { id: "mockup", label: "Mockups 3D supplémentaires", delta: 12 },
+        { id: "finish", label: "Préparation des finitions (dorure, vernis sélectif, gaufrage)", delta: 15, help: "Nous préparons les calques spéciaux demandés pour les finitions premium." },
+        { id: "insert", label: "Calage ou carte à l'intérieur", delta: 12 },
+        { id: "barcode", label: "Code-barres et mentions légales intégrés", delta: 10 },
+      ],
+    },
+    FILES_GROUP,
+    LANGUAGES_GROUP,
+  ],
+
+  // 31, Redesign d'une création IA
+  31: [
+    {
+      id: "fidelity",
+      label: "Niveau de fidélité à l'original",
+      kind: "single",
+      intro: "Choisissez à quel point le résultat doit ressembler à l'image IA d'origine. Plus c'est fidèle, plus nous reprenons l'image telle quelle en la nettoyant. Plus c'est libre, plus nous la redessinons.",
+      options: [
+        { id: "faithful", label: "Fidèle : même image, nettoyée et corrigée", delta: 0, help: "On garde la composition et les éléments, puis on corrige les défauts : mains, visages, textes déformés, détails flous." },
+        { id: "rework", label: "Retravaillé : même idée, redessinée proprement", delta: 20, help: "On reconstruit les éléments en partant de votre idée pour un résultat plus net et plus original." },
+        { id: "reinvent", label: "Réinventé : nouvelle direction artistique", delta: 40, help: "L'image sert d'inspiration. Nous créons une version nouvelle avec la même ambiance mais un style bien à vous." },
+      ],
+    },
+    {
+      id: "fixes",
+      label: "Corrections à apporter",
+      kind: "multi",
+      intro: "Les images IA ont souvent les mêmes défauts. Sélectionnez ce que vous voulez faire corriger.",
+      options: [
+        { id: "text", label: "Textes et typographie nets (remplacer le texte IA)", delta: 10, help: "Le texte généré par IA est presque toujours déformé. Nous le remplaçons par une vraie typographie lisible." },
+        { id: "anatomy", label: "Mains, visages et proportions corrigés", delta: 12 },
+        { id: "logo", label: "Intégration de votre vrai logo et de vos couleurs", delta: 8 },
+        { id: "bg", label: "Fond propre ou décor refait", delta: 10 },
+        { id: "upscale", label: "Agrandissement en haute résolution (impression)", delta: 10, help: "Les images IA sont souvent petites. Nous les agrandissons et les affinons pour qu'elles restent nettes en grand format." },
+      ],
+    },
+    {
+      id: "volume",
+      label: "Nombre d'images",
+      kind: "single",
+      options: [
+        { id: "one", label: "1 image", delta: 0 },
+        { id: "three", label: "Lot de 3 images", delta: 45 },
+        { id: "five", label: "Lot de 5 images", delta: 70 },
+      ],
+    },
+    {
+      id: "result",
+      label: "Utilisation finale",
+      kind: "single",
+      options: [
+        { id: "web", label: "Réseaux sociaux et écran", delta: 0 },
+        { id: "print", label: "Impression (affiche, flyer, emballage)", delta: 10, help: "Fichier en haute définition avec marges et fonds perdus si nécessaire." },
+        { id: "vector", label: "Version vectorielle (logo, illustration)", delta: 25, help: "Reconstruction en vectoriel pour une netteté parfaite à toutes les tailles." },
+      ],
+    },
+    COPY_GROUP,
+  ],
+
+  // 32, Refonte de Logo (Redesign)
+  32: [
+    {
+      id: "depth",
+      label: "Ampleur de la refonte",
+      kind: "single",
+      intro: "Une refonte peut être légère (rafraîchir) ou profonde (repartir presque de zéro en gardant l'esprit de la marque).",
+      options: [
+        { id: "refresh", label: "Rafraîchissement (alignements, couleurs, typographie)", delta: 0, help: "Le logo reste très proche de l'actuel, simplement plus propre et plus moderne." },
+        { id: "modernize", label: "Modernisation (symbole simplifié et redessiné)", delta: 25 },
+        { id: "rebrand", label: "Refonte complète (nouvelle direction, même esprit)", delta: 55, help: "Nouveau logo qui garde un fil conducteur avec l'ancien pour ne pas perdre vos clients." },
+      ],
+    },
+    {
+      id: "variants",
+      label: "Déclinaisons",
+      kind: "multi",
+      options: [
+        { id: "layouts", label: "Versions horizontale, verticale et icône seule", delta: 20 },
+        { id: "mono", label: "Version monochrome et fond sombre", delta: 10 },
+        { id: "profile", label: "Favicon et photo de profil réseaux", delta: 8 },
+        { id: "compare", label: "Planche avant / après pour présenter le changement", delta: 12, help: "Un visuel simple pour annoncer votre nouveau logo à vos clients sur les réseaux." },
+        { id: "palette", label: "Mini-charte (couleurs et typographies)", delta: 25 },
+      ],
+    },
+    FILES_GROUP,
+  ],
+
+  // 33, Charte Graphique
+  33: [
+    {
+      id: "scope",
+      label: "Ampleur du guide de marque",
+      kind: "single",
+      intro: "Plus le guide est détaillé, plus il aide les équipes et les prestataires à respecter votre marque.",
+      options: [
+        { id: "essential", label: "Essentiel (logo, couleurs, typographies)", delta: 0 },
+        { id: "standard", label: "Standard (+ mise en page, usages, interdits)", delta: 40 },
+        { id: "full", label: "Complète (+ ton de voix, photographie, applications)", delta: 90, help: "Un vrai guide de marque : style des photos, façon de parler, exemples d'application sur vos supports." },
+      ],
+    },
+    {
+      id: "extras",
+      label: "Éléments supplémentaires",
+      kind: "multi",
+      options: [
+        { id: "social", label: "Règles réseaux sociaux (modèles de publication)", delta: 25 },
+        { id: "stationery", label: "Exemples d'application papeterie", delta: 20 },
+        { id: "icons", label: "Jeu d'icônes dans le style de la marque", delta: 30 },
+        { id: "templates", label: "Modèles Canva ou PowerPoint éditables", delta: 35, help: "Vous pourrez créer vos propres documents en respectant la charte, sans designer." },
+      ],
+    },
+    LANGUAGES_GROUP,
+  ],
+
+  // 34, Brochure, Catalogue & Dépliant
+  34: [
+    {
+      id: "format",
+      label: "Format",
+      kind: "single",
+      options: [
+        { id: "tri", label: "Dépliant (2 ou 3 volets)", delta: 0 },
+        { id: "brochure", label: "Brochure (jusqu'à 8 pages)", delta: 25 },
+        { id: "catalog", label: "Catalogue (jusqu'à 16 pages)", delta: 70 },
+        { id: "longcat", label: "Grand catalogue (jusqu'à 32 pages)", delta: 150 },
+      ],
+    },
+    {
+      id: "extras",
+      label: "Options",
+      kind: "multi",
+      options: [
+        { id: "grid", label: "Fiches produit mises en page (grille)", delta: 20, help: "Une mise en page répétable pour présenter vos produits avec photo, nom, prix et description." },
+        { id: "photo", label: "Retouche des photos produit", delta: 25 },
+        { id: "cover", label: "Couverture illustrée sur mesure", delta: 15 },
+        { id: "interactive", label: "PDF interactif (liens, sommaire cliquable)", delta: 10 },
+      ],
+    },
+    COPY_GROUP,
+    LANGUAGES_GROUP,
+    FILES_GROUP,
+  ],
+
+  // 35, Papeterie d'Entreprise
+  35: [
+    {
+      id: "pieces",
+      label: "Pièces de papeterie",
+      kind: "multi",
+      intro: "Choisissez les documents dont votre entreprise a besoin au quotidien.",
+      options: [
+        { id: "letterhead", label: "Papier à en-tête", delta: 0 },
+        { id: "envelope", label: "Enveloppe", delta: 10 },
+        { id: "invoice", label: "Modèle de facture et de devis", delta: 15 },
+        { id: "stamp", label: "Tampon", delta: 8 },
+        { id: "folder", label: "Chemise ou pochette à rabats", delta: 20 },
+        { id: "notebook", label: "Carnet ou bloc-notes de marque", delta: 12 },
+        { id: "badge", label: "Badge employé", delta: 10 },
+      ],
+    },
+    {
+      id: "digital",
+      label: "Version numérique",
+      kind: "multi",
+      options: [
+        { id: "email", label: "Signature e-mail professionnelle", delta: 12 },
+        { id: "editable", label: "Modèles modifiables (Word ou Canva)", delta: 20, help: "Vous remplissez vos factures et courriers vous-même, avec la mise en page déjà faite." },
+      ],
+    },
+    FILES_GROUP,
+  ],
+
+  // 36, Couverture de Livre / eBook
+  36: [
+    {
+      id: "pages",
+      label: "Type de couverture",
+      kind: "single",
+      options: [
+        { id: "ebook", label: "eBook (face avant seule)", delta: 0 },
+        { id: "front", label: "Livre imprimé (face avant)", delta: 5 },
+        { id: "full", label: "Couverture complète imprimée (avant, dos, quatrième)", delta: 30, help: "Face avant, dos et quatrième de couverture avec la tranche calculée selon le nombre de pages." },
+      ],
+    },
+    {
+      id: "extras",
+      label: "Options",
+      kind: "multi",
+      options: [
+        { id: "series", label: "Déclinaison pour une série (3 tomes)", delta: 40 },
+        { id: "mockup", label: "Mockup 3D du livre", delta: 10 },
+        { id: "social", label: "Visuel de lancement pour réseaux", delta: 12 },
+        { id: "illustration", label: "Illustration originale en couverture", delta: 35 },
+      ],
+    },
+    {
+      id: "interior",
+      label: "Mise en page intérieure",
+      kind: "single",
+      intro: "Au-delà de la couverture, nous pouvons mettre en page l'intérieur du livre.",
+      options: [
+        { id: "none", label: "Couverture uniquement", delta: 0 },
+        { id: "short", label: "Intérieur jusqu'à 50 pages", delta: 60 },
+        { id: "long", label: "Intérieur jusqu'à 150 pages", delta: 140 },
+      ],
+    },
+    FILES_GROUP,
+  ],
+
+  // 37, Certificat, Diplôme & Attestation
+  37: [
+    {
+      id: "count",
+      label: "Nombre de modèles",
+      kind: "single",
+      options: [
+        { id: "one", label: "1 modèle", delta: 0 },
+        { id: "three", label: "3 modèles (niveaux ou catégories)", delta: 15 },
+      ],
+    },
+    {
+      id: "extras",
+      label: "Options",
+      kind: "multi",
+      options: [
+        { id: "seal", label: "Sceau ou médaillon officiel", delta: 8 },
+        { id: "editable", label: "Version modifiable (remplir les noms facilement)", delta: 12, help: "Un fichier où vous tapez simplement le nom de chaque participant avant d'imprimer ou d'envoyer." },
+        { id: "batch", label: "Génération en lot (jusqu'à 30 noms)", delta: 25 },
+        { id: "qr", label: "QR code de vérification", delta: 6 },
+      ],
+    },
+    LANGUAGES_GROUP,
+    FILES_GROUP,
+  ],
+
+  // 38, Enseigne & Signalétique
+  38: [
+    {
+      id: "support",
+      label: "Support",
+      kind: "multi",
+      intro: "Précisez où le design sera installé. Nous respectons les proportions et la lisibilité à la bonne distance.",
+      options: [
+        { id: "sign", label: "Enseigne de façade", delta: 0 },
+        { id: "window", label: "Vitrophanie (vitrine)", delta: 15 },
+        { id: "totem", label: "Totem ou panneau sur pied", delta: 20 },
+        { id: "indoor", label: "Signalétique intérieure (pictogrammes, directions)", delta: 30 },
+        { id: "vehicle", label: "Marquage de véhicule", delta: 40 },
+      ],
+    },
+    {
+      id: "extras",
+      label: "Options",
+      kind: "multi",
+      options: [
+        { id: "mockup", label: "Simulation sur photo de votre local", delta: 15, help: "Nous plaçons le design sur une photo de votre façade pour que vous visualisiez le rendu avant fabrication." },
+        { id: "night", label: "Version éclairée (néon, caisson lumineux)", delta: 15 },
+        { id: "fab", label: "Fichier prêt fabricant (découpe, vecteur)", delta: 10 },
+      ],
+    },
+    FILES_GROUP,
+  ],
+
+  // 39, Illustration & Mascotte
+  39: [
+    {
+      id: "kind",
+      label: "Type de création",
+      kind: "single",
+      options: [
+        { id: "spot", label: "Illustration simple (un sujet)", delta: 0 },
+        { id: "mascot", label: "Mascotte (personnage de marque)", delta: 30 },
+        { id: "scene", label: "Illustration de scène (plusieurs éléments)", delta: 45 },
+      ],
+    },
+    {
+      id: "poses",
+      label: "Poses et expressions",
+      kind: "single",
+      intro: "Une mascotte vit mieux avec plusieurs poses : elle peut accompagner vos publications, votre site et vos supports.",
+      options: [
+        { id: "one", label: "1 pose", delta: 0 },
+        { id: "three", label: "3 poses", delta: 30 },
+        { id: "six", label: "6 poses et expressions", delta: 60 },
+      ],
+    },
+    {
+      id: "extras",
+      label: "Options",
+      kind: "multi",
+      options: [
+        { id: "sheet", label: "Planche de présentation du personnage", delta: 15 },
+        { id: "stickers", label: "Pack de stickers WhatsApp", delta: 25 },
+        { id: "animated", label: "Version animée simple", delta: 35 },
+      ],
+    },
+    FILES_GROUP,
+  ],
+
+  // 40, Vectorisation d'Image & Illustration
+  40: [
+    {
+      id: "complexity",
+      label: "Complexité du dessin",
+      kind: "single",
+      intro: "Un dessin simple (traits, aplats) se vectorise vite. Un dessin détaillé (ombres, textures, nombreux éléments) demande plus de précision.",
+      options: [
+        { id: "simple", label: "Simple (traits et aplats)", delta: 0 },
+        { id: "detailed", label: "Détaillé (dégradés, nombreux éléments)", delta: 20 },
+        { id: "complex", label: "Très détaillé (texture, photo stylisée)", delta: 45 },
+      ],
+    },
+    {
+      id: "volume",
+      label: "Nombre d'images",
+      kind: "single",
+      options: [
+        { id: "one", label: "1 image", delta: 0 },
+        { id: "five", label: "Lot de 5 images", delta: 60 },
+      ],
+    },
+    {
+      id: "formats",
+      label: "Formats livrés",
+      kind: "multi",
+      options: [
+        { id: "svg", label: "SVG", delta: 0 },
+        { id: "ai", label: "AI / EPS", delta: 6 },
+        { id: "pdf", label: "PDF vectoriel", delta: 4 },
+        { id: "cut", label: "Tracé de découpe (vinyle, plotter)", delta: 10, help: "Contour prêt pour la machine de découpe : autocollants, textile, enseigne." },
+      ],
+    },
+  ],
 }
 
 // Generic fallback for any static service without a bespoke entry.
