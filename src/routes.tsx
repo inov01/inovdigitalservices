@@ -20,6 +20,7 @@ const Formation = lazy(() => import("./pages/Formation"))
 const FormationDetail = lazy(() => import("./pages/FormationDetail"))
 const Apropos = lazy(() => import("./pages/Apropos"))
 const PortfolioShare = lazy(() => import("./pages/PortfolioShare"))
+const Designer = lazy(() => import("./pages/Designer"))
 const Collaborateur = lazy(() => import("./pages/Collaborateur"))
 
 // Minimal fallback, keeps layout height stable while a route chunk loads.
@@ -27,6 +28,7 @@ const L = (node: ReactNode) => <Suspense fallback={<div style={{ minHeight: "60v
 
 export const router = createBrowserRouter([
   { path: "/admin", element: L(<Admin />), errorElement: <RouteError /> },
+  { path: "/designer", element: L(<Designer />), errorElement: <RouteError /> },
   { path: "/directions", element: L(<Directions />), errorElement: <RouteError /> },
   {
     path: "/",

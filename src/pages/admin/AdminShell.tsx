@@ -26,7 +26,7 @@ import { useSettings } from "../../context/AppSettings"
 import logoDark from "../../imports/logo_pour_fond_noir.webp"
 import logoLight from "../../imports/logo.webp"
 import { SITE_URL, EMAIL_LOGO_DARK, NL_LANGS, NL_INTRO, STATUSES, STATUS_LABEL, STATUS_COLOR, PAY_STATUS_LABEL, SORT_LABEL, TIER_FR, shell, card, btn, btnPrimary, input, STYLE, sectionTitle, smallLabel, Stat, Toolbar, Chip, matchLead, sortLeads, downloadCsv, withLocalAmounts, esc, fmtMoney, receiptNo, localMultiplier, svcLineAmount, firstName, replyGreeting, amountLabel, mailtoReply, waReply, waServiceReply, buildReceiptHtml, printReceipt, buildProformaHtml, buildDeliveryHtml, printDoc, ListSkeleton, Field, BriefAttachments, EditField, ProcedureCard, Empty, buildNewsletterHtml, AdminStyle, type SortKey, type SvcLine, type NlArticle } from "./shared"
-import { NAV_GROUPS, HOME_ITEM, ALL_ITEMS, itemFor, groupOf, type Tab } from "./nav"
+import { NAV_GROUPS, HOME_ITEM, ALL_ITEMS, DESCRIPTIONS, itemFor, groupOf, type Tab } from "./nav"
 import CommandPalette from "./CommandPalette"
 import HomeTab from "./HomeTab"
 import { StepUpModal } from "./auth"
@@ -37,6 +37,7 @@ import { SocialRepliesTab } from "./tabs/social"
 import { ProceduresTab, AssistantTab, RemindersTab, EventualitesTab } from "./tabs/outils"
 import { SettingsTab } from "./tabs/systeme"
 import FormationScriptsTab from "./FormationScriptsTab"
+import ProfilTab from "./ProfilTab"
 
 // ── Dashboard ─────────────────────────────────────────────────────────────────
 // Section keys + grouped navigation config live in ./admin/nav.
@@ -50,6 +51,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
   })()
   const [tab, setTabState] = useState<Tab>(initialTab)
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   // Collapsible groups; auto-open the group holding the active tab. Persisted.
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
     try {
@@ -61,6 +63,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
 
   function setTab(next: Tab) {
     setTabState(next)
+    setMenuOpen(false)
     try { window.location.hash = next === "home" ? "" : next } catch { /* ignore */ }
     const main = document.getElementById("adm-content")
     if (main) main.scrollIntoView({ block: "start", behavior: "auto" })
@@ -145,109 +148,93 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
   function navBtn(key: Tab, label: string, icon: React.ReactNode, count?: number) {
     const active = tab === key
     return (
-      <button key={key} onClick={() => setTab(key)} className="adm-navbtn"
-        aria-current={active ? "page" : undefined}
-        style={{
-          display: "flex", alignItems: "center", gap: 11, cursor: "pointer",
-          border: "none", borderRadius: "var(--r-md)", padding: "10px 13px",
-          fontSize: 14, fontWeight: 700, fontFamily: "inherit", textAlign: "start", width: "100%",
-          background: active ? "var(--ds-accent-a12)" : "transparent",
-          color: active ? "var(--ds-accent-text)" : "var(--ds-text-sec)",
-          boxShadow: active ? "inset 3px 0 0 var(--ds-accent)" : "none",
-        }}>
-        {icon}
-        <span>{label}</span>
-        {typeof count === "number" && count > 0 && (
-          <span className="adm-navcount" style={{
-            marginLeft: "auto", fontSize: 12, fontWeight: 800,
-            fontFamily: "var(--font-space), monospace",
-            color: active ? "var(--ds-accent)" : "var(--ds-text-faint)",
-            background: active ? "var(--ds-accent-a10)" : "var(--ds-bg-sec)",
-            borderRadius: "var(--r-full)", padding: "1px 9px", minWidth: 22, textAlign: "center",
-          }}>{count}</span>
-        )}
+      <button key={key} onClick={() => setTab(key)} className={`adm-navbtn${active ? " is-active" : ""}`}
+        aria-current={active ? "page" : undefined}>
+        <span className="adm-navicon">{icon}</span>
+        <span className="adm-navlabel">{label}</span>
+        {typeof count === "number" && count > 0 && <span className="adm-navcount">{count}</span>}
       </button>
     )
   }
 
+  const urgent = stats.newCount + stats.payPending + pendingReviews
+  const initial = (email || "A").charAt(0).toUpperCase()
+
+  // Mobile bottom bar: the four destinations used most, plus the full menu.
+  const bottom: { key: Tab; label: string; icon: React.ReactNode; count?: number }[] = [
+    { key: "home", label: "Accueil", icon: HOME_ITEM.icon },
+    { key: "leads", label: "Devis", icon: itemFor("leads").icon, count: counts.leads ? stats.newCount : 0 },
+    { key: "payments", label: "Paiements", icon: itemFor("payments").icon, count: stats.payPending },
+  ]
+
   return (
     <div className="dark adm-scope" style={shell}>
       <style>{STYLE}</style>
-      <a href="#adm-content" style={{
-        position: "absolute", left: 12, top: -60, zIndex: 50, padding: "9px 14px",
-        background: "var(--ds-accent)", color: "#fff", borderRadius: "var(--r-md)",
-        fontWeight: 700, fontSize: 14, transition: "top 0.15s",
-      }} onFocus={(e) => { e.currentTarget.style.top = "12px" }} onBlur={(e) => { e.currentTarget.style.top = "-60px" }}>
-        Aller au contenu
-      </a>
+      <a href="#adm-content" className="adm-skip">Aller au contenu</a>
       <StepUpModal email={email} />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onGo={setTab} />
-      {/* Top bar */}
-      <header style={{
-        display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12,
-        padding: "12px 24px", borderBottom: "1px solid var(--ds-border)",
-        position: "sticky", top: 0, background: "color-mix(in srgb, var(--ds-bg) 90%, transparent)",
-        backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", zIndex: 20,
-      }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
-          <img src={logoDark} alt="INOV" style={{ height: 28 }} />
-          {/* Breadcrumb: Admin › [group] › current section */}
-          <nav aria-label="Fil d'Ariane" style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 12.5, fontWeight: 700, minWidth: 0, overflow: "hidden" }} className="adm-crumb">
-            <button onClick={() => setTab("home")} style={{ display: "inline-flex", alignItems: "center", gap: 5, background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontWeight: 700, fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--ds-accent)" }}>
-              <LayoutDashboard size={14} /> Admin
-            </button>
-            {currentGroup && <><span style={{ color: "var(--ds-text-faint)" }}>/</span><span style={{ color: "var(--ds-text-muted)", whiteSpace: "nowrap" }}>{currentGroup}</span></>}
-            {tab !== "home" && <><span style={{ color: "var(--ds-text-faint)" }}>/</span><span style={{ color: "var(--ds-text)", whiteSpace: "nowrap" }}>{current.label}</span></>}
-          </nav>
-        </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <button onClick={() => setPaletteOpen(true)} className="adm-iconbtn" aria-label="Recherche rapide (Ctrl+K)"
-            style={{ ...btn, gap: 8, padding: "8px 12px" }}>
-            <Search size={15} /> <span className="adm-lbl">Rechercher</span>
-            <kbd className="adm-lbl" style={{ fontSize: 11, fontWeight: 800, fontFamily: "var(--font-space), monospace", color: "var(--ds-text-faint)", border: "1px solid var(--ds-border)", borderRadius: 5, padding: "1px 5px" }}>⌘K</kbd>
-          </button>
-          <button style={{ ...btn, padding: "8px 12px" }} className="adm-iconbtn" onClick={refresh} aria-label="Actualiser les données">
-            <RefreshCw size={15} aria-hidden="true" style={loading ? { animation: "spin 0.8s linear infinite" } : undefined} /> <span className="adm-lbl">Actualiser</span>
-          </button>
-          <span style={{ fontSize: 13, color: "var(--ds-text-muted)" }} className="adm-email">{email}</span>
-          <button style={{ ...btn, padding: "8px 12px" }} className="adm-iconbtn" onClick={onSignOut} aria-label="Déconnexion"><LogOut size={15} /> <span className="adm-lbl">Déconnexion</span></button>
-        </div>
-      </header>
 
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "22px 24px 64px" }}>
-        {/* Sidebar + content */}
-        <div className="adm-layout">
-          <nav className="adm-nav" aria-label="Sections de l'administration">
+      <div className="adm-app">
+        {menuOpen && <div className="adm-scrim" onClick={() => setMenuOpen(false)} aria-hidden="true" />}
+
+        <aside className={`adm-side${menuOpen ? " is-open" : ""}`} aria-label="Navigation de l'administration">
+          <div className="adm-brand">
+            <img src={logoDark} alt="INOV" style={{ height: 26 }} />
+            <button className="adm-closemenu" onClick={() => setMenuOpen(false)} aria-label="Fermer le menu"><X size={20} /></button>
+          </div>
+
+          <button className="adm-search" onClick={() => { setPaletteOpen(true); setMenuOpen(false) }} aria-label="Recherche rapide (Ctrl+K)">
+            <Search size={16} /><span>Aller à...</span><kbd>⌘K</kbd>
+          </button>
+
+          <nav className="adm-nav" aria-label="Sections">
             {navBtn("home", HOME_ITEM.label, HOME_ITEM.icon)}
             {NAV_GROUPS.map((g) => {
               const open = openGroups[g.label] !== false
+              const hasActive = g.items.some((it) => it.key === tab)
               return (
                 <div key={g.label} className="adm-navgroup">
-                  <button
-                    className="adm-grouphd"
-                    aria-expanded={open}
-                    onClick={() => setOpenGroups((p) => ({ ...p, [g.label]: !open }))}
-                    style={{
-                      display: "flex", alignItems: "center", gap: 6, width: "100%", cursor: "pointer",
-                      border: "none", background: "transparent", fontFamily: "inherit",
-                      fontSize: 11, fontWeight: 800, letterSpacing: "0.09em", textTransform: "uppercase",
-                      color: "var(--ds-text-faint)", padding: "12px 13px 6px",
-                    }}>
+                  <button className="adm-grouphd" aria-expanded={open}
+                    onClick={() => setOpenGroups((p) => ({ ...p, [g.label]: !open }))}>
                     <span>{g.label}</span>
+                    {!open && hasActive && <i className="adm-dot" aria-hidden="true" />}
                     <ChevronDown size={14} style={{ marginInlineStart: "auto", transition: "transform 0.15s", transform: open ? "rotate(0deg)" : "rotate(-90deg)" }} />
                   </button>
-                  {open && (
-                    <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                      {g.items.map((it) => navBtn(it.key, it.label, it.icon, counts[it.key]))}
-                    </div>
-                  )}
+                  {open && <div className="adm-groupitems">{g.items.map((it) => navBtn(it.key, it.label, it.icon, counts[it.key]))}</div>}
                 </div>
               )
             })}
           </nav>
 
-          <main id="adm-content" style={{ minWidth: 0 }} aria-busy={loading}>
-            {tab === "home" && <HomeTab stats={stats} pendingReviews={pendingReviews} onGo={setTab} />}
+          <div className="adm-user">
+            <span className="adm-avatar" aria-hidden="true">{initial}</span>
+            <span className="adm-useremail" title={email}>{email}</span>
+            <button className="adm-logout" onClick={onSignOut} aria-label="Déconnexion" title="Déconnexion"><LogOut size={17} /></button>
+          </div>
+        </aside>
+
+        <div className="adm-col">
+          {/* Mobile top bar */}
+          <header className="adm-mobilebar">
+            <button className="adm-menubtn" onClick={() => setMenuOpen(true)} aria-label="Ouvrir le menu"><LayoutGrid size={20} /></button>
+            <img src={logoDark} alt="INOV" style={{ height: 22 }} />
+            <button className="adm-menubtn" onClick={() => setPaletteOpen(true)} aria-label="Rechercher"><Search size={20} /></button>
+          </header>
+
+          <main id="adm-content" className="adm-content" aria-busy={loading}>
+            {tab !== "home" && (
+              <div className="adm-pagehd">
+                <div style={{ minWidth: 0 }}>
+                  <div className="adm-eyebrow">{currentGroup}</div>
+                  <h1 className="adm-title"><span className="adm-titleicon">{current.icon}</span>{current.label}</h1>
+                  <p className="adm-desc">{DESCRIPTIONS[tab]}</p>
+                </div>
+                <button className="adm-refresh" onClick={refresh} aria-label="Actualiser les données">
+                  <RefreshCw size={15} aria-hidden="true" style={loading ? { animation: "spin 0.8s linear infinite" } : undefined} /><span>Actualiser</span>
+                </button>
+              </div>
+            )}
+            {tab === "home" && <HomeTab stats={stats} pendingReviews={pendingReviews} loading={loading} onRefresh={refresh} onGo={setTab} />}
             {tab === "leads" && <LeadsTab leads={otherLeads} loading={loading} onChange={refresh} />}
             {tab === "payments" && <PaymentsTab leads={payLeads} loading={loading} onChange={refresh} />}
             {tab === "reviews" && <ReviewsTab reviews={reviews} loading={loading} onChange={refresh} />}
@@ -268,13 +255,25 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
             {tab === "newsletter" && <NewsletterTab subs={subs} loading={loading} onChange={refresh} />}
             {tab === "campaigns" && <CampaignsTab subs={subs} adminEmail={email} />}
             {tab === "reminder-emails" && <RemindersEmailTab adminEmail={email} />}
+            {tab === "cv" && <ProfilTab />}
             {tab === "settings" && <SettingsTab />}
           </main>
         </div>
+
+        {/* Mobile bottom bar */}
+        <nav className="adm-bottombar" aria-label="Accès rapide">
+          {bottom.map((b) => (
+            <button key={b.key} onClick={() => setTab(b.key)} className={tab === b.key ? "is-active" : ""} aria-current={tab === b.key ? "page" : undefined}>
+              <span className="adm-bicon">{b.icon}{!!b.count && <i>{b.count}</i>}</span><span>{b.label}</span>
+            </button>
+          ))}
+          <button onClick={() => setMenuOpen(true)} aria-label="Menu complet">
+            <span className="adm-bicon"><LayoutGrid size={18} />{urgent > 0 && <i>{urgent}</i>}</span><span>Menu</span>
+          </button>
+        </nav>
       </div>
     </div>
   )
 }
-
 
 export default Dashboard
