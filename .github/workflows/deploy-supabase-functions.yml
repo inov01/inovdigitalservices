@@ -52,7 +52,7 @@ jobs:
         run: |
           if [ -n "$GEMINI_API_KEY" ]; then
             supabase secrets set "GEMINI_API_KEY=$GEMINI_API_KEY" \
-              --project-ref "$PROJECT_ID"
+              --project-ref "$PROJECT_ID" --yes
           else
             echo "GEMINI_API_KEY not set — skipping."
           fi
@@ -63,7 +63,7 @@ jobs:
         run: |
           if [ -n "$CRON_SECRET" ]; then
             supabase secrets set "CRON_SECRET=$CRON_SECRET" \
-              --project-ref "$PROJECT_ID"
+              --project-ref "$PROJECT_ID" --yes
           else
             echo "CRON_SECRET not set — skipping."
           fi
