@@ -41,7 +41,8 @@ jobs:
           # dispatch (x-cron-secret, no Authorization header) keep working.
           supabase functions deploy make-server-df4bb120 \
             --project-ref "$PROJECT_ID" \
-            --no-verify-jwt
+            --no-verify-jwt \
+            --yes
 
       # Note: the `secrets` context is NOT allowed in step `if:` conditions, so
       # the emptiness check is done inside the run step via an env var instead.
