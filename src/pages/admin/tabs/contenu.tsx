@@ -15,6 +15,7 @@ import { albums as portfolioAlbums } from "../../../data/portfolio"
 import { serviceProcedures, procedureToText, type ServiceProcedure } from "../../../data/serviceProcedures"
 import { loadReminders, saveReminders, newReminderId, kindLabel, downloadICS, ensureNotificationPermission, fireNotification, type Reminder, type ReminderKind } from "../../../lib/reminders"
 import { ARTICLES, ARTICLE_SLUG, ARTICLE_IMAGE, type Article } from "../../../components/Blog"
+import { useBlogBodies } from "../../../hooks/useBlogBodies"
 import { LANGS, type Lang } from "../../../i18n/translations"
 import { REGIONS, type RegionCode } from "../../../data/regions"
 import { registerStepUpVerifier } from "../../../lib/stepup"
@@ -1170,6 +1171,7 @@ function BlogTab() {
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   const [scriptLang, setScriptLang] = useState<Lang>("fr")
+  const { bodies: scriptBodies, failed: scriptLoadFailed } = useBlogBodies(scriptLang, true)
   const [shareLang, setShareLang] = useState<Lang>("fr")
   const [sharePhone, setSharePhone] = useState("")
 
@@ -1340,8 +1342,9 @@ function BlogTab() {
             </select>
           </div>
         </div>
-        {(ARTICLES[scriptLang] ?? ARTICLES.fr).filter((a) => !removed.includes(a.id)).map((a) => (
-          <ScriptRow key={a.id} a={a} lang={scriptLang} />
+        {!scriptBodies && <p role="status">{scriptLoadFailed ? "Impossible de charger les scripts." : "Chargement des scripts…"}</p>}
+        {scriptBodies && ARTICLES[scriptLang].filter((a) => !removed.includes(a.id) && scriptBodies[a.id]).map((a) => (
+          <ScriptRow key={a.id} a={{ ...a, body: scriptBodies[a.id] }} lang={scriptLang} />
         ))}
         {added.map((a) => (
           <ScriptRow key={a.id} a={a} lang={scriptLang} />

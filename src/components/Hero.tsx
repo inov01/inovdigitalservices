@@ -98,9 +98,13 @@ function HeroShowcase({ isMobile, reduced }: { isMobile: boolean; reduced: boole
       }} />
       {SHOWCASE.map((src, i) => {
         const offset = (i - principal + total) % total
+        const visible = offset <= 1 || offset === total - 1
+        // Keep the outgoing left card until its transition finishes. Don't request
+        // the rest of the visual pool until a card joins the visible stack.
+        const shouldRender = visible || (!reduced && principal > 0 && offset === total - 2)
         return (
           <figure key={i} style={figStyle(offset)}>
-            <img src={src} alt={`Réalisation INOV Digital Services ${i + 1}`} fetchPriority="high" decoding="async" style={{ width: "100%", height: "auto", display: "block" }} />
+            {shouldRender && <img src={src} alt="" fetchPriority={i === 0 ? "high" : "low"} decoding="async" style={{ width: "100%", height: "auto", display: "block" }} />}
           </figure>
         )
       })}

@@ -46,12 +46,18 @@ export default function RootLayout() {
   // Reading-progress bar
   const [scrollPct, setScrollPct] = useState(0)
   useEffect(() => {
+    let frame = 0
     const onScroll = () => {
-      const el = document.documentElement
-      setScrollPct(Math.round((el.scrollTop / (el.scrollHeight - el.clientHeight)) * 100))
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        const el = document.documentElement
+        const height = el.scrollHeight - el.clientHeight
+        setScrollPct(height > 0 ? Math.min(100, Math.max(0, Math.round(el.scrollTop / height * 100))) : 0)
+      })
     }
     window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(frame) }
   }, [])
 
   // Intercept in-page anchor clicks (#section, /#section) for fast, router-aware scroll.
@@ -64,13 +70,14 @@ export default function RootLayout() {
       const match = href.match(/^\/?#(.+)$/)
       if (!match) return
       const id = match[1]
+      if (id === "main" || (!href.startsWith("/") && location.pathname !== "/" && document.getElementById(id))) return
       e.preventDefault()
       if (location.pathname !== "/") {
         // Coming from a blog/legal page, go home, then scroll once the section mounts.
         navigate(`/#${id}`)
       } else {
         smoothScrollToId(id)
-        history.replaceState(null, "", `#${id}`)
+        history.replaceState(history.state, "", `${location.pathname}${window.location.search}#${id}`)
       }
     }
     document.addEventListener("click", onClick)

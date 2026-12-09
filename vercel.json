@@ -6,7 +6,12 @@
   "rewrites": [
     { "source": "/portfolio/:id", "destination": "/api/portfolio-share?id=:id" },
     { "source": "/formation/:slug", "destination": "/api/formation-share?slug=:slug" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/robots.txt", "destination": "/api/robots" },
+    { "source": "/blog", "destination": "/api/blog-share" },
+    { "source": "/blog/:article", "destination": "/api/blog-share?article=:article" },
+    { "source": "/:page(admin|designer|directions|devis|paiement|compte|formation|collaborateur|a-propos|mentions-legales|confidentialite)", "destination": "/index.html" },
+    { "source": "/brief/:service", "destination": "/index.html" }
   ],
   "headers": [
     {
@@ -18,6 +23,19 @@
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
         { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
         { "key": "Content-Security-Policy-Report-Only", "value": "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://videos.pexels.com; connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://connect.facebook.net https://*.facebook.com https://open.er-api.com https://ipapi.co https://*.brevo.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://drive.google.com https://calendar.google.com https://*.facebook.com; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests" }
+      ]
+    },
+    {
+      "source": "/:page(admin|compte|paiement)",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store" },
+        { "key": "X-Robots-Tag", "value": "noindex, follow" }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
       ]
     },
     {

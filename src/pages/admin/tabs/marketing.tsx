@@ -21,6 +21,7 @@ import { registerStepUpVerifier } from "../../../lib/stepup"
 import { useAdminAuth } from "../../../hooks/useAdminAuth"
 import { useSessionTimeout, ADMIN_SESSION_POLICY } from "../../../hooks/useSessionTimeout"
 import { supabase } from "../../../lib/supabaseClient"
+import { siteOrigin } from "../../../lib/site"
 import { adminApi, api, type Lead, type LeadItem, type Subscriber, type SiteSettings, type Campaign, type AdminService, type AdminWork, type AdminAlbum, type AdminBlog, type AssistantMessage, type Testimonial, type Formation, type Collaborateur, type Eventualite, type EventualiteInput, type FollowUpPreview } from "../../../lib/api"
 import { useSettings } from "../../../context/AppSettings"
 import logoDark from "../../../imports/logo_pour_fond_noir.webp"
@@ -331,7 +332,7 @@ function CampaignsTab({ subs, adminEmail }: { subs: Subscriber[]; adminEmail: st
 }
 
 
-const SITE_BASE = "https://inovdigitalservices.com"
+const SITE_BASE = siteOrigin()
 
 type LinkItem = { label: string; path: string; hint?: string }
 

@@ -26,13 +26,11 @@ import { adminApi, api, type Lead, type LeadItem, type Subscriber, type SiteSett
 import { useSettings } from "../../context/AppSettings"
 import logoDark from "../../imports/logo_pour_fond_noir.webp"
 import logoLight from "../../imports/logo.webp"
+import { siteOrigin } from "../../lib/site"
 
-// Public site + stable (non-hashed) logo assets for branding e-mails.
-// Public site URL used to build absolute image/link URLs inside emails. Must be a
-// domain that actually serves the assets (the custom domain inovdigitalservices.com
-// currently returns 530), otherwise email logos/links break. Update here (and the
-// SITE_URL env var of the Supabase function) once the custom domain is live.
-const SITE_URL = "https://inov-digital-services.vercel.app"
+// Public site + stable logo assets for branding e-mails. Follows the live site address,
+// and never uses localhost or an editor preview in outgoing links.
+const SITE_URL = siteOrigin()
 const EMAIL_LOGO_DARK = `${SITE_URL}/email-logo-dark.webp`
 const NL_LANGS: { code: string; label: string }[] = [
   { code: "all", label: "Toutes les langues" },

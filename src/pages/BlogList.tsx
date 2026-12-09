@@ -23,9 +23,12 @@ export default function BlogList() {
       title: `${ui.title}, INOV Digital Services`,
       description: ui.sub,
       type: "website",
+      url: `/blog?lang=${lang}`,
+      alternatesBase: "/blog",
+      lang,
     })
     window.scrollTo(0, 0)
-  }, [ui.title, ui.sub])
+  }, [lang, ui.title, ui.sub])
 
   return (
     <section style={{ background: "var(--ds-bg-sec)", padding: "72px 0 96px", minHeight: "70vh" }}>
@@ -62,7 +65,7 @@ export default function BlogList() {
             return (
               <Link
                 key={a.id}
-                to={`/blog/${slugFor(a.id)}`}
+                to={`/blog/${slugFor(a.id)}?lang=${lang}`}
                 className="card"
                 onClick={() => track("blog_read", { article: a.id, source: "list" })}
                 style={{ cursor: "pointer", display: "flex", flexDirection: "column", boxSizing: "border-box", textDecoration: "none", overflow: "hidden", padding: 0 }}

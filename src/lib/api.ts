@@ -1,5 +1,4 @@
 import { projectId, publicAnonKey } from "./supabaseConfig"
-import { supabase } from "./supabaseClient"
 import { getStoredRef } from "./referral"
 import { ensureStepUp } from "./stepup"
 
@@ -24,6 +23,7 @@ async function pub<T>(path: string, init: RequestInit = {}): Promise<T> {
 async function auth<T>(path: string, init: RequestInit = {}): Promise<T> {
   // Any write to the admin backend requires a fresh identity proof (password + 2FA).
   await ensureStepUp(init.method)
+  const { supabase } = await import("./supabaseClient")
   const { data } = await supabase.auth.getSession()
   const token = data.session?.access_token
   if (!token) throw new Error("Not authenticated")
@@ -43,6 +43,7 @@ async function auth<T>(path: string, init: RequestInit = {}): Promise<T> {
 // which never mutates site data, it just relays a chat to Gemini via the server.
 // The admin token is still required (the server enforces the admin allowlist).
 async function authChat<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const { supabase } = await import("./supabaseClient")
   const { data } = await supabase.auth.getSession()
   const token = data.session?.access_token
   if (!token) throw new Error("Not authenticated")
@@ -415,8 +416,8 @@ export const api = {
       return null
     })
   },
-  getSettings() {
-    return pub<{ settings: SiteSettings }>("/settings")
+  getSettings(signal?: AbortSignal) {
+    return pub<{ settings: SiteSettings }>("/settings", { signal })
   },
   // Public: submit a review (stored pending until the admin approves it).
   submitTestimonial(input: TestimonialInput) {

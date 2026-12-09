@@ -1,61 +1,49 @@
-// INOV Digital Services, service worker.
-//
-// Goal: the installed app (Add to Home Screen / Install) must always reflect the
-// latest deployed site. Strategy is NETWORK-FIRST for same-origin GET requests,
-// so every launch fetches fresh content when online, and falls back to the last
-// cached copy only when offline. Combined with skipWaiting + clients.claim (and
-// the reload wired in main.tsx), a new deploy takes over automatically.
+// Offline cache for public pages and versioned assets only. Never store account,
+// admin, payment, or API responses, and discard the previous broad cache.
+const CACHE = "inov-runtime-v2";
+const PUBLIC_PAGE = /^\/(?:|a-propos|devis|designer|formation(?:\/[\w-]+)?|portfolio\/[\w-]+|blog(?:\/[\w-]+)?|mentions-legales|confidentialite)\/?$/;
 
-const CACHE = "inov-runtime-v1";
-
-self.addEventListener("install", () => {
-  // Activate this new worker immediately instead of waiting for old tabs.
-  self.skipWaiting();
-});
-
+self.addEventListener("install", () => { self.skipWaiting(); });
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    (async () => {
-      // Drop any stale caches from previous versions.
-      const keys = await caches.keys();
-      await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
-      await self.clients.claim();
-    })(),
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((key) => key.startsWith("inov-runtime-") && key !== CACHE).map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
-
-// Allow the page to tell a waiting worker to activate right away.
 self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
+  if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET") return;
+  if (req.method !== "GET" || req.headers.has("authorization") || req.headers.has("range")) return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
 
-  let url;
-  try { url = new URL(req.url); } catch { return; }
-  if (url.origin !== self.location.origin) return; // don't touch cross-origin (CDNs, APIs)
+  const asset = url.pathname.startsWith("/assets/") && !url.search;
+  const page = req.mode === "navigate" && PUBLIC_PAGE.test(url.pathname)
+    && (!url.search || /^\?lang=(fr|en|es|ht|pt|it|de|ar)$/.test(url.search));
+  if (!asset && !page) return;
 
-  event.respondWith(
-    (async () => {
-      try {
-        const fresh = await fetch(req);
-        // Cache a copy of successful responses for offline fallback.
-        if (fresh && fresh.status === 200 && fresh.type === "basic") {
-          const cache = await caches.open(CACHE);
-          cache.put(req, fresh.clone());
-        }
-        return fresh;
-      } catch {
-        const cached = await caches.match(req);
-        if (cached) return cached;
-        if (req.mode === "navigate") {
-          const shell = await caches.match("/");
-          if (shell) return shell;
-        }
-        throw new Error("offline-and-uncached");
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    if (asset) {
+      const cached = await cache.match(req);
+      if (cached) return cached;
+    }
+    try {
+      const fresh = await fetch(req);
+      if (fresh.status === 200 && fresh.type === "basic" && !/\b(private|no-store)\b/i.test(fresh.headers.get("cache-control") || "")) {
+        try { await cache.put(req, fresh.clone()); } catch { /* Works online even if storage is unavailable. */ }
+      } else if (fresh.status === 404 || fresh.status === 410) {
+        try { await cache.delete(req); } catch { /* Don't let storage change the HTTP response. */ }
       }
-    })(),
-  );
+      return fresh;
+    } catch (error) {
+      const cached = await cache.match(req);
+      if (cached) return cached;
+      throw error;
+    }
+  })());
 });

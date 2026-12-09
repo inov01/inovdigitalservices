@@ -8,7 +8,7 @@ export function useScrollReveal(threshold = 0.12) {
     const el = ref.current
     if (!el) return
     // Respect prefers-reduced-motion
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setVisible(true)
       return
     }

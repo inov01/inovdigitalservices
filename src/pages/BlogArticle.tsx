@@ -8,6 +8,10 @@ import ArticleAudio from "../components/ArticleAudio"
 import { useSettings } from "../context/AppSettings"
 import { track } from "../lib/analytics"
 import { applyPageMeta } from "../lib/seo"
+import { useBlogBodies } from "../hooks/useBlogBodies"
+import useReducedMotion from "../hooks/useReducedMotion"
+import NotFound from "./NotFound"
+import { ARTICLES, articleLocales, type ArticleSummary } from "../data/blogArticles"
 import logo from "../imports/logo.webp"
 
 // Heading + copy for the "work from our portfolio" showcase, per language.
@@ -37,35 +41,46 @@ const CTA: Record<string, { title: string; btn: string; pricing: string; quote: 
   de: { title: "Bereit, für Ihre Marke aktiv zu werden?", btn: "Mein Projekt besprechen", pricing: "Preise ansehen", quote: "Kostenloses Angebot" },
   ar: { title: "هل أنت مستعد للتحرك من أجل علامتك؟", btn: "لنتحدث عن مشروعي", pricing: "شاهد الأسعار", quote: "عرض سعر مجاني" },
 }
+const CONTENTS = { fr: "Dans cet article", en: "In this article", es: "En este artículo", ht: "Nan atik sa a", pt: "Neste artigo", it: "In questo articolo", de: "In diesem Artikel", ar: "في هذا المقال" }
 
 export default function BlogArticle() {
   const { slug } = useParams<{ slug: string }>()
-  const { lang } = useSettings()
+  const { lang, t } = useSettings()
+  const reducedMotion = useReducedMotion()
   const navigate = useNavigate()
   const location = useLocation()
   const ui = UI[lang] ?? UI.fr
-  const { articles, imageFor, slugFor, idFromSlug } = useBlogArticles()
+  const { articles, imageFor, slugFor, idFromSlug, settingsStatus, removed } = useBlogArticles()
   // Resolve the SEO slug (e.g. "logo-professionnel") to the article id, while
   // still accepting a bare id ("logo") for backwards-compatible links.
   const resolvedId = slug ? idFromSlug(slug) : undefined
-  const article = articles.find((a) => a.id === resolvedId)
+  const locales = resolvedId ? articleLocales(resolvedId) : []
+  const articleLang = locales.includes(lang) ? lang : locales[0] ?? lang
+  const summary: (ArticleSummary & { body?: string[] }) | undefined = articles.find((a) => a.id === resolvedId) ??
+    (resolvedId && !removed.includes(resolvedId) ? ARTICLES[articleLang].find((a) => a.id === resolvedId) : undefined)
+  const builtin = !!summary && !summary.body
+  const { bodies, failed } = useBlogBodies(articleLang, builtin)
+  const body = summary && (summary.body ?? bodies?.[summary.id])
+  const article = summary && body ? { ...summary, body } : undefined
   const cta = CTA[lang] ?? CTA.fr
+  const canonicalSlug = summary ? slugFor(summary.id) : undefined
+  const imageUrl = summary ? imageFor(summary.id)?.url : undefined
 
   useEffect(() => {
-    window.scrollTo(0, 0)
-    if (article) {
-      const base = `${window.location.origin}/blog/${slugFor(article.id)}`
-      const canonical = lang && lang !== "fr" ? `${base}?lang=${lang}` : base
+    if (summary && canonicalSlug) {
+      const base = `/blog/${canonicalSlug}`
       applyPageMeta({
-        title: `${article.title}, INOV Digital Services`,
-        description: article.excerpt,
-        url: canonical,
-        image: imageFor(article.id)?.url,
+        title: `${summary.title}, INOV Digital Services`,
+        description: summary.excerpt,
+        url: builtin ? `${base}?lang=${articleLang}` : base,
+        image: imageUrl,
         type: "article",
-        alternatesBase: base,
+        alternatesBase: builtin ? base : undefined,
+        alternates: locales,
+        lang: articleLang,
       })
     }
-  }, [article, lang])
+  }, [summary, canonicalSlug, imageUrl, articleLang, builtin, locales])
 
   const related = article ? articles.filter((a) => a.id !== article.id).slice(0, 3) : []
   const showcase = article ? worksByCategories(ARTICLE_WORK_CATEGORIES[article.id] ?? [], 6) : []
@@ -78,31 +93,30 @@ export default function BlogArticle() {
   const inlineWork = !vid && showcase.length > 0 ? showcase[0] : null
   const gridWorks = inlineWork ? showcase.slice(1) : showcase
 
-  // Unknown slug, send back to the blog list.
-  useEffect(() => {
-    if (slug && !article) navigate("/blog", { replace: true })
-  }, [slug, article, navigate])
-
-  if (!article) return null
+  if (!summary && settingsStatus === "ready") return <NotFound />
+  if (failed || (!summary && settingsStatus === "failed")) throw new Error("Article unavailable")
+  if (!article) return <p role="status" style={{ minHeight: "60vh", padding: "40px var(--section-px)" }}>{t.loader.loading}</p>
 
   const Icon = ARTICLE_ICON[article.id] ?? Globe
 
   const img = imageFor(article.id)
   const canGoBack = location.key !== "default"
+  const contents = article.id === "inov-digital-services" ? article.body.flatMap((text, index) =>
+    text.startsWith("## ") ? [{ id: `section-${index}`, title: text.slice(3) }] : [],
+  ) : []
 
   return (
     <article style={{ background: "#fff", paddingBottom: 88, minHeight: "70vh" }}>
       {/* Hero image full-width */}
       <div style={{ width: "100%", height: "clamp(220px, 38vw, 420px)", background: "var(--ds-bg-sec)", overflow: "hidden", position: "relative" }}>
-        {vid ? (
+        {vid && !reducedMotion ? (
           <video
             src={vid.url}
             poster={img?.url}
-            autoPlay
             muted
-            loop
             playsInline
-            preload="metadata"
+            controls
+            preload="none"
             aria-label={vid.alt}
             style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
           />
@@ -154,7 +168,7 @@ export default function BlogArticle() {
           </span>
         </div>
 
-        <h1 style={{ fontFamily: "'Outfit', sans-serif", fontSize: "clamp(1.9rem, 5vw, 2.6rem)", fontWeight: 800, color: "#000", lineHeight: 1.2, marginBottom: 22 }}>{article.title}</h1>
+        <h1 lang={articleLang} dir="auto" style={{ fontFamily: "'Outfit', sans-serif", fontSize: "clamp(1.9rem, 5vw, 2.6rem)", fontWeight: 800, color: "#000", lineHeight: 1.2, marginBottom: 22 }}>{article.title}</h1>
 
         {/* Share, top of article */}
         <div style={{ borderTop: "1px solid rgba(0,0,0,0.08)", borderBottom: "1px solid rgba(0,0,0,0.08)", padding: "16px 0", marginBottom: 32 }}>
@@ -162,11 +176,20 @@ export default function BlogArticle() {
         </div>
 
         {/* Listen to the article (text-to-speech) */}
-        <ArticleAudio text={[article.title, ...article.body].join(". ")} lang={lang} />
+        <ArticleAudio text={[article.title, ...article.body].join(". ")} lang={articleLang} />
 
-        {article.body.map((p, i) => (
+        {contents.length > 0 && (
+          <nav aria-label={CONTENTS[lang]} style={{ marginBlock: 24, padding: 20, border: "1px solid var(--ds-border)", borderRadius: "var(--r-lg)", background: "var(--ds-bg-sec)" }}>
+            <h2 style={{ fontSize: 18, fontWeight: 800, marginBottom: 10 }}>{CONTENTS[lang]}</h2>
+            <ol style={{ listStyle: "decimal", paddingInlineStart: 24, margin: 0 }}>
+              {contents.map(({ id, title }) => <li key={id}><a href={`#${id}`} style={{ textDecoration: "underline" }}>{title}</a></li>)}
+            </ol>
+          </nav>
+        )}
+
+        <div lang={articleLang} dir={articleLang === "ar" ? "rtl" : "ltr"}>{article.body.map((p, i) => (
           <Fragment key={i}>
-            <Paragraph text={p} />
+            <Paragraph text={p} id={contents.length ? `section-${i}` : undefined} />
             {i === 1 && inlineWork && (
               <figure style={{ margin: "10px 0 34px" }}>
                 <div style={{ borderRadius: "var(--r-lg)", overflow: "hidden", background: "var(--ds-bg-sec)" }}>
@@ -184,7 +207,7 @@ export default function BlogArticle() {
               </figure>
             )}
           </Fragment>
-        ))}
+        ))}</div>
 
         {/* Share, bottom of article */}
         <div style={{ borderTop: "1px solid rgba(0,0,0,0.08)", marginTop: 32, paddingTop: 24 }}>

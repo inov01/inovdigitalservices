@@ -26,7 +26,6 @@ export default defineConfig(({ mode }) => {
         output: {
           advancedChunks: {
             groups: [
-              { name: 'i18n', test: /[\\/]src[\\/]i18n[\\/]/ },
               { name: 'vendor-react', test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
               { name: 'vendor-icons', test: /[\\/]node_modules[\\/]lucide-react[\\/]/ },
             ],

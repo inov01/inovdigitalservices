@@ -2,6 +2,7 @@ import { useState, useEffect } from "react"
 import { ChevronUp, ChevronDown } from "lucide-react"
 import { useSettings } from "../context/AppSettings"
 import { NAV_ITEMS } from "../data/nav"
+import { smoothScrollToId } from "../lib/smoothScroll"
 
 export default function PageNav() {
   const { t } = useSettings()
@@ -20,6 +21,7 @@ export default function PageNav() {
     .map((i) => ({ id: i.id, label: t.nav[i.key] }))
 
   useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return
     // Track each section's current visibility ratio so that when several are on
     // screen at once we activate the most-visible (topmost) one deterministically,
     // rather than whichever fired last.
@@ -27,7 +29,8 @@ export default function PageNav() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          ratios.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0)
+          const id = e.target.getAttribute("data-section-anchor") ?? e.target.id
+          ratios.set(id, e.isIntersecting ? e.intersectionRatio : 0)
         })
         let best: string | null = null
         let bestRatio = 0
@@ -44,7 +47,7 @@ export default function PageNav() {
       { threshold: [0.25, 0.5, 0.75] }
     )
     sections.forEach((s) => {
-      const el = document.getElementById(s.id)
+      const el = document.querySelector(`[data-section-anchor="${s.id}"]`) ?? document.getElementById(s.id)
       if (el) observer.observe(el)
     })
     return () => observer.disconnect()
@@ -54,7 +57,7 @@ export default function PageNav() {
   const currentIdx = sections.findIndex((s) => s.id === active)
 
   function scrollTo(id: string) {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+    smoothScrollToId(id)
   }
 
   function goUp() {

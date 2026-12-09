@@ -2,6 +2,7 @@ import { useEffect } from "react"
 import { Link } from "react-router"
 import { Home, ArrowRight, MessageSquare } from "lucide-react"
 import { useSettings } from "../context/AppSettings"
+import { setNoIndex } from "../lib/seo"
 import logo from "../imports/logo.webp"
 
 const COPY: Record<string, {
@@ -76,6 +77,11 @@ export default function NotFound() {
 
   useEffect(() => {
     document.title = `${c.label}, INOV Digital Services`
+    setNoIndex()
+    return () => {
+      const robots = document.querySelector('meta[name="robots"]')
+      if (robots?.getAttribute("content") === "noindex, follow") robots.setAttribute("content", "index, follow")
+    }
   }, [c.label])
 
   return (

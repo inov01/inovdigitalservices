@@ -31,9 +31,12 @@ function adminToAlbum(a: AdminAlbum): Album {
   }
 }
 
+import { selectPortfolioServices } from "../lib/portfolioQuote"
+import { siteOrigin } from "../lib/site"
+
 function requestSimilarProject(serviceIds: number[]) {
+  selectPortfolioServices(serviceIds)
   smoothScrollToId("pricing")
-  window.dispatchEvent(new CustomEvent("preselect-services", { detail: serviceIds }))
 }
 
 // Desktop: 2 full cards + half peek. Mobile: 2 full cards + 5% peek of next.
@@ -787,7 +790,7 @@ function ShareButton({ albumId, client, tagline }: { albumId: string; client: st
   const l = SHARE_L[lang] ?? SHARE_L.fr
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
-  const url = `${typeof window !== "undefined" ? window.location.origin : "https://inovdigitalservices.com"}/portfolio/${albumId}`
+  const url = `${siteOrigin()}/portfolio/${albumId}`
   const text = `${l.text(client)}${tagline ? `, ${tagline}` : ""}`
 
   async function onShare() {

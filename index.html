@@ -8,10 +8,10 @@
 
     <!-- SEO, static defaults match the site's primary language (fr = <html lang>);
          applySeo() rewrites title/description/OG/canonical/hreflang per language on load. -->
-    <meta name="description" content="Studio de branding en Haïti : logos, packaging, affiches, motion design et design web &amp; UI/UX. 20+ marques, 80+ visuels livrés. Livraison dès 48h." />
+    <meta name="description" content="Studio de branding en Haïti : logos, packaging, affiches, motion design et design web &amp; UI/UX." />
     <meta name="theme-color" content="#f7601b" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://inovdigitalservices.com/" />
+    <link rel="canonical" href="https://inov-digital-services.vercel.app/" />
 
     <!-- Fonts are self-hosted via @fontsource-variable (bundled by Vite, served
          from /assets), no external Google Fonts request, no render-blocking link. -->
@@ -27,38 +27,30 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="INOV Digital Services" />
     <meta property="og:title" content="INOV Digital Services, Branding, Logos &amp; Design" />
-    <meta property="og:description" content="Studio de branding en Haïti : logos, packaging, affiches, motion design et design web &amp; UI/UX. 20+ marques, 80+ visuels livrés. Livraison dès 48h." />
-    <meta property="og:image" content="https://inovdigitalservices.com/og-image.png" />
-    <meta property="og:url" content="https://inovdigitalservices.com/" />
+    <meta property="og:description" content="Studio de branding en Haïti : logos, packaging, affiches, motion design et design web &amp; UI/UX." />
+    <meta property="og:image" content="https://inov-digital-services.vercel.app/og-image.png" />
+    <meta property="og:url" content="https://inov-digital-services.vercel.app/" />
     <meta property="og:locale" content="fr_FR" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="INOV Digital Services, Branding, Logos &amp; Design" />
-    <meta name="twitter:description" content="Studio de branding en Haïti : logos, packaging, affiches, motion design et design web &amp; UI/UX. 20+ marques, 80+ visuels livrés. Livraison dès 48h." />
-    <meta name="twitter:image" content="https://inovdigitalservices.com/og-image.png" />
+    <meta name="twitter:description" content="Studio de branding en Haïti : logos, packaging, affiches, motion design et design web &amp; UI/UX." />
+    <meta name="twitter:image" content="https://inov-digital-services.vercel.app/og-image.png" />
 
-    <!-- Structured data + absolute URLs, resolved against the live origin so no
-         domain is hard-coded. Injected into <head> only, no visible effect. -->
+    <!-- Search metadata follows the address that serves the site. -->
     <script>
       (function () {
         try {
-          var origin = window.location.origin;
+          var host = window.location.hostname;
+          var origin = host === "www.inovdigitalservices.com" ? "https://inovdigitalservices.com" : window.location.origin;
           var img = origin + "/og-image.png";
-          var setAttr = function (sel, attr, val) {
-            var el = document.querySelector(sel);
-            if (el) el.setAttribute(attr, val);
-          };
-          setAttr('link[rel="canonical"]', "href", origin + "/");
-          setAttr('meta[property="og:url"]', "content", origin + "/");
-          setAttr('meta[property="og:image"]', "content", img);
-          setAttr('meta[name="twitter:image"]', "content", img);
 
           var ld = {
             "@context": "https://schema.org",
             "@type": "ProfessionalService",
             "name": "INOV Digital Services",
-            "description": "Studio de branding et design : logos, packaging, affiches, motion design et sites vitrines. 20+ marques accompagnées, 80+ visuels livrés.",
+            "description": "Studio de branding et design : logos, packaging, affiches, motion design et sites vitrines.",
             "url": origin + "/",
             "logo": img,
             "image": img,

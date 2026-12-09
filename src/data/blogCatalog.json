@@ -1,0 +1,2636 @@
+{
+  "slugs": {
+    "logo": "logo-professionnel",
+    "couleurs": "couleurs-de-marque",
+    "presence": "presence-en-ligne",
+    "erreurs": "erreurs-branding",
+    "site": "site-web-professionnel",
+    "video": "video-marketing",
+    "packaging": "packaging-design",
+    "print": "supports-print",
+    "carte": "carte-de-visite",
+    "motion": "motion-design",
+    "presentation": "presentation-professionnelle",
+    "reseaux": "community-management",
+    "instagram": "optimiser-profil-instagram",
+    "flyer": "flyer-efficace",
+    "affiche": "affiche-publicitaire",
+    "typographie": "choisir-typographie",
+    "nom": "nom-de-marque",
+    "charte": "charte-graphique",
+    "services": "retouche-montage-conception",
+    "whatsapp": "whatsapp-business",
+    "ads": "publicite-payante",
+    "storytelling": "storytelling-de-marque",
+    "slogan": "slogan-efficace",
+    "newsletter": "newsletter-email-marketing",
+    "seo": "referencement-local-google",
+    "ecommerce": "vendre-en-ligne-boutique",
+    "fidelisation": "fideliser-ses-clients",
+    "tendances": "tendances-design-2026",
+    "budget": "budget-branding",
+    "refonte": "refonte-image-de-marque",
+    "vectorisation": "vectorisation-de-logo",
+    "pixelisation": "pixelisation-et-resolution",
+    "ia-design": "intelligence-artificielle-design",
+    "animation-flyer": "animation-de-flyer-evenementiel"
+  },
+  "images": {
+    "logo": {
+      "url": "https://images.unsplash.com/photo-1764737740462-2a310c7b2c39?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Designer esquissant un logo avec des outils créatifs"
+    },
+    "couleurs": {
+      "url": "https://images.unsplash.com/photo-1716471330463-f475b00f0506?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Bureau avec échantillons de couleurs, crayons et guide de palette de marque"
+    },
+    "presence": {
+      "url": "https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Icônes des réseaux sociaux sur écran de smartphone, présence en ligne"
+    },
+    "erreurs": {
+      "url": "https://images.unsplash.com/photo-1645658043538-fc2bb1702cfe?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Livre Designing Brand Identity, erreurs de branding à éviter"
+    },
+    "site": {
+      "url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Écran d'ordinateur portable affichant du code, création de site web professionnel"
+    },
+    "video": {
+      "url": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Timeline de montage vidéo avec des clips colorés sur écran sombre"
+    },
+    "packaging": {
+      "url": "https://images.unsplash.com/photo-1595246007497-15e0ed4b8d96?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Emballage produit soigné sur une table, packaging design"
+    },
+    "print": {
+      "url": "https://images.unsplash.com/photo-1695634621375-0b66a9d5d1bc?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Brochure imprimée pliée, supports print professionnels"
+    },
+    "carte": {
+      "url": "https://images.unsplash.com/photo-1777652918753-d66882b15391?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Deux cartes de visite posées sur une surface en bois"
+    },
+    "motion": {
+      "url": "https://images.unsplash.com/photo-1618172193763-c511deb635ca?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Formes abstraites colorées en spirale, motion design et animation"
+    },
+    "presentation": {
+      "url": "https://images.unsplash.com/photo-1597931957399-211f0291bb35?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Ordinateur portable affichant une présentation professionnelle sur une table"
+    },
+    "reseaux": {
+      "url": "https://images.unsplash.com/photo-1724862936518-ae7fcfc052c1?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Main tenant un smartphone affichant des réseaux sociaux"
+    },
+    "instagram": {
+      "url": "https://images.unsplash.com/photo-1596526131090-bcbe09e432d3?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Icône de l'application Instagram sur un écran de smartphone"
+    },
+    "flyer": {
+      "url": "https://images.unsplash.com/photo-1695634621375-0b66a9d5d1bc?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Support imprimé posé sur une surface, flyer"
+    },
+    "affiche": {
+      "url": "https://images.unsplash.com/photo-1635873432087-50eba4c4392d?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Panneau d'affichage publicitaire éclairé en ville"
+    },
+    "typographie": {
+      "url": "https://images.unsplash.com/photo-1533226458520-6f71cffeaa6a?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Mur de lettres typographiques noires, typographie"
+    },
+    "nom": {
+      "url": "https://images.unsplash.com/photo-1613759612065-d5971d32ca49?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Mur couvert de logos et d'images de marques"
+    },
+    "charte": {
+      "url": "https://images.unsplash.com/photo-1645658043538-fc2bb1702cfe?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Guide d'identité de marque ouvert, charte graphique"
+    },
+    "services": {
+      "url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Écran d'ordinateur avec un logiciel d'édition, retouche, montage et conception"
+    },
+    "whatsapp": {
+      "url": "https://images.unsplash.com/photo-1603145733146-ae562a55031e?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Smartphone affichant des applications de messagerie et réseaux"
+    },
+    "ads": {
+      "url": "https://images.unsplash.com/photo-1513757378314-e46255f6ed16?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Panneau publicitaire vierge, publicité payante"
+    },
+    "storytelling": {
+      "url": "https://images.unsplash.com/photo-1563279699-4c5dfcab048c?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Équipe en réunion autour d'une table, stratégie de marque"
+    },
+    "slogan": {
+      "url": "https://images.unsplash.com/photo-1610454059909-f9a5a6eb4e58?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Lettres et mots découpés en rouge et noir, slogan"
+    },
+    "newsletter": {
+      "url": "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Personne utilisant un ordinateur portable pour rédiger un e-mail"
+    },
+    "seo": {
+      "url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Écran affichant du code, référencement et site web"
+    },
+    "ecommerce": {
+      "url": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Personne payant en ligne avec une carte devant un ordinateur portable"
+    },
+    "fidelisation": {
+      "url": "https://images.unsplash.com/photo-1582005450386-52b25f82d9bb?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Trois personnes collaborant devant des ordinateurs portables"
+    },
+    "tendances": {
+      "url": "https://images.unsplash.com/photo-1461958508236-9a742665a0d5?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Découpes colorées en gros plan, tendances design"
+    },
+    "budget": {
+      "url": "https://images.unsplash.com/photo-1716471330463-f475b00f0506?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Bureau avec échantillons de couleurs et outils de design, budget"
+    },
+    "refonte": {
+      "url": "https://images.unsplash.com/photo-1764737740462-2a310c7b2c39?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Designer esquissant un nouveau logo, refonte de marque"
+    },
+    "communication-visuelle": {
+      "url": "https://images.unsplash.com/photo-1461958508236-9a742665a0d5?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Formes et découpes colorées, la communication visuelle"
+    },
+    "moodboard": {
+      "url": "https://images.unsplash.com/photo-1716471330463-f475b00f0506?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Échantillons de couleurs et références visuelles sur un bureau, moodboard"
+    },
+    "reel": {
+      "url": "https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Smartphone affichant des vidéos courtes sur les réseaux sociaux, Reels"
+    },
+    "carrousel": {
+      "url": "https://images.unsplash.com/photo-1596526131090-bcbe09e432d3?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Application de réseau social sur un écran de smartphone, carrousel"
+    },
+    "banniere": {
+      "url": "https://images.unsplash.com/photo-1618172193763-c511deb635ca?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Formes abstraites colorées, bannière et couverture"
+    },
+    "coherence": {
+      "url": "https://images.unsplash.com/photo-1645658043538-fc2bb1702cfe?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Guide d'identité de marque ouvert, cohérence visuelle"
+    },
+    "retouche": {
+      "url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Écran d'ordinateur portable avec un logiciel d'édition, retouche photo"
+    },
+    "infographie": {
+      "url": "https://images.unsplash.com/photo-1461958508236-9a742665a0d5?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Découpes colorées organisées, infographie"
+    },
+    "miniature": {
+      "url": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Timeline de montage vidéo sur un écran, miniature vidéo"
+    },
+    "montage": {
+      "url": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Logiciel de montage vidéo avec des clips sur une timeline, montage"
+    },
+    "vectorisation": {
+      "url": "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Logo redessiné en courbes vectorielles sur un écran de design"
+    },
+    "pixelisation": {
+      "url": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Gros plan sur des pixels d'une image agrandie, résolution"
+    },
+    "ia-design": {
+      "url": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Interface d'intelligence artificielle générant des visuels de design"
+    },
+    "animation-flyer": {
+      "url": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1200&h=630&fit=crop&auto=format",
+      "alt": "Timeline de montage vidéo pour l'animation d'un flyer événementiel"
+    },
+    "inov-digital-services": {
+      "url": "/og-image.png",
+      "alt": "INOV Digital Services"
+    }
+  },
+  "ui": {
+    "fr": {
+      "tag": "Conseils",
+      "title": "Nos conseils branding",
+      "sub": "Des idées concrètes pour renforcer votre image de marque et attirer plus de clients.",
+      "read": "min de lecture",
+      "cta": "Lire l'article",
+      "back": "Fermer",
+      "download": "Télécharger en PDF"
+    },
+    "en": {
+      "tag": "Insights",
+      "title": "Our branding tips",
+      "sub": "Practical ideas to strengthen your brand image and attract more clients.",
+      "read": "min read",
+      "cta": "Read article",
+      "back": "Close",
+      "download": "Download as PDF"
+    },
+    "es": {
+      "tag": "Consejos",
+      "title": "Nuestros consejos de branding",
+      "sub": "Ideas concretas para reforzar tu imagen de marca y atraer más clientes.",
+      "read": "min de lectura",
+      "cta": "Leer artículo",
+      "back": "Cerrar",
+      "download": "Descargar en PDF"
+    },
+    "ht": {
+      "tag": "Konsèy",
+      "title": "Konsèy branding nou yo",
+      "sub": "Lide konkrè pou ranfòse imaj mak ou epi atire plis kliyan.",
+      "read": "min lekti",
+      "cta": "Li atik la",
+      "back": "Fèmen",
+      "download": "Telechaje an PDF"
+    },
+    "pt": {
+      "tag": "Dicas",
+      "title": "Nossas dicas de branding",
+      "sub": "Ideias concretas para reforçar sua imagem de marca e atrair mais clientes.",
+      "read": "min de leitura",
+      "cta": "Ler artigo",
+      "back": "Fechar",
+      "download": "Baixar em PDF"
+    },
+    "it": {
+      "tag": "Consigli",
+      "title": "I nostri consigli di branding",
+      "sub": "Idee concrete per rafforzare la tua immagine di marca e attirare più clienti.",
+      "read": "min di lettura",
+      "cta": "Leggi l'articolo",
+      "back": "Chiudi",
+      "download": "Scarica in PDF"
+    },
+    "de": {
+      "tag": "Tipps",
+      "title": "Unsere Branding-Tipps",
+      "sub": "Konkrete Ideen, um Ihr Markenimage zu stärken und mehr Kunden zu gewinnen.",
+      "read": "Min. Lesezeit",
+      "cta": "Artikel lesen",
+      "back": "Schließen",
+      "download": "Als PDF herunterladen"
+    },
+    "ar": {
+      "tag": "نصائح",
+      "title": "نصائحنا في العلامة التجارية",
+      "sub": "أفكار عملية لتعزيز صورة علامتك التجارية وجذب المزيد من العملاء.",
+      "read": "دقيقة قراءة",
+      "cta": "اقرأ المقال",
+      "back": "إغلاق",
+      "download": "تحميل بصيغة PDF"
+    }
+  },
+  "summaries": {
+    "fr": [
+      {
+        "id": "inov-digital-services",
+        "tag": "INOV",
+        "read": 14,
+        "title": "INOV Digital Services : l'agence créative qui fait grandir les marques haïtiennes",
+        "excerpt": "Design graphique, branding, web et formations : notre histoire, nos services, notre méthode et les raisons pour lesquelles des entrepreneurs nous font confiance."
+      },
+      {
+        "id": "logo",
+        "tag": "Branding",
+        "read": 4,
+        "title": "5 signes qu'il est temps de refaire votre logo",
+        "excerpt": "Un logo dépassé fait fuir les clients avant même qu'ils vous parlent. Voici comment savoir si le vôtre vous coûte des ventes."
+      },
+      {
+        "id": "couleurs",
+        "tag": "Design",
+        "read": 3,
+        "title": "Comment bien choisir les couleurs de votre marque",
+        "excerpt": "Les couleurs ne sont pas qu'une question de goût : elles influencent directement la perception et la décision d'achat."
+      },
+      {
+        "id": "presence",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Pourquoi votre entreprise a besoin d'une présence en ligne pro",
+        "excerpt": "Vos clients vous cherchent en ligne avant de vous contacter. Ce qu'ils trouvent décide s'ils vous font confiance."
+      },
+      {
+        "id": "erreurs",
+        "tag": "Branding",
+        "read": 5,
+        "title": "7 erreurs de branding qui font fuir vos clients",
+        "excerpt": "Un aperçu de notre guide gratuit : les 7 pièges les plus courants qui coûtent des ventes à votre marque, et comment les éviter."
+      },
+      {
+        "id": "site",
+        "tag": "Site web",
+        "read": 5,
+        "title": "Pourquoi un site web professionnel change tout pour votre activité",
+        "excerpt": "Votre site travaille pour vous 24h/24, même quand vous dormez. C'est votre vendeur le plus fiable, à condition qu'il soit bien conçu."
+      },
+      {
+        "id": "video",
+        "tag": "Vidéo",
+        "read": 4,
+        "title": "La vidéo : le format qui capte l'attention et fait vendre",
+        "excerpt": "La vidéo génère plus d'engagement que tout autre format. Bien montée, elle raconte votre marque en quelques secondes, et donne envie d'acheter."
+      },
+      {
+        "id": "packaging",
+        "tag": "Packaging",
+        "read": 4,
+        "title": "Le packaging : votre meilleur vendeur en rayon",
+        "excerpt": "En rayon, votre emballage a trois secondes pour convaincre. Un packaging soigné ne protège pas seulement le produit, il déclenche l'achat."
+      },
+      {
+        "id": "print",
+        "tag": "Print",
+        "read": 3,
+        "title": "Le print n'est pas mort : pourquoi vos supports imprimés comptent encore",
+        "excerpt": "À l'ère du tout-numérique, un support imprimé de qualité laisse une trace physique et mémorable. Bien conçu, il prolonge votre marque dans le réel."
+      },
+      {
+        "id": "communication-visuelle",
+        "tag": "Design",
+        "read": 4,
+        "title": "La communication visuelle : ce que c'est, et pourquoi elle vend pour vous",
+        "excerpt": "Avant même de lire un mot, votre client a déjà jugé votre marque sur ce qu'il voit. Voici comment transformer ce réflexe en avantage."
+      },
+      {
+        "id": "moodboard",
+        "tag": "Design",
+        "read": 3,
+        "title": "Le moodboard : l'étape qui garantit un design réussi",
+        "excerpt": "Avant la première maquette, il y a le moodboard. C'est là que l'on aligne votre vision et la nôtre, pour éviter les allers-retours coûteux."
+      },
+      {
+        "id": "reel",
+        "tag": "Vidéo",
+        "read": 4,
+        "title": "Reels : comment un montage soigné capte l'attention en 3 secondes",
+        "excerpt": "Le Reel est le format le plus vu du moment. Bien monté à partir de vos propres images, il propulse votre marque là où sont vos clients."
+      },
+      {
+        "id": "carrousel",
+        "tag": "Réseaux sociaux",
+        "read": 3,
+        "title": "Le carrousel Instagram : le format qui fait défiler… et convertir",
+        "excerpt": "Le carrousel garde vos abonnés plus longtemps et raconte une histoire, slide après slide. Bien conçu, c'est un mini-argumentaire de vente."
+      },
+      {
+        "id": "banniere",
+        "tag": "Design",
+        "read": 3,
+        "title": "La bannière web : votre panneau d'affichage numérique",
+        "excerpt": "En-tête de page, couverture de réseau, bannière de campagne : c'est souvent le premier visuel que voit un visiteur. Il doit convaincre en un instant."
+      },
+      {
+        "id": "coherence",
+        "tag": "Branding",
+        "read": 4,
+        "title": "La cohérence visuelle : le secret des marques qu'on reconnaît",
+        "excerpt": "Les marques mémorables ne sont pas les plus créatives, mais les plus constantes. Voici pourquoi la cohérence vaut de l'or."
+      },
+      {
+        "id": "menu",
+        "tag": "Design",
+        "read": 3,
+        "title": "Le menu design : transformer votre carte en outil de vente",
+        "excerpt": "Un menu n'est pas une simple liste de prix. Bien conçu, il oriente les choix, valorise vos produits et augmente le panier moyen."
+      },
+      {
+        "id": "enseigne",
+        "tag": "Design",
+        "read": 3,
+        "title": "L'enseigne et la signalétique : votre marque dans la rue",
+        "excerpt": "Votre devanture est une publicité permanente vue par des centaines de passants chaque jour. Son design décide s'ils entrent ou passent leur chemin."
+      },
+      {
+        "id": "goodies",
+        "tag": "Branding",
+        "read": 3,
+        "title": "Les goodies : faire de vos clients des ambassadeurs",
+        "excerpt": "T-shirt, tote bag, mug, sticker : un objet bien conçu à votre marque devient une publicité mobile que vos clients portent avec fierté."
+      },
+      {
+        "id": "infographie",
+        "tag": "Design",
+        "read": 4,
+        "title": "L'infographie : rendre vos informations claires et partageables",
+        "excerpt": "Un chiffre noyé dans un texte est oublié ; le même chiffre en image est retenu et partagé. L'infographie transforme l'information en impact."
+      },
+      {
+        "id": "carte",
+        "tag": "Print",
+        "read": 4,
+        "title": "La carte de visite qui fait revenir vos clients",
+        "excerpt": "À l'ère du numérique, une carte de visite bien pensée reste l'un des outils les plus puissants pour marquer les esprits et déclencher le rappel."
+      },
+      {
+        "id": "motion",
+        "tag": "Vidéo",
+        "read": 5,
+        "title": "Le motion design : capter l'attention en 3 secondes",
+        "excerpt": "Sur les réseaux, vous avez trois secondes pour convaincre. Le motion design est l'arme qui transforme un scroll distrait en client attentif."
+      },
+      {
+        "id": "presentation",
+        "tag": "Business",
+        "read": 4,
+        "title": "La présentation qui convainc vos partenaires",
+        "excerpt": "Une bonne idée mal présentée reste une idée ratée. Voici comment une présentation professionnelle transforme votre discours en décision."
+      },
+      {
+        "id": "reseaux",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Community management : gérer vos réseaux comme un pro",
+        "excerpt": "Publier au hasard ne suffit plus. Une gestion réfléchie de vos réseaux transforme des abonnés passifs en clients fidèles."
+      },
+      {
+        "id": "instagram",
+        "tag": "Marketing",
+        "read": 3,
+        "title": "Optimiser votre profil Instagram pour vraiment vendre",
+        "excerpt": "Votre profil Instagram est une vitrine. En quelques secondes, il doit dire qui vous êtes, ce que vous vendez et pourquoi vous croire."
+      },
+      {
+        "id": "flyer",
+        "tag": "Print",
+        "read": 3,
+        "title": "Le flyer parfait : capter l'attention en un coup d'œil",
+        "excerpt": "Un flyer a deux secondes pour convaincre avant d'atterrir à la poubelle. Bien conçu, il devient un vendeur de poche redoutable."
+      },
+      {
+        "id": "affiche",
+        "tag": "Print",
+        "read": 3,
+        "title": "L'affiche publicitaire qui arrête les passants",
+        "excerpt": "Une affiche est lue en marchant, de loin, en une fraction de seconde. Son efficacité tient à une règle : la simplicité qui frappe."
+      },
+      {
+        "id": "typographie",
+        "tag": "Design",
+        "read": 4,
+        "title": "Bien choisir vos polices : la typographie qui parle",
+        "excerpt": "Les polices ne sont pas neutres : elles ont une voix. Le bon choix rend votre marque crédible ; le mauvais la dessert en silence."
+      },
+      {
+        "id": "nom",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Trouver le nom de marque qui marque les esprits",
+        "excerpt": "Un bon nom se retient, se prononce et se cherche facilement. C'est le premier mot de votre marque, autant qu'il soit le bon."
+      },
+      {
+        "id": "charte",
+        "tag": "Branding",
+        "read": 4,
+        "title": "La charte graphique : le mode d'emploi de votre marque",
+        "excerpt": "Sans règles écrites, votre image se disperse. Une charte graphique garde votre marque cohérente, partout et par tout le monde."
+      },
+      {
+        "id": "services",
+        "tag": "Nos services",
+        "read": 4,
+        "title": "Retouche, montage, conception : ce que nous faisons vraiment",
+        "excerpt": "Pour éviter tout malentendu : nous ne sommes ni photographes, ni vidéastes, ni imprimeurs. Voici précisément ce que nous faisons, et ce que nous ne faisons pas."
+      },
+      {
+        "id": "whatsapp",
+        "tag": "Marketing",
+        "read": 3,
+        "title": "Vendre avec WhatsApp Business : le guide essentiel",
+        "excerpt": "Vos clients y sont déjà. Bien configuré, WhatsApp Business devient un canal de vente direct, rapide et personnel."
+      },
+      {
+        "id": "ads",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "La publicité payante : dépenser moins, vendre plus",
+        "excerpt": "Une bonne pub ciblée peut rapporter gros ; une mauvaise brûle votre budget. La différence se joue sur la préparation."
+      },
+      {
+        "id": "storytelling",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Le storytelling : raconter votre marque pour mieux vendre",
+        "excerpt": "Les gens n'achètent pas seulement un produit, ils achètent une histoire. La vôtre peut devenir votre meilleur argument."
+      },
+      {
+        "id": "slogan",
+        "tag": "Branding",
+        "read": 3,
+        "title": "Le slogan : une phrase qui reste en tête",
+        "excerpt": "Un bon slogan résume votre promesse en quelques mots et s'ancre dans l'esprit. Court, il fait pourtant un long travail."
+      },
+      {
+        "id": "newsletter",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "La newsletter : parler à vos clients en direct",
+        "excerpt": "Contrairement aux réseaux, votre liste d'abonnés vous appartient. La newsletter est le canal le plus fidèle pour vendre."
+      },
+      {
+        "id": "seo",
+        "tag": "Site web",
+        "read": 5,
+        "title": "Être trouvé sur Google : le référencement local",
+        "excerpt": "Vos clients cherchent vos services sur Google, ici et maintenant. Être bien placé, c'est capter cette intention d'achat."
+      },
+      {
+        "id": "ecommerce",
+        "tag": "Site web",
+        "read": 5,
+        "title": "Vendre en ligne : lancer votre boutique sans se tromper",
+        "excerpt": "Une boutique en ligne vend pendant que vous dormez, mais seulement si elle inspire confiance et facilite l'achat."
+      },
+      {
+        "id": "fidelisation",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Fidéliser vos clients : vendre plus sans chercher plus",
+        "excerpt": "Conquérir un nouveau client coûte cher ; garder un client existant coûte peu et rapporte plus. La fidélité est un actif."
+      },
+      {
+        "id": "tendances",
+        "tag": "Design",
+        "read": 4,
+        "title": "Les tendances design 2026 à connaître pour votre marque",
+        "excerpt": "Suivre les tendances sans s'y perdre : voici ce qui compte en 2026 pour rester actuel sans sacrifier votre identité."
+      },
+      {
+        "id": "budget",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Combien coûte un bon branding ? Parlons budget",
+        "excerpt": "Le prix d'un branding varie beaucoup, et le comprendre vous aide à investir juste, sans payer trop ni trop peu."
+      },
+      {
+        "id": "refonte",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Réussir la refonte de votre image de marque",
+        "excerpt": "Refaire son image est une opportunité, à condition de ne pas jeter ce qui fonctionne. Voici comment évoluer sans se renier."
+      },
+      {
+        "id": "vectorisation",
+        "tag": "Design",
+        "read": 4,
+        "title": "La vectorisation de logo : pourquoi c'est indispensable",
+        "excerpt": "Un logo en JPEG flou n'ira jamais sur une enseigne ou un t-shirt. La vectorisation le rend net à n'importe quelle taille, pour toujours."
+      },
+      {
+        "id": "pixelisation",
+        "tag": "Design",
+        "read": 4,
+        "title": "Pourquoi vos images sont floues ou pixelisées (et comment l'éviter)",
+        "excerpt": "Une image floue à l'impression peut ruiner un visuel autrement réussi. Voici ce qui cause la pixelisation, et comment ne plus jamais y être confronté."
+      },
+      {
+        "id": "ia-design",
+        "tag": "Nos services",
+        "read": 5,
+        "title": "Comment nous utilisons l'intelligence artificielle en design, chez INOV",
+        "excerpt": "L'IA ne remplace pas notre équipe : elle accélère certaines étapes pour que notre direction artistique aille plus loin, plus vite."
+      },
+      {
+        "id": "animation-flyer",
+        "tag": "Vidéo",
+        "read": 5,
+        "title": "L'animation de flyer événementiel : faire bouger votre affiche sur les réseaux",
+        "excerpt": "Un flyer statique passe inaperçu dans un fil qui bouge en permanence. Animé, il arrête le pouce et donne envie de venir à votre événement."
+      }
+    ],
+    "en": [
+      {
+        "id": "inov-digital-services",
+        "tag": "INOV",
+        "read": 14,
+        "title": "INOV Digital Services: the creative agency helping Haitian brands grow",
+        "excerpt": "Graphic design, branding, web and training: our story, our services, our method and why entrepreneurs trust us."
+      },
+      {
+        "id": "logo",
+        "tag": "Branding",
+        "read": 4,
+        "title": "5 signs it's time to redesign your logo",
+        "excerpt": "An outdated logo drives clients away before they even speak to you. Here's how to tell if yours is costing you sales."
+      },
+      {
+        "id": "couleurs",
+        "tag": "Design",
+        "read": 3,
+        "title": "How to choose the right colours for your brand",
+        "excerpt": "Colours aren't just a matter of taste, they directly influence perception and purchase decisions."
+      },
+      {
+        "id": "presence",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Why your business needs a professional online presence",
+        "excerpt": "Clients search for you online before reaching out. What they find decides whether they trust you."
+      },
+      {
+        "id": "erreurs",
+        "tag": "Branding",
+        "read": 5,
+        "title": "7 branding mistakes that scare your clients away",
+        "excerpt": "A preview of our free guide: the 7 most common pitfalls that cost your brand sales, and how to avoid each one."
+      },
+      {
+        "id": "site",
+        "tag": "Website",
+        "read": 5,
+        "title": "Why a professional website changes everything for your business",
+        "excerpt": "Your website works for you 24/7, even while you sleep. It's your most reliable salesperson, provided it's well built."
+      },
+      {
+        "id": "video",
+        "tag": "Video",
+        "read": 4,
+        "title": "Video: the format that grabs attention and drives sales",
+        "excerpt": "Video generates more engagement than any other format. Well edited, it tells your brand story in seconds, and makes people want to buy."
+      },
+      {
+        "id": "packaging",
+        "tag": "Packaging",
+        "read": 4,
+        "title": "Packaging: your best salesperson on the shelf",
+        "excerpt": "On the shelf, your packaging has three seconds to convince. Great packaging doesn't just protect the product, it triggers the purchase."
+      },
+      {
+        "id": "print",
+        "tag": "Print",
+        "read": 3,
+        "title": "Print isn't dead: why your printed materials still matter",
+        "excerpt": "In an all-digital age, a quality printed piece leaves a physical, memorable trace. Well designed, it extends your brand into the real world."
+      },
+      {
+        "id": "communication-visuelle",
+        "tag": "Design",
+        "read": 4,
+        "title": "Visual communication: what it is, and why it sells for you",
+        "excerpt": "Before reading a single word, your client has already judged your brand on what they see. Here's how to turn that reflex into an advantage."
+      },
+      {
+        "id": "moodboard",
+        "tag": "Design",
+        "read": 3,
+        "title": "The moodboard: the step that guarantees a successful design",
+        "excerpt": "Before the first mockup comes the moodboard. That's where we align your vision and ours, to avoid costly back-and-forth."
+      },
+      {
+        "id": "reel",
+        "tag": "Video",
+        "read": 4,
+        "title": "Reels: how sharp editing captures attention in 3 seconds",
+        "excerpt": "The Reel is the most-watched format right now. Well edited from your own footage, it puts your brand where your clients already are."
+      },
+      {
+        "id": "carrousel",
+        "tag": "Social media",
+        "read": 3,
+        "title": "The Instagram carousel: the format that keeps them swiping… and converting",
+        "excerpt": "The carousel holds your followers longer and tells a story, slide after slide. Well designed, it's a mini sales pitch."
+      },
+      {
+        "id": "banniere",
+        "tag": "Design",
+        "read": 3,
+        "title": "The web banner: your digital billboard",
+        "excerpt": "Page header, social cover, campaign banner: it's often the first visual a visitor sees. It has to convince in an instant."
+      },
+      {
+        "id": "coherence",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Visual consistency: the secret of brands you recognise",
+        "excerpt": "Memorable brands aren't the most creative, but the most consistent. Here's why consistency is worth its weight in gold."
+      },
+      {
+        "id": "menu",
+        "tag": "Design",
+        "read": 3,
+        "title": "Menu design: turning your list into a selling tool",
+        "excerpt": "A menu isn't just a price list. Well designed, it steers choices, showcases your products and raises the average order."
+      },
+      {
+        "id": "enseigne",
+        "tag": "Design",
+        "read": 3,
+        "title": "Signage and storefronts: your brand on the street",
+        "excerpt": "Your storefront is a permanent advert seen by hundreds of passers-by every day. Its design decides whether they walk in or walk past."
+      },
+      {
+        "id": "goodies",
+        "tag": "Branding",
+        "read": 3,
+        "title": "Branded merch: turning your clients into ambassadors",
+        "excerpt": "T-shirt, tote bag, mug, sticker: a well-designed branded object becomes a mobile advert your clients wear with pride."
+      },
+      {
+        "id": "infographie",
+        "tag": "Design",
+        "read": 4,
+        "title": "Infographics: making your information clear and shareable",
+        "excerpt": "A figure buried in text is forgotten; the same figure as an image is remembered and shared. Infographics turn information into impact."
+      },
+      {
+        "id": "carte",
+        "tag": "Print",
+        "read": 4,
+        "title": "The business card that brings clients back",
+        "excerpt": "In the digital age, a well-designed business card is still one of the most powerful tools to stay memorable and trigger the callback."
+      },
+      {
+        "id": "motion",
+        "tag": "Video",
+        "read": 5,
+        "title": "Motion design: grabbing attention in 3 seconds",
+        "excerpt": "On social media you have three seconds to convince. Motion design is the weapon that turns a distracted scroll into an attentive client."
+      },
+      {
+        "id": "presentation",
+        "tag": "Business",
+        "read": 4,
+        "title": "The presentation that convinces your partners",
+        "excerpt": "A great idea poorly presented is still a failed idea. Here is how a professional presentation turns your pitch into a decision."
+      },
+      {
+        "id": "reseaux",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Community management: run your social media like a pro",
+        "excerpt": "Posting at random no longer cuts it. A thoughtful approach to your channels turns passive followers into loyal customers."
+      },
+      {
+        "id": "instagram",
+        "tag": "Marketing",
+        "read": 3,
+        "title": "Optimize your Instagram profile to actually sell",
+        "excerpt": "Your Instagram profile is a storefront. In a few seconds it has to say who you are, what you sell and why anyone should trust you."
+      },
+      {
+        "id": "flyer",
+        "tag": "Print",
+        "read": 3,
+        "title": "The perfect flyer: grab attention at a glance",
+        "excerpt": "A flyer has two seconds to win someone over before it hits the bin. Well designed, it becomes a formidable pocket-sized salesperson."
+      },
+      {
+        "id": "affiche",
+        "tag": "Print",
+        "read": 3,
+        "title": "The poster that stops passersby",
+        "excerpt": "A poster is read on the move, from a distance, in a split second. Its power comes down to one rule: simplicity that hits hard."
+      },
+      {
+        "id": "typographie",
+        "tag": "Design",
+        "read": 4,
+        "title": "Choosing your fonts wisely: typography that speaks",
+        "excerpt": "Fonts are not neutral: they have a voice. The right choice makes your brand credible; the wrong one quietly undermines it."
+      },
+      {
+        "id": "nom",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Finding the brand name that sticks",
+        "excerpt": "A good name is easy to remember, pronounce and search for. It's the first word of your brand, so make sure it's the right one."
+      },
+      {
+        "id": "charte",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Brand guidelines: the user manual for your brand",
+        "excerpt": "Without written rules, your image scatters. Brand guidelines keep your brand consistent, everywhere and in everyone's hands."
+      },
+      {
+        "id": "services",
+        "tag": "Our services",
+        "read": 4,
+        "title": "Retouching, editing, design: what we actually do",
+        "excerpt": "To avoid any confusion: we are not photographers, videographers or printers. Here is exactly what we do, and what we don't."
+      },
+      {
+        "id": "whatsapp",
+        "tag": "Marketing",
+        "read": 3,
+        "title": "Selling with WhatsApp Business: the essential guide",
+        "excerpt": "Your customers are already there. Set up right, WhatsApp Business becomes a direct, fast and personal sales channel."
+      },
+      {
+        "id": "ads",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Paid advertising: spend less, sell more",
+        "excerpt": "A well-targeted ad can pay off big; a bad one burns your budget. The difference comes down to preparation."
+      },
+      {
+        "id": "storytelling",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Storytelling: tell your brand's story to sell better",
+        "excerpt": "People don't just buy a product, they buy a story. Yours can become your strongest selling point."
+      },
+      {
+        "id": "slogan",
+        "tag": "Branding",
+        "read": 3,
+        "title": "The slogan: a line that stays in your head",
+        "excerpt": "A good slogan sums up your promise in a few words and lodges itself in the mind. Short as it is, it does a lot of heavy lifting."
+      },
+      {
+        "id": "newsletter",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "The newsletter: talking to your customers directly",
+        "excerpt": "Unlike social media, your subscriber list belongs to you. The newsletter is the most loyal channel for selling."
+      },
+      {
+        "id": "seo",
+        "tag": "Website",
+        "read": 5,
+        "title": "Getting found on Google: local SEO",
+        "excerpt": "Your customers are searching for your services on Google, right here and right now. Ranking well means capturing that buying intent."
+      },
+      {
+        "id": "ecommerce",
+        "tag": "Website",
+        "read": 5,
+        "title": "Selling online: launching your store the right way",
+        "excerpt": "An online store sells while you sleep, but only if it inspires trust and makes buying easy."
+      },
+      {
+        "id": "fidelisation",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Keeping your customers: sell more without chasing more",
+        "excerpt": "Winning a new customer is expensive; keeping an existing one costs little and pays more. Loyalty is an asset."
+      },
+      {
+        "id": "tendances",
+        "tag": "Design",
+        "read": 4,
+        "title": "The 2026 design trends to know for your brand",
+        "excerpt": "Following trends without losing yourself: here's what matters in 2026 to stay current without sacrificing your identity."
+      },
+      {
+        "id": "budget",
+        "tag": "Branding",
+        "read": 4,
+        "title": "How much does good branding cost? Let's talk budget",
+        "excerpt": "The price of branding varies a lot, and understanding it helps you invest wisely, without paying too much or too little."
+      },
+      {
+        "id": "refonte",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Nailing your brand refresh",
+        "excerpt": "Redoing your image is an opportunity, as long as you don't throw out what works. Here's how to evolve without betraying yourself."
+      }
+    ],
+    "es": [
+      {
+        "id": "inov-digital-services",
+        "tag": "INOV",
+        "read": 14,
+        "title": "INOV Digital Services: la agencia creativa que impulsa las marcas haitianas",
+        "excerpt": "Diseño gráfico, branding, web y formación: nuestra historia, nuestros servicios, nuestro método y por qué los emprendedores confían en nosotros."
+      },
+      {
+        "id": "logo",
+        "tag": "Branding",
+        "read": 4,
+        "title": "5 señales de que es hora de rediseñar tu logo",
+        "excerpt": "Un logo anticuado aleja a los clientes antes de que te hablen. Así sabrás si el tuyo te está costando ventas."
+      },
+      {
+        "id": "couleurs",
+        "tag": "Diseño",
+        "read": 3,
+        "title": "Cómo elegir bien los colores de tu marca",
+        "excerpt": "Los colores no son solo cuestión de gusto: influyen directamente en la percepción y la decisión de compra."
+      },
+      {
+        "id": "presence",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Por qué tu empresa necesita una presencia online profesional",
+        "excerpt": "Tus clientes te buscan en internet antes de contactarte. Lo que encuentran decide si confían en ti."
+      },
+      {
+        "id": "erreurs",
+        "tag": "Branding",
+        "read": 5,
+        "title": "7 errores de branding que ahuyentan a tus clientes",
+        "excerpt": "Un adelanto de nuestra guía gratuita: los 7 errores más comunes que le cuestan ventas a tu marca, y cómo evitar cada uno."
+      },
+      {
+        "id": "site",
+        "tag": "Sitio web",
+        "read": 5,
+        "title": "Por qué un sitio web profesional lo cambia todo para tu negocio",
+        "excerpt": "Tu sitio web trabaja para ti las 24 horas, incluso mientras duermes. Es tu vendedor más fiable, siempre que esté bien hecho."
+      },
+      {
+        "id": "video",
+        "tag": "Video",
+        "read": 4,
+        "title": "El video: el formato que capta la atención y hace vender",
+        "excerpt": "El video genera más interacción que cualquier otro formato. Bien montado, cuenta tu marca en segundos y despierta ganas de comprar."
+      },
+      {
+        "id": "packaging",
+        "tag": "Packaging",
+        "read": 4,
+        "title": "El packaging: tu mejor vendedor en el estante",
+        "excerpt": "En el estante, tu empaque tiene tres segundos para convencer. Un buen packaging no solo protege el producto: dispara la compra."
+      },
+      {
+        "id": "print",
+        "tag": "Print",
+        "read": 3,
+        "title": "El print no ha muerto: por qué tus materiales impresos aún importan",
+        "excerpt": "En la era digital, un impreso de calidad deja una huella física y memorable. Bien diseñado, extiende tu marca al mundo real."
+      },
+      {
+        "id": "communication-visuelle",
+        "tag": "Diseño",
+        "read": 4,
+        "title": "La comunicación visual: qué es y por qué vende por ti",
+        "excerpt": "Antes de leer una sola palabra, tu cliente ya ha juzgado tu marca por lo que ve. Así conviertes ese reflejo en una ventaja."
+      },
+      {
+        "id": "moodboard",
+        "tag": "Diseño",
+        "read": 3,
+        "title": "El moodboard: el paso que garantiza un diseño exitoso",
+        "excerpt": "Antes de la primera maqueta está el moodboard. Ahí alineamos tu visión y la nuestra, para evitar idas y vueltas costosas."
+      },
+      {
+        "id": "reel",
+        "tag": "Vídeo",
+        "read": 4,
+        "title": "Reels: cómo una edición cuidada capta la atención en 3 segundos",
+        "excerpt": "El Reel es el formato más visto del momento. Bien editado a partir de tus propias imágenes, lleva tu marca donde ya están tus clientes."
+      },
+      {
+        "id": "carrousel",
+        "tag": "Redes sociales",
+        "read": 3,
+        "title": "El carrusel de Instagram: el formato que hace deslizar… y convertir",
+        "excerpt": "El carrusel retiene a tus seguidores más tiempo y cuenta una historia, diapositiva a diapositiva. Bien diseñado, es un mini argumentario de venta."
+      },
+      {
+        "id": "banniere",
+        "tag": "Diseño",
+        "read": 3,
+        "title": "El banner web: tu valla publicitaria digital",
+        "excerpt": "Cabecera de página, portada de red, banner de campaña: suele ser el primer visual que ve un visitante. Debe convencer en un instante."
+      },
+      {
+        "id": "coherence",
+        "tag": "Branding",
+        "read": 4,
+        "title": "La coherencia visual: el secreto de las marcas que se reconocen",
+        "excerpt": "Las marcas memorables no son las más creativas, sino las más constantes. Aquí tienes por qué la coherencia vale oro."
+      },
+      {
+        "id": "menu",
+        "tag": "Diseño",
+        "read": 3,
+        "title": "El diseño de menú: convertir tu carta en una herramienta de venta",
+        "excerpt": "Un menú no es una simple lista de precios. Bien diseñado, orienta las decisiones, realza tus productos y sube el ticket medio."
+      },
+      {
+        "id": "enseigne",
+        "tag": "Diseño",
+        "read": 3,
+        "title": "El rótulo y la señalética: tu marca en la calle",
+        "excerpt": "Tu fachada es una publicidad permanente vista por cientos de transeúntes cada día. Su diseño decide si entran o siguen de largo."
+      },
+      {
+        "id": "goodies",
+        "tag": "Branding",
+        "read": 3,
+        "title": "El merchandising: convertir a tus clientes en embajadores",
+        "excerpt": "Camiseta, bolsa de tela, taza, pegatina: un objeto bien diseñado con tu marca se vuelve una publicidad móvil que tus clientes lucen con orgullo."
+      },
+      {
+        "id": "infographie",
+        "tag": "Diseño",
+        "read": 4,
+        "title": "La infografía: hacer tu información clara y compartible",
+        "excerpt": "Un dato perdido en un texto se olvida; el mismo dato en imagen se recuerda y se comparte. La infografía convierte la información en impacto."
+      },
+      {
+        "id": "carte",
+        "tag": "Print",
+        "read": 4,
+        "title": "La tarjeta de visita que hace volver a tus clientes",
+        "excerpt": "En la era digital, una tarjeta de visita bien pensada sigue siendo una de las herramientas más potentes para dejar huella y provocar la llamada."
+      },
+      {
+        "id": "motion",
+        "tag": "Vídeo",
+        "read": 5,
+        "title": "El motion design: captar la atención en 3 segundos",
+        "excerpt": "En redes tienes tres segundos para convencer. El motion design es el arma que convierte un scroll distraído en un cliente atento."
+      },
+      {
+        "id": "presentation",
+        "tag": "Business",
+        "read": 4,
+        "title": "La presentación que convence a tus socios",
+        "excerpt": "Una buena idea mal presentada sigue siendo una idea fallida. Así una presentación profesional convierte tu discurso en una decisión."
+      },
+      {
+        "id": "reseaux",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Community management: gestiona tus redes como un profesional",
+        "excerpt": "Publicar al azar ya no basta. Una gestión meditada de tus redes convierte a seguidores pasivos en clientes fieles."
+      },
+      {
+        "id": "instagram",
+        "tag": "Marketing",
+        "read": 3,
+        "title": "Optimiza tu perfil de Instagram para vender de verdad",
+        "excerpt": "Tu perfil de Instagram es un escaparate. En pocos segundos debe decir quién eres, qué vendes y por qué confiar en ti."
+      },
+      {
+        "id": "flyer",
+        "tag": "Print",
+        "read": 3,
+        "title": "El flyer perfecto: captar la atención de un vistazo",
+        "excerpt": "Un flyer tiene dos segundos para convencer antes de acabar en la basura. Bien diseñado, se convierte en un temible vendedor de bolsillo."
+      },
+      {
+        "id": "affiche",
+        "tag": "Print",
+        "read": 3,
+        "title": "El cartel publicitario que detiene a los transeúntes",
+        "excerpt": "Un cartel se lee caminando, desde lejos, en una fracción de segundo. Su eficacia se basa en una regla: la simplicidad que impacta."
+      },
+      {
+        "id": "typographie",
+        "tag": "Diseño",
+        "read": 4,
+        "title": "Elegir bien tus tipografías: la tipografía que habla",
+        "excerpt": "Las tipografías no son neutras: tienen voz. La elección correcta da credibilidad a tu marca; la equivocada la perjudica en silencio."
+      },
+      {
+        "id": "nom",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Encontrar el nombre de marca que se graba en la mente",
+        "excerpt": "Un buen nombre se recuerda, se pronuncia y se busca con facilidad. Es la primera palabra de tu marca; más vale que sea la correcta."
+      },
+      {
+        "id": "charte",
+        "tag": "Branding",
+        "read": 4,
+        "title": "El manual de marca: las instrucciones de uso de tu marca",
+        "excerpt": "Sin reglas escritas, tu imagen se dispersa. Un manual de marca mantiene tu marca coherente, en todas partes y para todos."
+      },
+      {
+        "id": "services",
+        "tag": "Nuestros servicios",
+        "read": 4,
+        "title": "Retoque, montaje, diseño: lo que realmente hacemos",
+        "excerpt": "Para evitar malentendidos: no somos fotógrafos, ni videógrafos, ni imprenta. Esto es exactamente lo que hacemos, y lo que no."
+      },
+      {
+        "id": "whatsapp",
+        "tag": "Marketing",
+        "read": 3,
+        "title": "Vender con WhatsApp Business: la guía esencial",
+        "excerpt": "Tus clientes ya están ahí. Bien configurado, WhatsApp Business se convierte en un canal de venta directo, rápido y personal."
+      },
+      {
+        "id": "ads",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "La publicidad pagada: gastar menos, vender más",
+        "excerpt": "Un buen anuncio segmentado puede rendir mucho; uno malo quema tu presupuesto. La diferencia se juega en la preparación."
+      },
+      {
+        "id": "storytelling",
+        "tag": "Branding",
+        "read": 4,
+        "title": "El storytelling: contar tu marca para vender mejor",
+        "excerpt": "La gente no compra solo un producto, compra una historia. La tuya puede convertirse en tu mejor argumento."
+      },
+      {
+        "id": "slogan",
+        "tag": "Branding",
+        "read": 3,
+        "title": "El eslogan: una frase que se queda en la mente",
+        "excerpt": "Un buen eslogan resume tu promesa en pocas palabras y se ancla en la mente. Aunque corto, hace un gran trabajo."
+      },
+      {
+        "id": "newsletter",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "La newsletter: hablar con tus clientes de forma directa",
+        "excerpt": "A diferencia de las redes, tu lista de suscriptores te pertenece. La newsletter es el canal más fiel para vender."
+      },
+      {
+        "id": "seo",
+        "tag": "Sitio web",
+        "read": 5,
+        "title": "Que te encuentren en Google: el posicionamiento local",
+        "excerpt": "Tus clientes buscan tus servicios en Google, aquí y ahora. Estar bien posicionado es captar esa intención de compra."
+      },
+      {
+        "id": "ecommerce",
+        "tag": "Sitio web",
+        "read": 5,
+        "title": "Vender en línea: lanza tu tienda sin equivocarte",
+        "excerpt": "Una tienda en línea vende mientras duermes, pero solo si inspira confianza y facilita la compra."
+      },
+      {
+        "id": "fidelisation",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Fidelizar a tus clientes: vender más sin buscar más",
+        "excerpt": "Conquistar a un nuevo cliente cuesta caro; conservar a uno existente cuesta poco y rinde más. La fidelidad es un activo."
+      },
+      {
+        "id": "tendances",
+        "tag": "Diseño",
+        "read": 4,
+        "title": "Las tendencias de diseño 2026 que debes conocer para tu marca",
+        "excerpt": "Seguir las tendencias sin perderte: esto es lo que importa en 2026 para mantenerte actual sin sacrificar tu identidad."
+      },
+      {
+        "id": "budget",
+        "tag": "Branding",
+        "read": 4,
+        "title": "¿Cuánto cuesta un buen branding? Hablemos de presupuesto",
+        "excerpt": "El precio de un branding varía mucho, y entenderlo te ayuda a invertir con acierto, sin pagar de más ni de menos."
+      },
+      {
+        "id": "refonte",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Cómo lograr el rediseño de tu imagen de marca",
+        "excerpt": "Renovar tu imagen es una oportunidad, siempre que no tires lo que funciona. Así puedes evolucionar sin renegar de ti mismo."
+      }
+    ],
+    "ht": [
+      {
+        "id": "inov-digital-services",
+        "tag": "INOV",
+        "read": 14,
+        "title": "INOV Digital Services: ajans kreyatif ki ede mak ayisyen yo grandi",
+        "excerpt": "Konsepsyon grafik, branding, web ak fòmasyon: istwa nou, sèvis nou yo, metòd nou ak poukisa antreprenè yo fè nou konfyans."
+      },
+      {
+        "id": "logo",
+        "tag": "Branding",
+        "read": 4,
+        "title": "5 siy ki montre lè a rive pou w refè logo ou",
+        "excerpt": "Yon logo fè kliyan sove anvan menm ou louvri bouch ou. Men kijan pou w konnen si pa ou a ap fè w pèdi vant."
+      },
+      {
+        "id": "couleurs",
+        "tag": "Dizayn",
+        "read": 3,
+        "title": "Kijan pou w byen chwazi koulè mak ou",
+        "excerpt": "Koulè yo pa sèlman yon zafè gou: yo aji dirèkteman sou jan moun wè w ak sou desizyon pou yo achte."
+      },
+      {
+        "id": "presence",
+        "tag": "Maketing",
+        "read": 4,
+        "title": "Poukisa biznis ou bezwen yon bon prezans sou entènèt",
+        "excerpt": "Kliyan ou yo ap chèche w sou entènèt anvan yo kontakte w. Sa yo jwenn nan deside si y ap fè w konfyans."
+      },
+      {
+        "id": "erreurs",
+        "tag": "Branding",
+        "read": 5,
+        "title": "7 erè branding ki fè kliyan ou yo sove",
+        "excerpt": "Yon ti apèsi nan gid gratis nou an: 7 erè ki pi kouran ki fè mak ou pèdi vant, epi kijan pou w evite chak."
+      },
+      {
+        "id": "site",
+        "tag": "Sit entènèt",
+        "read": 5,
+        "title": "Poukisa yon bon sit entènèt chanje tout bagay pou biznis ou",
+        "excerpt": "Sit ou ap travay pou ou 24 sou 24, menm lè w ap dòmi. Se vandè ki pi serye ou genyen, depi li byen fèt."
+      },
+      {
+        "id": "video",
+        "tag": "Videyo",
+        "read": 4,
+        "title": "Videyo: fòma ki kenbe atansyon epi ki fè vann",
+        "excerpt": "Videyo bay plis angajman pase tout lòt fòma. Byen monte, li rakonte mak ou nan kèk segonn, epi li bay moun anvi achte."
+      },
+      {
+        "id": "packaging",
+        "tag": "Packaging",
+        "read": 4,
+        "title": "Packaging: pi bon vandè ou sou etajè a",
+        "excerpt": "Sou etajè a, anbalaj ou gen twa segonn pou l konvenk. Yon bon packaging pa sèlman pwoteje pwodwi a, se li ki fè moun achte l."
+      },
+      {
+        "id": "print",
+        "tag": "Print",
+        "read": 3,
+        "title": "Print pa mouri: poukisa sipò enprime ou yo toujou konte",
+        "excerpt": "Nan epòk tout-dijital la, yon bon sipò enprime kite yon tras ou ka manyen epi ki rete nan tèt moun. Byen fèt, li mennen mak ou nan lavi reyèl la."
+      },
+      {
+        "id": "communication-visuelle",
+        "tag": "Design",
+        "read": 4,
+        "title": "Kominikasyon vizyèl: kisa li ye, e poukisa li vann pou ou",
+        "excerpt": "Anvan menm li li yon sèl mo, kliyan ou deja jije mak ou sou sa l wè. Men kijan pou w fè refleks sa a tounen yon avantaj pou ou."
+      },
+      {
+        "id": "moodboard",
+        "tag": "Design",
+        "read": 3,
+        "title": "Moodboard la: etap ki fè yon design reyisi",
+        "excerpt": "Anvan premye makèt la, gen moodboard la. Se la nou mete vizyon ou ak pa nou nan menm liy, pou evite ale-vini ki koute chè."
+      },
+      {
+        "id": "reel",
+        "tag": "Videyo",
+        "read": 4,
+        "title": "Reels: kijan yon bon montaj rale atansyon nan 3 segonn",
+        "excerpt": "Reel se fòma ki pi gade kounye a. Byen monte ak pwòp imaj ou yo, li pouse mak ou kote kliyan ou yo deja ye."
+      },
+      {
+        "id": "carrousel",
+        "tag": "Rezo sosyal",
+        "read": 3,
+        "title": "Carousel Instagram: fòma ki fè moun glise… epi achte",
+        "excerpt": "Carousel la kenbe abòne ou yo pi lontan epi rakonte yon istwa, glisad apre glisad. Byen fèt, se yon ti agiman vant."
+      },
+      {
+        "id": "banniere",
+        "tag": "Design",
+        "read": 3,
+        "title": "Banyè web la: pano piblisite dijital ou",
+        "excerpt": "Antèt paj, kouvèti rezo, banyè kanpay: se souvan premye vizyèl yon vizitè wè. Li dwe konvenk nan yon batje."
+      },
+      {
+        "id": "coherence",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Koyerans vizyèl: sekrè mak yo rekonèt yo",
+        "excerpt": "Mak moun sonje yo se pa pi kreyatif yo, men pi konstan yo. Men poukisa koyerans vo lò."
+      },
+      {
+        "id": "menu",
+        "tag": "Design",
+        "read": 3,
+        "title": "Design meni: fè kat ou tounen yon zouti vant",
+        "excerpt": "Yon meni se pa yon senp lis pri. Byen fèt, li gide chwa yo, mete pwodwi ou yo an valè epi ogmante mwayèn sa chak kliyan depanse."
+      },
+      {
+        "id": "enseigne",
+        "tag": "Design",
+        "read": 3,
+        "title": "Ansèy ak siyaletik: mak ou nan lari a",
+        "excerpt": "Devanti ou se yon piblisite k ap kanpe la san rete, santèn moun wè l chak jou. Design li deside si yo antre oswa yo pase."
+      },
+      {
+        "id": "goodies",
+        "tag": "Branding",
+        "read": 3,
+        "title": "Goodies: fè kliyan ou yo vin anbasadè ou",
+        "excerpt": "Chemiz, sak twal, mòg, otokolan: yon objè ki byen fèt ak mak ou tounen yon piblisite k ap mache, kliyan ou yo pote l ak fyète."
+      },
+      {
+        "id": "infographie",
+        "tag": "Design",
+        "read": 4,
+        "title": "Enfografi: fè enfòmasyon ou klè epi fasil pou pataje",
+        "excerpt": "Yon chif ki pèdi nan yon tèks bliye; menm chif la an imaj, yo sonje l epi yo pataje l. Enfografi fè enfòmasyon tounen enpak."
+      },
+      {
+        "id": "carte",
+        "tag": "Print",
+        "read": 4,
+        "title": "Kat vizit ki fè kliyan ou yo tounen",
+        "excerpt": "Nan epòk dijital la, yon kat vizit ki byen panse rete youn nan zouti ki pi fò pou make lespri moun epi fè yo sonje w."
+      },
+      {
+        "id": "motion",
+        "tag": "Videyo",
+        "read": 5,
+        "title": "Motion design: kenbe atansyon nan 3 segonn",
+        "excerpt": "Sou rezo yo, ou gen twa segonn pou w konvenk. Motion design se zam ki fè yon moun k ap fè scroll san gade tounen yon kliyan k ap swiv ou."
+      },
+      {
+        "id": "presentation",
+        "tag": "Biznis",
+        "read": 4,
+        "title": "Prezantasyon ki konvenk patnè ou yo",
+        "excerpt": "Yon bon lide ou mal prezante rete yon lide ki rate. Men kijan yon bon prezantasyon fè diskou ou tounen yon desizyon."
+      },
+      {
+        "id": "reseaux",
+        "tag": "Maketing",
+        "read": 4,
+        "title": "Jesyon rezo sosyal: dirije paj ou yo tankou yon pwofesyonèl",
+        "excerpt": "Pibliye nenpòt jan pa ase ankò. Yon bon jesyon rezo ou yo chanje abonè ki pa aktif an kliyan ki fidèl."
+      },
+      {
+        "id": "instagram",
+        "tag": "Maketing",
+        "read": 3,
+        "title": "Optimize pwofil Instagram ou pou l vann tout bon",
+        "excerpt": "Pwofil Instagram ou se yon vitrin. Nan kèk segonn, li dwe di kiyès ou ye, sa w ap vann e poukisa pou yo kwè w."
+      },
+      {
+        "id": "flyer",
+        "tag": "Enprime",
+        "read": 3,
+        "title": "Flyer pafè a: pran atansyon nan yon sèl gade",
+        "excerpt": "Yon flyer gen de segonn pou l konvenk anvan l ateri nan poubèl. Byen konsevwa, li tounen yon vandè pòch ki redoutab."
+      },
+      {
+        "id": "affiche",
+        "tag": "Enprime",
+        "read": 3,
+        "title": "Afich piblisitè ki fè moun k ap pase kanpe",
+        "excerpt": "Yon afich li pandan w ap mache, de lwen, nan yon fraksyon segonn. Efikasite li chita sou yon règ: senplisite ki frape."
+      },
+      {
+        "id": "typographie",
+        "tag": "Design",
+        "read": 4,
+        "title": "Byen chwazi polis ou yo: tipografi ki pale",
+        "excerpt": "Polis pa net: yo gen yon vwa. Bon chwa a rann mak ou kredib; move a fè l tò an silans."
+      },
+      {
+        "id": "nom",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Jwenn non mak ki make lespri moun",
+        "excerpt": "Yon bon non fasil pou sonje, pou pwononse e pou chèche. Se premye mo mak ou, se pou li bon."
+      },
+      {
+        "id": "charte",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Chat grafik la: gid itilizasyon mak ou",
+        "excerpt": "San règ ekri, imaj ou gaye. Yon chat grafik kenbe mak ou koyeran, toupatou e pa tout moun."
+      },
+      {
+        "id": "services",
+        "tag": "Sèvis nou yo",
+        "read": 4,
+        "title": "Retouch, montaj, konsepsyon : sa nou fè vre",
+        "excerpt": "Pou evite tout konfizyon : nou pa fotograf, nou pa videyograf, nou pa enprimri. Men egzakteman sa nou fè, ak sa nou pa fè."
+      },
+      {
+        "id": "whatsapp",
+        "tag": "Maketing",
+        "read": 3,
+        "title": "Vann ak WhatsApp Business: gid esansyèl la",
+        "excerpt": "Kliyan ou yo deja la. Byen konfigire, WhatsApp Business tounen yon kanal vant dirèk, rapid e pèsonèl."
+      },
+      {
+        "id": "ads",
+        "tag": "Maketing",
+        "read": 4,
+        "title": "Piblisite peye: depanse mwens, vann plis",
+        "excerpt": "Yon bon piblisite ki byen sible ka rapòte gwo; yon move a boule bidjè ou. Diferans lan jwe sou preparasyon."
+      },
+      {
+        "id": "storytelling",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Storytelling: rakonte mak ou pou pi byen vann",
+        "excerpt": "Moun pa achte sèlman yon pwodwi, yo achte yon istwa. Pa ou ka tounen pi bon agiman ou."
+      },
+      {
+        "id": "slogan",
+        "tag": "Branding",
+        "read": 3,
+        "title": "Slogan an: yon fraz ki rete nan tèt",
+        "excerpt": "Yon bon slogan rezime pwomès ou nan kèk mo e ankre nan lespri. Kout, li fè yon gwo travay kanmenm."
+      },
+      {
+        "id": "newsletter",
+        "tag": "Maketing",
+        "read": 4,
+        "title": "Newsletter la: pale ak kliyan ou yo dirèk",
+        "excerpt": "Kontrèman ak rezo yo, lis abonè ou an se pou ou. Newsletter se kanal ki pi fidèl pou vann."
+      },
+      {
+        "id": "seo",
+        "tag": "Sit entènèt",
+        "read": 5,
+        "title": "Vin jwenn sou Google: referansman lokal la",
+        "excerpt": "Kliyan ou yo chèche sèvis ou sou Google, isit e kounye a. Byen plase, se kaptire entansyon acha sa a."
+      },
+      {
+        "id": "ecommerce",
+        "tag": "Sit entènèt",
+        "read": 5,
+        "title": "Vann sou entènèt: lanse boutik ou san erè",
+        "excerpt": "Yon boutik anliy vann pandan w ap dòmi, men sèlman si li enspire konfyans e fasilite acha a."
+      },
+      {
+        "id": "fidelisation",
+        "tag": "Maketing",
+        "read": 4,
+        "title": "Fidelize kliyan ou: vann plis san chèche plis",
+        "excerpt": "Konkeri yon nouvo kliyan koute chè; kenbe yon kliyan ki egziste koute ti kras e rapòte plis. Fidelite se yon aktif."
+      },
+      {
+        "id": "tendances",
+        "tag": "Design",
+        "read": 4,
+        "title": "Tandans design 2026 pou konnen pou mak ou",
+        "excerpt": "Swiv tandans san pèdi tèt ou: men sa ki konte an 2026 pou rete aktyèl san sakrifye idantite ou."
+      },
+      {
+        "id": "budget",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Konbyen yon bon branding koute? Ann pale bidjè",
+        "excerpt": "Pri yon branding varye anpil, e konprann sa ede w envesti jis, san peye twòp ni twò piti."
+      },
+      {
+        "id": "refonte",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Reyisi refonte imaj mak ou",
+        "excerpt": "Refè imaj ou se yon opòtinite, depi ou pa jete sa k ap mache. Men kijan pou evolye san w renye tèt ou."
+      }
+    ],
+    "pt": [
+      {
+        "id": "inov-digital-services",
+        "tag": "INOV",
+        "read": 14,
+        "title": "INOV Digital Services: a agência criativa que faz crescer as marcas haitianas",
+        "excerpt": "Design gráfico, branding, web e formações: a nossa história, os serviços, o método e por que empreendedores confiam em nós."
+      },
+      {
+        "id": "logo",
+        "tag": "Branding",
+        "read": 4,
+        "title": "5 sinais de que está na hora de refazer o seu logotipo",
+        "excerpt": "Um logotipo desatualizado afasta os clientes antes mesmo de falarem com você. Veja como saber se o seu está custando vendas."
+      },
+      {
+        "id": "couleurs",
+        "tag": "Design",
+        "read": 3,
+        "title": "Como escolher bem as cores da sua marca",
+        "excerpt": "As cores não são apenas uma questão de gosto: influenciam diretamente a percepção e a decisão de compra."
+      },
+      {
+        "id": "presence",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Por que a sua empresa precisa de uma presença online profissional",
+        "excerpt": "Seus clientes procuram você online antes de entrar em contato. O que encontram decide se vão confiar em você."
+      },
+      {
+        "id": "erreurs",
+        "tag": "Branding",
+        "read": 5,
+        "title": "7 erros de branding que afastam seus clientes",
+        "excerpt": "Uma prévia do nosso guia gratuito: os 7 erros mais comuns que custam vendas à sua marca, e como evitar cada um."
+      },
+      {
+        "id": "site",
+        "tag": "Site",
+        "read": 5,
+        "title": "Por que um site profissional muda tudo para o seu negócio",
+        "excerpt": "Seu site trabalha para você 24 horas por dia, mesmo enquanto você dorme. É o seu vendedor mais confiável, desde que seja bem feito."
+      },
+      {
+        "id": "video",
+        "tag": "Vídeo",
+        "read": 4,
+        "title": "Vídeo: o formato que prende a atenção e faz vender",
+        "excerpt": "O vídeo gera mais engajamento do que qualquer outro formato. Bem editado, conta a sua marca em segundos, e desperta vontade de comprar."
+      },
+      {
+        "id": "packaging",
+        "tag": "Packaging",
+        "read": 4,
+        "title": "Embalagem: o seu melhor vendedor na prateleira",
+        "excerpt": "Na prateleira, sua embalagem tem três segundos para convencer. Uma boa embalagem não só protege o produto, ela dispara a compra."
+      },
+      {
+        "id": "print",
+        "tag": "Print",
+        "read": 3,
+        "title": "O print não morreu: por que seus materiais impressos ainda importam",
+        "excerpt": "Na era do tudo-digital, um impresso de qualidade deixa uma marca física e memorável. Bem feito, ele estende a sua marca ao mundo real."
+      },
+      {
+        "id": "communication-visuelle",
+        "tag": "Design",
+        "read": 4,
+        "title": "A comunicação visual: o que é e por que vende por você",
+        "excerpt": "Antes de ler uma única palavra, o seu cliente já julgou a sua marca pelo que vê. Veja como transformar esse reflexo numa vantagem."
+      },
+      {
+        "id": "moodboard",
+        "tag": "Design",
+        "read": 3,
+        "title": "O moodboard: a etapa que garante um design bem-sucedido",
+        "excerpt": "Antes do primeiro layout vem o moodboard. É aí que alinhamos a sua visão e a nossa, para evitar idas e vindas dispendiosas."
+      },
+      {
+        "id": "reel",
+        "tag": "Vídeo",
+        "read": 4,
+        "title": "Reels: como uma edição cuidada capta a atenção em 3 segundos",
+        "excerpt": "O Reel é o formato mais visto do momento. Bem editado a partir das suas próprias imagens, leva a sua marca aonde os seus clientes já estão."
+      },
+      {
+        "id": "carrousel",
+        "tag": "Redes sociais",
+        "read": 3,
+        "title": "O carrossel do Instagram: o formato que faz deslizar… e converter",
+        "excerpt": "O carrossel retém os seus seguidores por mais tempo e conta uma história, slide após slide. Bem concebido, é um mini argumentário de venda."
+      },
+      {
+        "id": "banniere",
+        "tag": "Design",
+        "read": 3,
+        "title": "O banner web: o seu outdoor digital",
+        "excerpt": "Cabeçalho de página, capa de rede, banner de campanha: é muitas vezes o primeiro visual que um visitante vê. Tem de convencer num instante."
+      },
+      {
+        "id": "coherence",
+        "tag": "Branding",
+        "read": 4,
+        "title": "A coerência visual: o segredo das marcas que se reconhecem",
+        "excerpt": "As marcas memoráveis não são as mais criativas, mas as mais constantes. Veja por que a coerência vale ouro."
+      },
+      {
+        "id": "menu",
+        "tag": "Design",
+        "read": 3,
+        "title": "O design de cardápio: transformar a sua carta numa ferramenta de venda",
+        "excerpt": "Um cardápio não é uma simples lista de preços. Bem concebido, orienta as escolhas, valoriza os seus produtos e aumenta o ticket médio."
+      },
+      {
+        "id": "enseigne",
+        "tag": "Design",
+        "read": 3,
+        "title": "A tabuleta e a sinalização: a sua marca na rua",
+        "excerpt": "A sua fachada é uma publicidade permanente vista por centenas de transeuntes todos os dias. O seu design decide se entram ou seguem em frente."
+      },
+      {
+        "id": "goodies",
+        "tag": "Branding",
+        "read": 3,
+        "title": "Os brindes: transformar os seus clientes em embaixadores",
+        "excerpt": "T-shirt, saco de pano, caneca, autocolante: um objeto bem concebido com a sua marca torna-se uma publicidade móvel que os seus clientes usam com orgulho."
+      },
+      {
+        "id": "infographie",
+        "tag": "Design",
+        "read": 4,
+        "title": "A infografia: tornar a sua informação clara e partilhável",
+        "excerpt": "Um número perdido num texto é esquecido; o mesmo número em imagem é recordado e partilhado. A infografia transforma a informação em impacto."
+      },
+      {
+        "id": "carte",
+        "tag": "Print",
+        "read": 4,
+        "title": "O cartão de visita que faz os clientes voltarem",
+        "excerpt": "Na era digital, um cartão de visita bem pensado continua a ser uma das ferramentas mais poderosas para marcar presença e provocar o retorno."
+      },
+      {
+        "id": "motion",
+        "tag": "Vídeo",
+        "read": 5,
+        "title": "Motion design: captar a atenção em 3 segundos",
+        "excerpt": "Nas redes tem três segundos para convencer. O motion design é a arma que transforma um scroll distraído num cliente atento."
+      },
+      {
+        "id": "presentation",
+        "tag": "Business",
+        "read": 4,
+        "title": "A apresentação que convence os seus parceiros",
+        "excerpt": "Uma boa ideia mal apresentada continua a ser uma ideia falhada. Eis como uma apresentação profissional transforma o seu discurso numa decisão."
+      },
+      {
+        "id": "reseaux",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Gestão de redes sociais: administre seus perfis como um profissional",
+        "excerpt": "Publicar sem planejamento não basta mais. Uma gestão bem pensada das suas redes transforma seguidores passivos em clientes fiéis."
+      },
+      {
+        "id": "instagram",
+        "tag": "Marketing",
+        "read": 3,
+        "title": "Otimize seu perfil no Instagram para vender de verdade",
+        "excerpt": "Seu perfil no Instagram é uma vitrine. Em poucos segundos, ele precisa dizer quem você é, o que você vende e por que confiar em você."
+      },
+      {
+        "id": "flyer",
+        "tag": "Print",
+        "read": 3,
+        "title": "O flyer perfeito: prender a atenção num piscar de olhos",
+        "excerpt": "Um flyer tem dois segundos para convencer antes de ir parar no lixo. Bem feito, ele vira um vendedor de bolso implacável."
+      },
+      {
+        "id": "affiche",
+        "tag": "Print",
+        "read": 3,
+        "title": "O cartaz publicitário que faz o pedestre parar",
+        "excerpt": "Um cartaz é lido em movimento, de longe, numa fração de segundo. Sua eficácia se resume a uma regra: a simplicidade que impacta."
+      },
+      {
+        "id": "typographie",
+        "tag": "Design",
+        "read": 4,
+        "title": "Escolha bem suas fontes: a tipografia que fala por você",
+        "excerpt": "As fontes não são neutras: elas têm voz. A escolha certa dá credibilidade à sua marca; a errada a prejudica em silêncio."
+      },
+      {
+        "id": "nom",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Encontre o nome de marca que fica marcado na cabeça",
+        "excerpt": "Um bom nome é fácil de lembrar, de pronunciar e de pesquisar. É a primeira palavra da sua marca, melhor que seja a certa."
+      },
+      {
+        "id": "charte",
+        "tag": "Branding",
+        "read": 4,
+        "title": "O manual da marca: o guia de uso da sua identidade",
+        "excerpt": "Sem regras escritas, sua imagem se dispersa. Um manual da marca mantém tudo coerente, em todo lugar e por todo mundo."
+      },
+      {
+        "id": "services",
+        "tag": "Nossos serviços",
+        "read": 4,
+        "title": "Retoque, montagem, criação: o que realmente fazemos",
+        "excerpt": "Para evitar mal-entendidos: não somos fotógrafos, nem videomakers, nem gráfica. Eis exatamente o que fazemos, e o que não fazemos."
+      },
+      {
+        "id": "whatsapp",
+        "tag": "Marketing",
+        "read": 3,
+        "title": "Vender pelo WhatsApp Business: o guia essencial",
+        "excerpt": "Seus clientes já estão lá. Bem configurado, o WhatsApp Business vira um canal de venda direto, rápido e pessoal."
+      },
+      {
+        "id": "ads",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Publicidade paga: gastar menos e vender mais",
+        "excerpt": "Um bom anúncio segmentado pode render muito; um ruim queima o seu orçamento. A diferença está na preparação."
+      },
+      {
+        "id": "storytelling",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Storytelling: contar a sua marca para vender melhor",
+        "excerpt": "As pessoas não compram só um produto, elas compram uma história. A sua pode virar o seu melhor argumento."
+      },
+      {
+        "id": "slogan",
+        "tag": "Branding",
+        "read": 3,
+        "title": "O slogan: uma frase que fica na cabeça",
+        "excerpt": "Um bom slogan resume a sua promessa em poucas palavras e se fixa na mente. Curto, ele faz um trabalho enorme."
+      },
+      {
+        "id": "newsletter",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "A newsletter: falar direto com seus clientes",
+        "excerpt": "Ao contrário das redes, a sua lista de assinantes pertence a você. A newsletter é o canal mais fiel para vender."
+      },
+      {
+        "id": "seo",
+        "tag": "Site",
+        "read": 5,
+        "title": "Ser encontrado no Google: o SEO local",
+        "excerpt": "Seus clientes buscam seus serviços no Google, aqui e agora. Estar bem posicionado é capturar essa intenção de compra."
+      },
+      {
+        "id": "ecommerce",
+        "tag": "Site",
+        "read": 5,
+        "title": "Vender online: lance sua loja sem errar",
+        "excerpt": "Uma loja online vende enquanto você dorme, mas só se ela inspirar confiança e facilitar a compra."
+      },
+      {
+        "id": "fidelisation",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Fidelizar seus clientes: vender mais sem buscar mais",
+        "excerpt": "Conquistar um novo cliente custa caro; manter um cliente atual custa pouco e rende mais. A fidelidade é um ativo."
+      },
+      {
+        "id": "tendances",
+        "tag": "Design",
+        "read": 4,
+        "title": "As tendências de design de 2026 para conhecer pela sua marca",
+        "excerpt": "Seguir tendências sem se perder: veja o que importa em 2026 para se manter atual sem sacrificar a sua identidade."
+      },
+      {
+        "id": "budget",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Quanto custa um bom branding? Vamos falar de orçamento",
+        "excerpt": "O preço de um branding varia muito, e entendê-lo ajuda você a investir certo, sem pagar demais nem de menos."
+      },
+      {
+        "id": "refonte",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Acerte na reformulação da sua identidade de marca",
+        "excerpt": "Refazer a imagem é uma oportunidade, desde que você não jogue fora o que funciona. Veja como evoluir sem se descaracterizar."
+      }
+    ],
+    "it": [
+      {
+        "id": "inov-digital-services",
+        "tag": "INOV",
+        "read": 14,
+        "title": "INOV Digital Services: l'agenzia creativa che fa crescere i brand haitiani",
+        "excerpt": "Graphic design, branding, web e formazione: la nostra storia, i servizi, il metodo e perché gli imprenditori si fidano di noi."
+      },
+      {
+        "id": "logo",
+        "tag": "Branding",
+        "read": 4,
+        "title": "5 segnali che è ora di rifare il tuo logo",
+        "excerpt": "Un logo obsoleto allontana i clienti prima ancora che ti parlino. Ecco come capire se il tuo ti sta costando vendite."
+      },
+      {
+        "id": "couleurs",
+        "tag": "Design",
+        "read": 3,
+        "title": "Come scegliere bene i colori del tuo brand",
+        "excerpt": "I colori non sono solo una questione di gusto: influenzano direttamente la percezione e la decisione d'acquisto."
+      },
+      {
+        "id": "presence",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Perché la tua azienda ha bisogno di una presenza online professionale",
+        "excerpt": "I tuoi clienti ti cercano online prima di contattarti. Quello che trovano decide se si fidano di te."
+      },
+      {
+        "id": "erreurs",
+        "tag": "Branding",
+        "read": 5,
+        "title": "7 errori di branding che allontanano i tuoi clienti",
+        "excerpt": "Un'anteprima della nostra guida gratuita: i 7 errori più comuni che costano vendite al tuo brand, e come evitarli."
+      },
+      {
+        "id": "site",
+        "tag": "Sito web",
+        "read": 5,
+        "title": "Perché un sito web professionale cambia tutto per la tua attività",
+        "excerpt": "Il tuo sito lavora per te 24 ore su 24, anche mentre dormi. È il tuo venditore più affidabile, a patto che sia fatto bene."
+      },
+      {
+        "id": "video",
+        "tag": "Video",
+        "read": 4,
+        "title": "Il video: il formato che cattura l'attenzione e fa vendere",
+        "excerpt": "Il video genera più coinvolgimento di qualsiasi altro formato. Ben montato, racconta il tuo brand in pochi secondi, e fa venire voglia di comprare."
+      },
+      {
+        "id": "packaging",
+        "tag": "Packaging",
+        "read": 4,
+        "title": "Il packaging: il tuo miglior venditore sullo scaffale",
+        "excerpt": "Sullo scaffale, la tua confezione ha tre secondi per convincere. Un buon packaging non protegge solo il prodotto, innesca l'acquisto."
+      },
+      {
+        "id": "print",
+        "tag": "Print",
+        "read": 3,
+        "title": "La stampa non è morta: perché i tuoi materiali stampati contano ancora",
+        "excerpt": "Nell'era del tutto-digitale, uno stampato di qualità lascia una traccia fisica e memorabile. Ben progettato, estende il tuo brand nel mondo reale."
+      },
+      {
+        "id": "communication-visuelle",
+        "tag": "Design",
+        "read": 4,
+        "title": "La comunicazione visiva: cos'è e perché vende per te",
+        "excerpt": "Prima ancora di leggere una parola, il tuo cliente ha già giudicato il tuo marchio da ciò che vede. Ecco come trasformare questo riflesso in un vantaggio."
+      },
+      {
+        "id": "moodboard",
+        "tag": "Design",
+        "read": 3,
+        "title": "Il moodboard: la fase che garantisce un design riuscito",
+        "excerpt": "Prima del primo mockup c'è il moodboard. È lì che allineiamo la tua visione e la nostra, per evitare costosi avanti e indietro."
+      },
+      {
+        "id": "reel",
+        "tag": "Video",
+        "read": 4,
+        "title": "Reels: come un montaggio curato cattura l'attenzione in 3 secondi",
+        "excerpt": "Il Reel è il formato più visto del momento. Ben montato a partire dalle tue immagini, porta il tuo marchio dove sono già i tuoi clienti."
+      },
+      {
+        "id": "carrousel",
+        "tag": "Social",
+        "read": 3,
+        "title": "Il carosello di Instagram: il formato che fa scorrere… e convertire",
+        "excerpt": "Il carosello trattiene i tuoi follower più a lungo e racconta una storia, slide dopo slide. Ben progettato, è un mini argomentario di vendita."
+      },
+      {
+        "id": "banniere",
+        "tag": "Design",
+        "read": 3,
+        "title": "Il banner web: il tuo cartellone digitale",
+        "excerpt": "Intestazione di pagina, copertina social, banner di campagna: è spesso il primo visual che un visitatore vede. Deve convincere in un istante."
+      },
+      {
+        "id": "coherence",
+        "tag": "Branding",
+        "read": 4,
+        "title": "La coerenza visiva: il segreto dei marchi che si riconoscono",
+        "excerpt": "I marchi memorabili non sono i più creativi, ma i più costanti. Ecco perché la coerenza vale oro."
+      },
+      {
+        "id": "menu",
+        "tag": "Design",
+        "read": 3,
+        "title": "Il design del menu: trasformare la tua carta in uno strumento di vendita",
+        "excerpt": "Un menu non è un semplice listino prezzi. Ben progettato, orienta le scelte, valorizza i tuoi prodotti e aumenta lo scontrino medio."
+      },
+      {
+        "id": "enseigne",
+        "tag": "Design",
+        "read": 3,
+        "title": "L'insegna e la segnaletica: il tuo marchio in strada",
+        "excerpt": "La tua vetrina è una pubblicità permanente vista da centinaia di passanti ogni giorno. Il suo design decide se entrano o tirano dritto."
+      },
+      {
+        "id": "goodies",
+        "tag": "Branding",
+        "read": 3,
+        "title": "I gadget: trasformare i tuoi clienti in ambasciatori",
+        "excerpt": "T-shirt, tote bag, tazza, adesivo: un oggetto ben progettato con il tuo marchio diventa una pubblicità mobile che i tuoi clienti indossano con orgoglio."
+      },
+      {
+        "id": "infographie",
+        "tag": "Design",
+        "read": 4,
+        "title": "L'infografica: rendere le tue informazioni chiare e condivisibili",
+        "excerpt": "Un numero perso in un testo si dimentica; lo stesso numero in immagine si ricorda e si condivide. L'infografica trasforma l'informazione in impatto."
+      },
+      {
+        "id": "carte",
+        "tag": "Print",
+        "read": 4,
+        "title": "Il biglietto da visita che fa tornare i clienti",
+        "excerpt": "Nell'era digitale, un biglietto da visita ben pensato resta uno degli strumenti più potenti per restare impressi e innescare il richiamo."
+      },
+      {
+        "id": "motion",
+        "tag": "Video",
+        "read": 5,
+        "title": "Il motion design: catturare l'attenzione in 3 secondi",
+        "excerpt": "Sui social hai tre secondi per convincere. Il motion design è l'arma che trasforma uno scroll distratto in un cliente attento."
+      },
+      {
+        "id": "presentation",
+        "tag": "Business",
+        "read": 4,
+        "title": "La presentazione che convince i tuoi partner",
+        "excerpt": "Una buona idea presentata male resta un'idea fallita. Ecco come una presentazione professionale trasforma il tuo discorso in una decisione."
+      },
+      {
+        "id": "reseaux",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Community management: gestisci i tuoi social come un professionista",
+        "excerpt": "Pubblicare a caso non basta più. Una gestione ragionata dei tuoi social trasforma follower passivi in clienti fedeli."
+      },
+      {
+        "id": "instagram",
+        "tag": "Marketing",
+        "read": 3,
+        "title": "Ottimizzare il tuo profilo Instagram per vendere davvero",
+        "excerpt": "Il tuo profilo Instagram è una vetrina. In pochi secondi deve dire chi sei, cosa vendi e perché fidarsi di te."
+      },
+      {
+        "id": "flyer",
+        "tag": "Print",
+        "read": 3,
+        "title": "Il flyer perfetto: catturare l'attenzione in un colpo d'occhio",
+        "excerpt": "Un flyer ha due secondi per convincere prima di finire nel cestino. Ben progettato, diventa un venditore tascabile temibile."
+      },
+      {
+        "id": "affiche",
+        "tag": "Print",
+        "read": 3,
+        "title": "Il manifesto pubblicitario che ferma i passanti",
+        "excerpt": "Un manifesto si legge camminando, da lontano, in una frazione di secondo. La sua efficacia dipende da una regola: la semplicità che colpisce."
+      },
+      {
+        "id": "typographie",
+        "tag": "Design",
+        "read": 4,
+        "title": "Scegliere bene i tuoi font: la tipografia che parla",
+        "excerpt": "I font non sono neutri: hanno una voce. La scelta giusta rende il tuo brand credibile; quella sbagliata lo danneggia in silenzio."
+      },
+      {
+        "id": "nom",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Trovare il nome di marca che resta impresso",
+        "excerpt": "Un buon nome si ricorda, si pronuncia e si cerca facilmente. È la prima parola del tuo brand, meglio che sia quella giusta."
+      },
+      {
+        "id": "charte",
+        "tag": "Branding",
+        "read": 4,
+        "title": "La brand identity: il manuale d'uso del tuo marchio",
+        "excerpt": "Senza regole scritte, la tua immagine si disperde. Una brand identity mantiene il tuo marchio coerente, ovunque e con chiunque."
+      },
+      {
+        "id": "services",
+        "tag": "I nostri servizi",
+        "read": 4,
+        "title": "Ritocco, montaggio, progettazione: cosa facciamo davvero",
+        "excerpt": "Per evitare malintesi: non siamo fotografi, né videomaker, né tipografia. Ecco esattamente cosa facciamo, e cosa no."
+      },
+      {
+        "id": "whatsapp",
+        "tag": "Marketing",
+        "read": 3,
+        "title": "Vendere con WhatsApp Business: la guida essenziale",
+        "excerpt": "I tuoi clienti sono già lì. Ben configurato, WhatsApp Business diventa un canale di vendita diretto, rapido e personale."
+      },
+      {
+        "id": "ads",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "La pubblicità a pagamento: spendere meno, vendere di più",
+        "excerpt": "Una buona pubblicità mirata può rendere molto; una cattiva brucia il tuo budget. La differenza si gioca sulla preparazione."
+      },
+      {
+        "id": "storytelling",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Lo storytelling: raccontare il tuo brand per vendere meglio",
+        "excerpt": "Le persone non comprano solo un prodotto, comprano una storia. La tua può diventare il tuo miglior argomento."
+      },
+      {
+        "id": "slogan",
+        "tag": "Branding",
+        "read": 3,
+        "title": "Lo slogan: una frase che resta in testa",
+        "excerpt": "Un buon slogan riassume la tua promessa in poche parole e si fissa nella mente. Breve, eppure fa un grande lavoro."
+      },
+      {
+        "id": "newsletter",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "La newsletter: parlare ai tuoi clienti in diretta",
+        "excerpt": "A differenza dei social, la tua lista di iscritti ti appartiene. La newsletter è il canale più fedele per vendere."
+      },
+      {
+        "id": "seo",
+        "tag": "Sito web",
+        "read": 5,
+        "title": "Essere trovati su Google: il posizionamento locale",
+        "excerpt": "I tuoi clienti cercano i tuoi servizi su Google, qui e ora. Essere ben posizionati significa intercettare questa intenzione d'acquisto."
+      },
+      {
+        "id": "ecommerce",
+        "tag": "Sito web",
+        "read": 5,
+        "title": "Vendere online: lanciare il tuo negozio senza sbagliare",
+        "excerpt": "Un negozio online vende mentre dormi, ma solo se ispira fiducia e facilita l'acquisto."
+      },
+      {
+        "id": "fidelisation",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Fidelizzare i tuoi clienti: vendere di più senza cercare di più",
+        "excerpt": "Conquistare un nuovo cliente costa caro; mantenere un cliente esistente costa poco e rende di più. La fedeltà è un patrimonio."
+      },
+      {
+        "id": "tendances",
+        "tag": "Design",
+        "read": 4,
+        "title": "Le tendenze design 2026 da conoscere per il tuo brand",
+        "excerpt": "Seguire le tendenze senza perdersi: ecco cosa conta nel 2026 per restare attuali senza sacrificare la tua identità."
+      },
+      {
+        "id": "budget",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Quanto costa un buon branding? Parliamo di budget",
+        "excerpt": "Il prezzo di un branding varia molto, e comprenderlo ti aiuta a investire nel modo giusto, senza pagare troppo né troppo poco."
+      },
+      {
+        "id": "refonte",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Riuscire nel restyling della tua immagine di marca",
+        "excerpt": "Rinnovare la propria immagine è un'opportunità, a patto di non buttare via ciò che funziona. Ecco come evolvere senza rinnegarsi."
+      }
+    ],
+    "de": [
+      {
+        "id": "inov-digital-services",
+        "tag": "INOV",
+        "read": 14,
+        "title": "INOV Digital Services: die Kreativagentur, die haitianische Marken wachsen lässt",
+        "excerpt": "Grafikdesign, Branding, Web und Schulungen: unsere Geschichte, unsere Leistungen, unsere Methode und warum Unternehmer uns vertrauen."
+      },
+      {
+        "id": "logo",
+        "tag": "Branding",
+        "read": 4,
+        "title": "5 Zeichen, dass es Zeit ist, Ihr Logo neu zu gestalten",
+        "excerpt": "Ein veraltetes Logo schreckt Kunden ab, bevor sie überhaupt mit Ihnen sprechen. So erkennen Sie, ob Ihres Ihnen Umsatz kostet."
+      },
+      {
+        "id": "couleurs",
+        "tag": "Design",
+        "read": 3,
+        "title": "Wie Sie die richtigen Farben für Ihre Marke wählen",
+        "excerpt": "Farben sind nicht nur Geschmackssache: Sie beeinflussen direkt die Wahrnehmung und Kaufentscheidung."
+      },
+      {
+        "id": "presence",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Warum Ihr Unternehmen eine professionelle Online-Präsenz braucht",
+        "excerpt": "Ihre Kunden suchen Sie online, bevor sie Sie kontaktieren. Was sie finden, entscheidet, ob sie Ihnen vertrauen."
+      },
+      {
+        "id": "erreurs",
+        "tag": "Branding",
+        "read": 5,
+        "title": "7 Branding-Fehler, die Ihre Kunden vertreiben",
+        "excerpt": "Ein Vorgeschmack auf unseren kostenlosen Guide: die 7 häufigsten Fehler, die Ihre Marke Umsatz kosten, und wie Sie jeden vermeiden."
+      },
+      {
+        "id": "site",
+        "tag": "Website",
+        "read": 5,
+        "title": "Warum eine professionelle Website für Ihr Geschäft alles verändert",
+        "excerpt": "Ihre Website arbeitet rund um die Uhr für Sie, sogar während Sie schlafen. Sie ist Ihr zuverlässigster Verkäufer, vorausgesetzt, sie ist gut gemacht."
+      },
+      {
+        "id": "video",
+        "tag": "Video",
+        "read": 4,
+        "title": "Video: das Format, das Aufmerksamkeit fesselt und verkauft",
+        "excerpt": "Video erzeugt mehr Interaktion als jedes andere Format. Gut geschnitten, erzählt es Ihre Marke in Sekunden, und macht Lust zu kaufen."
+      },
+      {
+        "id": "packaging",
+        "tag": "Packaging",
+        "read": 4,
+        "title": "Verpackung: Ihr bester Verkäufer im Regal",
+        "excerpt": "Im Regal hat Ihre Verpackung drei Sekunden, um zu überzeugen. Eine gute Verpackung schützt nicht nur das Produkt, sie löst den Kauf aus."
+      },
+      {
+        "id": "print",
+        "tag": "Print",
+        "read": 3,
+        "title": "Print ist nicht tot: warum Ihre Druckmaterialien noch zählen",
+        "excerpt": "Im rein digitalen Zeitalter hinterlässt ein hochwertiges Druckstück eine physische, einprägsame Spur. Gut gestaltet, weitet es Ihre Marke in die reale Welt aus."
+      },
+      {
+        "id": "communication-visuelle",
+        "tag": "Design",
+        "read": 4,
+        "title": "Visuelle Kommunikation: was sie ist und warum sie für Sie verkauft",
+        "excerpt": "Noch bevor er ein Wort liest, hat Ihr Kunde Ihre Marke anhand dessen beurteilt, was er sieht. So machen Sie diesen Reflex zu Ihrem Vorteil."
+      },
+      {
+        "id": "moodboard",
+        "tag": "Design",
+        "read": 3,
+        "title": "Das Moodboard: der Schritt, der ein gelungenes Design garantiert",
+        "excerpt": "Vor dem ersten Entwurf kommt das Moodboard. Hier bringen wir Ihre Vision und unsere in Einklang, um teures Hin und Her zu vermeiden."
+      },
+      {
+        "id": "reel",
+        "tag": "Video",
+        "read": 4,
+        "title": "Reels: wie ein sauberer Schnitt in 3 Sekunden Aufmerksamkeit gewinnt",
+        "excerpt": "Das Reel ist derzeit das meistgesehene Format. Gut geschnitten aus Ihrem eigenen Material bringt es Ihre Marke dorthin, wo Ihre Kunden schon sind."
+      },
+      {
+        "id": "carrousel",
+        "tag": "Social Media",
+        "read": 3,
+        "title": "Das Instagram-Karussell: das Format, das zum Wischen bringt … und konvertiert",
+        "excerpt": "Das Karussell hält Ihre Follower länger und erzählt eine Geschichte, Slide für Slide. Gut gestaltet, ist es ein Mini-Verkaufsargument."
+      },
+      {
+        "id": "banniere",
+        "tag": "Design",
+        "read": 3,
+        "title": "Das Web-Banner: Ihre digitale Plakatwand",
+        "excerpt": "Seitenkopf, Social-Cover, Kampagnenbanner: oft das erste Visual, das ein Besucher sieht. Es muss im Nu überzeugen."
+      },
+      {
+        "id": "coherence",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Visuelle Konsistenz: das Geheimnis der Marken, die man wiedererkennt",
+        "excerpt": "Einprägsame Marken sind nicht die kreativsten, sondern die beständigsten. Darum ist Konsistenz Gold wert."
+      },
+      {
+        "id": "menu",
+        "tag": "Design",
+        "read": 3,
+        "title": "Menü-Design: Ihre Karte in ein Verkaufsinstrument verwandeln",
+        "excerpt": "Ein Menü ist keine bloße Preisliste. Gut gestaltet, lenkt es die Wahl, wertet Ihre Produkte auf und erhöht den durchschnittlichen Warenkorb."
+      },
+      {
+        "id": "enseigne",
+        "tag": "Design",
+        "read": 3,
+        "title": "Schild und Beschilderung: Ihre Marke auf der Straße",
+        "excerpt": "Ihre Fassade ist eine dauerhafte Werbung, die täglich von Hunderten Passanten gesehen wird. Ihr Design entscheidet, ob sie eintreten oder weitergehen."
+      },
+      {
+        "id": "goodies",
+        "tag": "Branding",
+        "read": 3,
+        "title": "Werbeartikel: Ihre Kunden zu Botschaftern machen",
+        "excerpt": "T-Shirt, Stofftasche, Tasse, Sticker: ein gut gestaltetes Objekt mit Ihrer Marke wird zur mobilen Werbung, die Ihre Kunden mit Stolz tragen."
+      },
+      {
+        "id": "infographie",
+        "tag": "Design",
+        "read": 4,
+        "title": "Die Infografik: Ihre Informationen klar und teilbar machen",
+        "excerpt": "Eine Zahl im Text versinkt und wird vergessen; dieselbe Zahl als Bild bleibt haften und wird geteilt. Die Infografik verwandelt Information in Wirkung."
+      },
+      {
+        "id": "carte",
+        "tag": "Print",
+        "read": 4,
+        "title": "Die Visitenkarte, die Kunden zurückbringt",
+        "excerpt": "Im digitalen Zeitalter bleibt eine durchdachte Visitenkarte eines der stärksten Werkzeuge, um im Gedächtnis zu bleiben und den Rückruf auszulösen."
+      },
+      {
+        "id": "motion",
+        "tag": "Video",
+        "read": 5,
+        "title": "Motion Design: Aufmerksamkeit in 3 Sekunden gewinnen",
+        "excerpt": "In den sozialen Medien haben Sie drei Sekunden, um zu überzeugen. Motion Design ist die Waffe, die einen zerstreuten Scroll in einen aufmerksamen Kunden verwandelt."
+      },
+      {
+        "id": "presentation",
+        "tag": "Business",
+        "read": 4,
+        "title": "Die Präsentation, die Ihre Partner überzeugt",
+        "excerpt": "Eine gute, aber schlecht präsentierte Idee bleibt eine gescheiterte Idee. So macht eine professionelle Präsentation aus Ihrem Vortrag eine Entscheidung."
+      },
+      {
+        "id": "reseaux",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Community Management: Verwalten Sie Ihre sozialen Netzwerke wie ein Profi",
+        "excerpt": "Willkürlich zu posten reicht längst nicht mehr. Ein durchdachter Umgang mit Ihren Netzwerken verwandelt passive Follower in treue Kunden."
+      },
+      {
+        "id": "instagram",
+        "tag": "Marketing",
+        "read": 3,
+        "title": "Optimieren Sie Ihr Instagram-Profil, um wirklich zu verkaufen",
+        "excerpt": "Ihr Instagram-Profil ist ein Schaufenster. In wenigen Sekunden muss es zeigen, wer Sie sind, was Sie verkaufen und warum man Ihnen vertrauen sollte."
+      },
+      {
+        "id": "flyer",
+        "tag": "Print",
+        "read": 3,
+        "title": "Der perfekte Flyer: Aufmerksamkeit auf einen Blick gewinnen",
+        "excerpt": "Ein Flyer hat zwei Sekunden, um zu überzeugen, bevor er im Müll landet. Gut gestaltet, wird er zu einem starken Verkäufer im Taschenformat."
+      },
+      {
+        "id": "affiche",
+        "tag": "Print",
+        "read": 3,
+        "title": "Das Werbeplakat, das Passanten stoppt",
+        "excerpt": "Ein Plakat wird im Vorbeigehen gelesen, aus der Ferne, in Sekundenbruchteilen. Seine Wirkung folgt einer Regel: der Einfachheit, die trifft."
+      },
+      {
+        "id": "typographie",
+        "tag": "Design",
+        "read": 4,
+        "title": "Die richtige Schriftwahl: Typografie, die spricht",
+        "excerpt": "Schriften sind nicht neutral: Sie haben eine Stimme. Die richtige Wahl macht Ihre Marke glaubwürdig; die falsche schadet ihr im Stillen."
+      },
+      {
+        "id": "nom",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Den Markennamen finden, der im Gedächtnis bleibt",
+        "excerpt": "Ein guter Name prägt sich ein, lässt sich leicht aussprechen und finden. Er ist das erste Wort Ihrer Marke, also sollte er das richtige sein."
+      },
+      {
+        "id": "charte",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Das Corporate Design: die Gebrauchsanweisung Ihrer Marke",
+        "excerpt": "Ohne schriftliche Regeln zerfasert Ihr Erscheinungsbild. Ein Corporate Design hält Ihre Marke einheitlich, überall und für jeden."
+      },
+      {
+        "id": "services",
+        "tag": "Unsere Leistungen",
+        "read": 4,
+        "title": "Retusche, Schnitt, Gestaltung: was wir wirklich machen",
+        "excerpt": "Um Missverständnisse zu vermeiden: Wir sind weder Fotografen noch Videografen noch eine Druckerei. Hier steht genau, was wir tun, und was nicht."
+      },
+      {
+        "id": "whatsapp",
+        "tag": "Marketing",
+        "read": 3,
+        "title": "Mit WhatsApp Business verkaufen: der grundlegende Leitfaden",
+        "excerpt": "Ihre Kunden sind bereits dort. Richtig eingerichtet, wird WhatsApp Business zu einem direkten, schnellen und persönlichen Verkaufskanal."
+      },
+      {
+        "id": "ads",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Bezahlte Werbung: weniger ausgeben, mehr verkaufen",
+        "excerpt": "Eine gute, gezielte Anzeige kann sich stark auszahlen; eine schlechte verbrennt Ihr Budget. Der Unterschied entscheidet sich in der Vorbereitung."
+      },
+      {
+        "id": "storytelling",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Storytelling: Ihre Marke erzählen, um besser zu verkaufen",
+        "excerpt": "Menschen kaufen nicht nur ein Produkt, sie kaufen eine Geschichte. Ihre kann zu Ihrem stärksten Argument werden."
+      },
+      {
+        "id": "slogan",
+        "tag": "Branding",
+        "read": 3,
+        "title": "Der Slogan: ein Satz, der im Kopf bleibt",
+        "excerpt": "Ein guter Slogan fasst Ihr Versprechen in wenigen Worten zusammen und verankert sich im Gedächtnis. Kurz, und doch leistet er ganze Arbeit."
+      },
+      {
+        "id": "newsletter",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Der Newsletter: direkt mit Ihren Kunden sprechen",
+        "excerpt": "Anders als die sozialen Netzwerke gehört Ihnen Ihre Abonnentenliste selbst. Der Newsletter ist der treueste Kanal, um zu verkaufen."
+      },
+      {
+        "id": "seo",
+        "tag": "Website",
+        "read": 5,
+        "title": "Bei Google gefunden werden: die lokale Suchmaschinenoptimierung",
+        "excerpt": "Ihre Kunden suchen Ihre Leistungen bei Google, hier und jetzt. Gut platziert zu sein bedeutet, diese Kaufabsicht abzuholen."
+      },
+      {
+        "id": "ecommerce",
+        "tag": "Website",
+        "read": 5,
+        "title": "Online verkaufen: Ihren Shop starten, ohne Fehler zu machen",
+        "excerpt": "Ein Onlineshop verkauft, während Sie schlafen, aber nur, wenn er Vertrauen weckt und den Kauf erleichtert."
+      },
+      {
+        "id": "fidelisation",
+        "tag": "Marketing",
+        "read": 4,
+        "title": "Kunden binden: mehr verkaufen, ohne mehr zu suchen",
+        "excerpt": "Einen neuen Kunden zu gewinnen ist teuer; einen bestehenden Kunden zu halten kostet wenig und bringt mehr. Treue ist ein Vermögenswert."
+      },
+      {
+        "id": "tendances",
+        "tag": "Design",
+        "read": 4,
+        "title": "Die Designtrends 2026, die Sie für Ihre Marke kennen sollten",
+        "excerpt": "Trends folgen, ohne sich zu verlieren: Das zählt 2026, um aktuell zu bleiben, ohne Ihre Identität zu opfern."
+      },
+      {
+        "id": "budget",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Was kostet ein gutes Branding? Sprechen wir über das Budget",
+        "excerpt": "Der Preis eines Brandings variiert stark, ihn zu verstehen hilft Ihnen, richtig zu investieren, ohne zu viel oder zu wenig zu zahlen."
+      },
+      {
+        "id": "refonte",
+        "tag": "Branding",
+        "read": 4,
+        "title": "Die Neugestaltung Ihres Markenauftritts erfolgreich meistern",
+        "excerpt": "Sein Erscheinungsbild zu erneuern ist eine Chance, vorausgesetzt, man wirft nicht weg, was funktioniert. So entwickeln Sie sich weiter, ohne sich zu verleugnen."
+      }
+    ],
+    "ar": [
+      {
+        "id": "inov-digital-services",
+        "tag": "INOV",
+        "read": 14,
+        "title": "INOV Digital Services: الوكالة الإبداعية التي تنمّي العلامات الهايتية",
+        "excerpt": "تصميم جرافيكي وهوية بصرية وويب وتدريب: قصتنا وخدماتنا ومنهجنا ولماذا يثق بنا رواد الأعمال."
+      },
+      {
+        "id": "logo",
+        "tag": "العلامة التجارية",
+        "read": 4,
+        "title": "5 علامات تدل على أن الوقت حان لإعادة تصميم شعارك",
+        "excerpt": "الشعار القديم يُبعد العملاء قبل أن يتحدثوا إليك. إليك كيف تعرف إن كان شعارك يكلفك مبيعات."
+      },
+      {
+        "id": "couleurs",
+        "tag": "تصميم",
+        "read": 3,
+        "title": "كيف تختار ألوان علامتك التجارية بشكل صحيح",
+        "excerpt": "الألوان ليست مجرد مسألة ذوق: إنها تؤثر مباشرة على الإدراك وقرار الشراء."
+      },
+      {
+        "id": "presence",
+        "tag": "تسويق",
+        "read": 4,
+        "title": "لماذا تحتاج شركتك إلى حضور رقمي احترافي",
+        "excerpt": "عملاؤك يبحثون عنك على الإنترنت قبل التواصل معك. ما يجدونه يقرر ما إذا كانوا سيثقون بك."
+      },
+      {
+        "id": "erreurs",
+        "tag": "العلامة التجارية",
+        "read": 5,
+        "title": "7 أخطاء في العلامة التجارية تُبعد عملاءك",
+        "excerpt": "لمحة من دليلنا المجاني: أكثر 7 أخطاء شيوعاً تكلّف علامتك التجارية مبيعات, وكيفية تجنب كل واحدة."
+      },
+      {
+        "id": "site",
+        "tag": "موقع إلكتروني",
+        "read": 5,
+        "title": "لماذا يغيّر الموقع الإلكتروني الاحترافي كل شيء في نشاطك",
+        "excerpt": "موقعك يعمل لصالحك 24 ساعة في اليوم، حتى وأنت نائم. إنه أكثر مندوبي مبيعاتك موثوقية, بشرط أن يكون مصمماً جيداً."
+      },
+      {
+        "id": "video",
+        "tag": "فيديو",
+        "read": 4,
+        "title": "الفيديو: الصيغة التي تجذب الانتباه وتحقق المبيعات",
+        "excerpt": "يولّد الفيديو تفاعلاً أكثر من أي صيغة أخرى. عند مونتاجه جيداً، يحكي علامتك في ثوانٍ, ويثير الرغبة في الشراء."
+      },
+      {
+        "id": "packaging",
+        "tag": "التغليف",
+        "read": 4,
+        "title": "التغليف: أفضل مندوب مبيعات لك على الرف",
+        "excerpt": "على الرف، أمام تغليفك ثلاث ثوانٍ ليقنع. التغليف الجيد لا يحمي المنتج فحسب, بل يشعل قرار الشراء."
+      },
+      {
+        "id": "print",
+        "tag": "طباعة",
+        "read": 3,
+        "title": "الطباعة لم تمت: لماذا لا تزال موادك المطبوعة مهمة",
+        "excerpt": "في عصر الرقمنة الكاملة، يترك المطبوع عالي الجودة أثراً مادياً لا يُنسى. عند تصميمه جيداً، يمدّ علامتك إلى العالم الحقيقي."
+      },
+      {
+        "id": "communication-visuelle",
+        "tag": "تسويق",
+        "read": 4,
+        "title": "التواصل البصري: اللغة الصامتة التي تبيع نيابةً عنك",
+        "excerpt": "قبل أن يقرأ عملاؤك كلمة واحدة، يكونون قد حكموا على علامتك بناءً على ما يرونه. التواصل البصري يحوّل تلك النظرة الأولى إلى ثقة."
+      },
+      {
+        "id": "moodboard",
+        "tag": "تصميم",
+        "read": 3,
+        "title": "لوحة الإلهام: الاتفاق على الأسلوب قبل الإبداع",
+        "excerpt": "لوحة الإلهام تتجنب الأخذ والرد اللامتناهي. في بضع صور، نوائم بين رؤيتك ورؤيتنا قبل أول خط."
+      },
+      {
+        "id": "reel",
+        "tag": "فيديو",
+        "read": 3,
+        "title": "الريلز: الفيديو القصير الذي يعزز ظهورك",
+        "excerpt": "بضع ثوانٍ مركّبة بإتقان تكفي لتعريف علامتك على آلاف الأشخاص. لكن يلزم مونتاج يشدّ الانتباه."
+      },
+      {
+        "id": "carrousel",
+        "tag": "تسويق",
+        "read": 3,
+        "title": "كاروسيل إنستغرام: احكِ أكثر لتبيع أفضل",
+        "excerpt": "الصيغة التي تُبقي إصبع العميل على الشاشة. إذا صُممت جيداً، يشرح الكاروسيل ويقنع ويدفع إلى الفعل."
+      },
+      {
+        "id": "banniere",
+        "tag": "تصميم",
+        "read": 3,
+        "title": "اللافتات والأغلفة: اعتنِ بخلفية علامتك",
+        "excerpt": "لافتة صفحتك هي واجهتك الرقمية. بنظرة واحدة، تقول من أنت ولماذا تستحق البقاء."
+      },
+      {
+        "id": "coherence",
+        "tag": "العلامة التجارية",
+        "read": 4,
+        "title": "الاتساق البصري: لماذا يجب أن تتشابه موادك",
+        "excerpt": "العلامة القابلة للتعرّف هي علامة متسقة. الألوان نفسها، الأسلوب نفسه، في كل مكان, هكذا تنطبع في الذاكرة."
+      },
+      {
+        "id": "retouche",
+        "tag": "تصميم",
+        "read": 3,
+        "title": "تنقيح الصور: اجعل الصور التي تملكها أصلاً أكثر بهاءً",
+        "excerpt": "لا حاجة لجلسة تصوير جديدة. بصورك الخاصة، يكفي تنقيح احترافي لمنح علامتك مظهراً فاخراً."
+      },
+      {
+        "id": "infographie",
+        "tag": "تصميم",
+        "read": 3,
+        "title": "الإنفوغرافيك: اجعل أفكارك واضحة بنظرة واحدة",
+        "excerpt": "رقم، عملية، عرض: ما يطول شرحه يصبح بديهياً في صورة. الإنفوغرافيك يجعل الفهم سريعاً وجيداً."
+      },
+      {
+        "id": "miniature",
+        "tag": "تسويق",
+        "read": 3,
+        "title": "الصورة المصغّرة: الصورة الصغيرة التي تقرر النقرة",
+        "excerpt": "على يوتيوب وغيره، الصورة المصغّرة هي ما يقرر إن كانوا سيشاهدونك أم سيمرّرون. تفصيل يغيّر كل شيء."
+      },
+      {
+        "id": "montage",
+        "tag": "فيديو",
+        "read": 4,
+        "title": "مونتاج الفيديو: حوّل لقطاتك إلى محتوى يترك أثراً",
+        "excerpt": "لقطاتك الخام لها قيمة. المونتاج يمنحها إيقاعاً وقصة والأثر الذي يشدّ الانتباه."
+      },
+      {
+        "id": "carte",
+        "tag": "طباعة",
+        "read": 4,
+        "title": "بطاقة العمل التي تُعيد إليك عملاءك",
+        "excerpt": "في العصر الرقمي، تبقى بطاقة العمل المدروسة واحدة من أقوى الأدوات لترك أثر وإطلاق شرارة التواصل من جديد."
+      },
+      {
+        "id": "motion",
+        "tag": "فيديو",
+        "read": 5,
+        "title": "الموشن ديزاين: التقاط الانتباه في 3 ثوانٍ",
+        "excerpt": "على الشبكات لديك ثلاث ثوانٍ لتقنع. الموشن ديزاين هو السلاح الذي يحوّل التمرير الشارد إلى عميل منتبه."
+      },
+      {
+        "id": "presentation",
+        "tag": "أعمال",
+        "read": 4,
+        "title": "العرض التقديمي الذي يقنع شركاءك",
+        "excerpt": "الفكرة الجيدة المعروضة بشكل سيّئ تبقى فكرة فاشلة. إليك كيف يحوّل العرض الاحترافي خطابك إلى قرار."
+      },
+      {
+        "id": "reseaux",
+        "tag": "تسويق",
+        "read": 4,
+        "title": "إدارة المجتمع: أدر حساباتك على منصات التواصل باحترافية",
+        "excerpt": "النشر العشوائي لم يعد كافيًا. الإدارة المدروسة لحساباتك تحوّل المتابعين السلبيين إلى عملاء أوفياء."
+      },
+      {
+        "id": "instagram",
+        "tag": "تسويق",
+        "read": 3,
+        "title": "تحسين ملفك على Instagram كي يبيع فعلًا",
+        "excerpt": "ملفك على Instagram واجهة عرض. في ثوانٍ معدودة عليه أن يقول من أنت وماذا تبيع ولماذا يثق بك الناس."
+      },
+      {
+        "id": "flyer",
+        "tag": "طباعة",
+        "read": 3,
+        "title": "المنشور الإعلاني المثالي: اجذب الانتباه من النظرة الأولى",
+        "excerpt": "أمام المنشور الإعلاني ثانيتان ليُقنع قبل أن ينتهي في سلة المهملات. حين يُصمّم جيدًا يصبح بائعًا في الجيب لا يُستهان به."
+      },
+      {
+        "id": "affiche",
+        "tag": "طباعة",
+        "read": 3,
+        "title": "الملصق الإعلاني الذي يوقف المارّة",
+        "excerpt": "الملصق يُقرأ أثناء المشي، من بعيد، في جزء من الثانية. فاعليته تقوم على قاعدة واحدة: البساطة التي تصدم."
+      },
+      {
+        "id": "typographie",
+        "tag": "تصميم",
+        "read": 4,
+        "title": "اختر خطوطك بعناية: فنّ الطباعة الذي يتكلّم",
+        "excerpt": "الخطوط ليست محايدة، فلكل منها صوت. الاختيار الصائب يمنح علامتك مصداقية، والخاطئ يضرّها في صمت."
+      },
+      {
+        "id": "nom",
+        "tag": "الهوية",
+        "read": 4,
+        "title": "اختيار اسم العلامة الذي يترسّخ في الأذهان",
+        "excerpt": "الاسم الجيد يُحفظ ويُنطق ويُبحث عنه بسهولة. إنه الكلمة الأولى لعلامتك، فليكن الاسم الصحيح."
+      },
+      {
+        "id": "charte",
+        "tag": "الهوية",
+        "read": 4,
+        "title": "دليل الهوية البصرية: دليل استخدام علامتك",
+        "excerpt": "من دون قواعد مكتوبة تتشتّت صورتك. دليل الهوية البصرية يبقي علامتك متناسقة في كل مكان ومع الجميع."
+      },
+      {
+        "id": "services",
+        "tag": "خدماتنا",
+        "read": 4,
+        "title": "التنقيح والمونتاج والتصميم: ما نقوم به فعلاً",
+        "excerpt": "لتجنّب أي لبس: نحن لسنا مصوّرين فوتوغرافيين ولا مصوّري فيديو ولا مطبعة. إليك بالضبط ما نقوم به, وما لا نقوم به."
+      },
+      {
+        "id": "whatsapp",
+        "tag": "تسويق",
+        "read": 3,
+        "title": "البيع عبر WhatsApp Business: الدليل الأساسي",
+        "excerpt": "عملاؤك موجودون هناك بالفعل. حين يُهيّأ جيدًا يصبح WhatsApp Business قناة بيع مباشرة وسريعة وشخصية."
+      },
+      {
+        "id": "ads",
+        "tag": "تسويق",
+        "read": 4,
+        "title": "الإعلانات المدفوعة: أنفق أقل وبِع أكثر",
+        "excerpt": "الإعلان المستهدف الجيد قد يعود بربح كبير، والسيئ يحرق ميزانيتك. الفارق يُحسم في الإعداد."
+      },
+      {
+        "id": "storytelling",
+        "tag": "الهوية",
+        "read": 4,
+        "title": "سرد القصة: احكِ علامتك لتبيع أفضل",
+        "excerpt": "الناس لا يشترون منتجًا فحسب، بل يشترون قصة. وقصتك قد تصبح أقوى حججك."
+      },
+      {
+        "id": "slogan",
+        "tag": "الهوية",
+        "read": 3,
+        "title": "الشعار اللفظي: عبارة تبقى في الذهن",
+        "excerpt": "الشعار الجيد يلخّص وعدك في كلمات قليلة ويترسّخ في الذهن. قصير، لكنه يؤدي عملًا كبيرًا."
+      },
+      {
+        "id": "newsletter",
+        "tag": "تسويق",
+        "read": 4,
+        "title": "النشرة البريدية: تحدّث إلى عملائك مباشرة",
+        "excerpt": "على خلاف المنصات، قائمة مشتركيك ملكك أنت. النشرة البريدية أكثر القنوات وفاءً للبيع."
+      },
+      {
+        "id": "seo",
+        "tag": "موقع إلكتروني",
+        "read": 5,
+        "title": "أن تُوجد على Google: التحسين المحلي لمحركات البحث",
+        "excerpt": "عملاؤك يبحثون عن خدماتك على Google، هنا والآن. الظهور في مكان جيد يعني التقاط نيّة الشراء هذه."
+      },
+      {
+        "id": "ecommerce",
+        "tag": "موقع إلكتروني",
+        "read": 5,
+        "title": "البيع على الإنترنت: أطلق متجرك دون أخطاء",
+        "excerpt": "المتجر الإلكتروني يبيع بينما تنام، لكن فقط إن بعث الثقة وسهّل الشراء."
+      },
+      {
+        "id": "fidelisation",
+        "tag": "تسويق",
+        "read": 4,
+        "title": "كسب ولاء عملائك: بِع أكثر دون بحث أكثر",
+        "excerpt": "كسب عميل جديد مكلف، والحفاظ على عميل قائم قليل الكلفة وأوفر مردودًا. الولاء أصل حقيقي."
+      },
+      {
+        "id": "tendances",
+        "tag": "تصميم",
+        "read": 4,
+        "title": "اتجاهات التصميم لعام 2026 التي عليك معرفتها لعلامتك",
+        "excerpt": "متابعة الاتجاهات دون أن تضيع: إليك ما يهم في 2026 كي تبقى عصريًا دون التضحية بهويتك."
+      },
+      {
+        "id": "budget",
+        "tag": "الهوية",
+        "read": 4,
+        "title": "كم يكلّف بناء هوية جيدة؟ لنتحدّث عن الميزانية",
+        "excerpt": "يتباين سعر بناء الهوية كثيرًا، وفهمه يساعدك على الاستثمار الصائب دون دفع أكثر أو أقل من اللازم."
+      },
+      {
+        "id": "refonte",
+        "tag": "الهوية",
+        "read": 4,
+        "title": "إنجاح إعادة تصميم هوية علامتك",
+        "excerpt": "إعادة تصميم الصورة فرصة، شرط ألا ترمي ما ينجح. إليك كيف تتطوّر دون أن تتنكّر لذاتك."
+      }
+    ]
+  }
+}

@@ -11,6 +11,7 @@ import useModal from "../hooks/useModal"
 import { track } from "../lib/analytics"
 import { api } from "../lib/api"
 import { computeQuote } from "../lib/quoteMath"
+import { watchPortfolioServices } from "../lib/portfolioQuote"
 import { buildProformaSheet, escHtml } from "../lib/proformaSheet"
 import ServiceConfigurator from "./ServiceConfigurator"
 import logo from "../imports/logo.webp"
@@ -196,18 +197,13 @@ export default function Pricing() {
 
   const selectedServices = services.filter((s) => s.qty > 0)
 
-  // Listen for portfolio "Je veux un projet similaire" event
-  useEffect(() => {
-    function onPreselect(e: Event) {
-      const serviceIds = (e as CustomEvent<number[]>).detail
-      setServices((prev) =>
-        prev.map((s) => serviceIds.includes(s.id) ? { ...s, qty: s.qty > 0 ? s.qty : 1 } : s)
-      )
-      setAccordionOpen(true)
-    }
-    window.addEventListener("preselect-services", onPreselect)
-    return () => window.removeEventListener("preselect-services", onPreselect)
-  }, [])
+  // Preserve selections even if the homepage price configurator is still loading.
+  useEffect(() => watchPortfolioServices((serviceIds) => {
+    setServices((prev) =>
+      prev.map((s) => serviceIds.includes(s.id) ? { ...s, qty: s.qty > 0 ? s.qty : 1 } : s)
+    )
+    setAccordionOpen(true)
+  }), [])
 
   // Deep-link: /devis?service=18 opens that service's configurator (shared links).
   useEffect(() => {

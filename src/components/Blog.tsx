@@ -8,52 +8,9 @@ import { useSettings } from "../context/AppSettings"
 import { track } from "../lib/analytics"
 import type { Lang } from "../i18n/translations"
 import { api, type AdminBlog } from "../lib/api"
+import { ARTICLES, ARTICLE_SLUG, ARTICLE_IMAGE, SLUG_TO_ID, UI, type Article, type ArticleSummary } from "../data/blogArticles"
+import { useBlogBodies } from "../hooks/useBlogBodies"
 import logo from "../imports/logo.webp"
-
-// SEO-friendly, human-readable slug per article id. These are the canonical
-// public URLs (/blog/<slug>), they match the prerendered pages in public/blog
-// and the sitemap. Kept language-independent so each article has one stable URL.
-export const ARTICLE_SLUG: Record<string, string> = {
-  "logo":      "logo-professionnel",
-  "couleurs":  "couleurs-de-marque",
-  "presence":  "presence-en-ligne",
-  "erreurs":   "erreurs-branding",
-  "site":      "site-web-professionnel",
-  "video":     "video-marketing",
-  "packaging": "packaging-design",
-  "print":     "supports-print",
-  "carte":       "carte-de-visite",
-  "motion":      "motion-design",
-  "presentation": "presentation-professionnelle",
-  "reseaux":      "community-management",
-  "instagram":    "optimiser-profil-instagram",
-  "flyer":        "flyer-efficace",
-  "affiche":      "affiche-publicitaire",
-  "typographie":  "choisir-typographie",
-  "nom":          "nom-de-marque",
-  "charte":       "charte-graphique",
-  "services":     "retouche-montage-conception",
-  "whatsapp":     "whatsapp-business",
-  "ads":          "publicite-payante",
-  "storytelling": "storytelling-de-marque",
-  "slogan":       "slogan-efficace",
-  "newsletter":   "newsletter-email-marketing",
-  "seo":          "referencement-local-google",
-  "ecommerce":    "vendre-en-ligne-boutique",
-  "fidelisation": "fideliser-ses-clients",
-  "tendances":    "tendances-design-2026",
-  "budget":       "budget-branding",
-  "refonte":      "refonte-image-de-marque",
-  "vectorisation":   "vectorisation-de-logo",
-  "pixelisation":    "pixelisation-et-resolution",
-  "ia-design":       "intelligence-artificielle-design",
-  "animation-flyer": "animation-de-flyer-evenementiel",
-}
-
-// Reverse lookup: slug → article id.
-export const SLUG_TO_ID: Record<string, string> = Object.fromEntries(
-  Object.entries(ARTICLE_SLUG).map(([id, slug]) => [slug, id]),
-)
 
 // Portfolio work categories that illustrate each article's service topic.
 // Empty array = no matching client work yet (the showcase section stays hidden).
@@ -138,186 +95,6 @@ export const ARTICLE_ICON: Record<string, LucideIcon> = {
   "animation-flyer": Film,
 }
 
-// Hero image per article (Unsplash, 1200×630 crop for OG + card use).
-export const ARTICLE_IMAGE: Record<string, { url: string; alt: string }> = {
-  "logo": {
-    url: "https://images.unsplash.com/photo-1764737740462-2a310c7b2c39?w=1200&h=630&fit=crop&auto=format",
-    alt: "Designer esquissant un logo avec des outils créatifs",
-  },
-  "couleurs": {
-    url: "https://images.unsplash.com/photo-1716471330463-f475b00f0506?w=1200&h=630&fit=crop&auto=format",
-    alt: "Bureau avec échantillons de couleurs, crayons et guide de palette de marque",
-  },
-  "presence": {
-    url: "https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=1200&h=630&fit=crop&auto=format",
-    alt: "Icônes des réseaux sociaux sur écran de smartphone, présence en ligne",
-  },
-  "erreurs": {
-    url: "https://images.unsplash.com/photo-1645658043538-fc2bb1702cfe?w=1200&h=630&fit=crop&auto=format",
-    alt: "Livre Designing Brand Identity, erreurs de branding à éviter",
-  },
-  "site": {
-    url: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=630&fit=crop&auto=format",
-    alt: "Écran d'ordinateur portable affichant du code, création de site web professionnel",
-  },
-  "video": {
-    url: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1200&h=630&fit=crop&auto=format",
-    alt: "Timeline de montage vidéo avec des clips colorés sur écran sombre",
-  },
-  "packaging": {
-    url: "https://images.unsplash.com/photo-1595246007497-15e0ed4b8d96?w=1200&h=630&fit=crop&auto=format",
-    alt: "Emballage produit soigné sur une table, packaging design",
-  },
-  "print": {
-    url: "https://images.unsplash.com/photo-1695634621375-0b66a9d5d1bc?w=1200&h=630&fit=crop&auto=format",
-    alt: "Brochure imprimée pliée, supports print professionnels",
-  },
-  "carte": {
-    url: "https://images.unsplash.com/photo-1777652918753-d66882b15391?w=1200&h=630&fit=crop&auto=format",
-    alt: "Deux cartes de visite posées sur une surface en bois",
-  },
-  "motion": {
-    url: "https://images.unsplash.com/photo-1618172193763-c511deb635ca?w=1200&h=630&fit=crop&auto=format",
-    alt: "Formes abstraites colorées en spirale, motion design et animation",
-  },
-  "presentation": {
-    url: "https://images.unsplash.com/photo-1597931957399-211f0291bb35?w=1200&h=630&fit=crop&auto=format",
-    alt: "Ordinateur portable affichant une présentation professionnelle sur une table",
-  },
-  "reseaux": {
-    url: "https://images.unsplash.com/photo-1724862936518-ae7fcfc052c1?w=1200&h=630&fit=crop&auto=format",
-    alt: "Main tenant un smartphone affichant des réseaux sociaux",
-  },
-  "instagram": {
-    url: "https://images.unsplash.com/photo-1596526131090-bcbe09e432d3?w=1200&h=630&fit=crop&auto=format",
-    alt: "Icône de l'application Instagram sur un écran de smartphone",
-  },
-  "flyer": {
-    url: "https://images.unsplash.com/photo-1695634621375-0b66a9d5d1bc?w=1200&h=630&fit=crop&auto=format",
-    alt: "Support imprimé posé sur une surface, flyer",
-  },
-  "affiche": {
-    url: "https://images.unsplash.com/photo-1635873432087-50eba4c4392d?w=1200&h=630&fit=crop&auto=format",
-    alt: "Panneau d'affichage publicitaire éclairé en ville",
-  },
-  "typographie": {
-    url: "https://images.unsplash.com/photo-1533226458520-6f71cffeaa6a?w=1200&h=630&fit=crop&auto=format",
-    alt: "Mur de lettres typographiques noires, typographie",
-  },
-  "nom": {
-    url: "https://images.unsplash.com/photo-1613759612065-d5971d32ca49?w=1200&h=630&fit=crop&auto=format",
-    alt: "Mur couvert de logos et d'images de marques",
-  },
-  "charte": {
-    url: "https://images.unsplash.com/photo-1645658043538-fc2bb1702cfe?w=1200&h=630&fit=crop&auto=format",
-    alt: "Guide d'identité de marque ouvert, charte graphique",
-  },
-  "services": {
-    url: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=630&fit=crop&auto=format",
-    alt: "Écran d'ordinateur avec un logiciel d'édition, retouche, montage et conception",
-  },
-  "whatsapp": {
-    url: "https://images.unsplash.com/photo-1603145733146-ae562a55031e?w=1200&h=630&fit=crop&auto=format",
-    alt: "Smartphone affichant des applications de messagerie et réseaux",
-  },
-  "ads": {
-    url: "https://images.unsplash.com/photo-1513757378314-e46255f6ed16?w=1200&h=630&fit=crop&auto=format",
-    alt: "Panneau publicitaire vierge, publicité payante",
-  },
-  "storytelling": {
-    url: "https://images.unsplash.com/photo-1563279699-4c5dfcab048c?w=1200&h=630&fit=crop&auto=format",
-    alt: "Équipe en réunion autour d'une table, stratégie de marque",
-  },
-  "slogan": {
-    url: "https://images.unsplash.com/photo-1610454059909-f9a5a6eb4e58?w=1200&h=630&fit=crop&auto=format",
-    alt: "Lettres et mots découpés en rouge et noir, slogan",
-  },
-  "newsletter": {
-    url: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1200&h=630&fit=crop&auto=format",
-    alt: "Personne utilisant un ordinateur portable pour rédiger un e-mail",
-  },
-  "seo": {
-    url: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=630&fit=crop&auto=format",
-    alt: "Écran affichant du code, référencement et site web",
-  },
-  "ecommerce": {
-    url: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1200&h=630&fit=crop&auto=format",
-    alt: "Personne payant en ligne avec une carte devant un ordinateur portable",
-  },
-  "fidelisation": {
-    url: "https://images.unsplash.com/photo-1582005450386-52b25f82d9bb?w=1200&h=630&fit=crop&auto=format",
-    alt: "Trois personnes collaborant devant des ordinateurs portables",
-  },
-  "tendances": {
-    url: "https://images.unsplash.com/photo-1461958508236-9a742665a0d5?w=1200&h=630&fit=crop&auto=format",
-    alt: "Découpes colorées en gros plan, tendances design",
-  },
-  "budget": {
-    url: "https://images.unsplash.com/photo-1716471330463-f475b00f0506?w=1200&h=630&fit=crop&auto=format",
-    alt: "Bureau avec échantillons de couleurs et outils de design, budget",
-  },
-  "refonte": {
-    url: "https://images.unsplash.com/photo-1764737740462-2a310c7b2c39?w=1200&h=630&fit=crop&auto=format",
-    alt: "Designer esquissant un nouveau logo, refonte de marque",
-  },
-  "communication-visuelle": {
-    url: "https://images.unsplash.com/photo-1461958508236-9a742665a0d5?w=1200&h=630&fit=crop&auto=format",
-    alt: "Formes et découpes colorées, la communication visuelle",
-  },
-  "moodboard": {
-    url: "https://images.unsplash.com/photo-1716471330463-f475b00f0506?w=1200&h=630&fit=crop&auto=format",
-    alt: "Échantillons de couleurs et références visuelles sur un bureau, moodboard",
-  },
-  "reel": {
-    url: "https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=1200&h=630&fit=crop&auto=format",
-    alt: "Smartphone affichant des vidéos courtes sur les réseaux sociaux, Reels",
-  },
-  "carrousel": {
-    url: "https://images.unsplash.com/photo-1596526131090-bcbe09e432d3?w=1200&h=630&fit=crop&auto=format",
-    alt: "Application de réseau social sur un écran de smartphone, carrousel",
-  },
-  "banniere": {
-    url: "https://images.unsplash.com/photo-1618172193763-c511deb635ca?w=1200&h=630&fit=crop&auto=format",
-    alt: "Formes abstraites colorées, bannière et couverture",
-  },
-  "coherence": {
-    url: "https://images.unsplash.com/photo-1645658043538-fc2bb1702cfe?w=1200&h=630&fit=crop&auto=format",
-    alt: "Guide d'identité de marque ouvert, cohérence visuelle",
-  },
-  "retouche": {
-    url: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=630&fit=crop&auto=format",
-    alt: "Écran d'ordinateur portable avec un logiciel d'édition, retouche photo",
-  },
-  "infographie": {
-    url: "https://images.unsplash.com/photo-1461958508236-9a742665a0d5?w=1200&h=630&fit=crop&auto=format",
-    alt: "Découpes colorées organisées, infographie",
-  },
-  "miniature": {
-    url: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1200&h=630&fit=crop&auto=format",
-    alt: "Timeline de montage vidéo sur un écran, miniature vidéo",
-  },
-  "montage": {
-    url: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1200&h=630&fit=crop&auto=format",
-    alt: "Logiciel de montage vidéo avec des clips sur une timeline, montage",
-  },
-  "vectorisation": {
-    url: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=1200&h=630&fit=crop&auto=format",
-    alt: "Logo redessiné en courbes vectorielles sur un écran de design",
-  },
-  "pixelisation": {
-    url: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=1200&h=630&fit=crop&auto=format",
-    alt: "Gros plan sur des pixels d'une image agrandie, résolution",
-  },
-  "ia-design": {
-    url: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&auto=format",
-    alt: "Interface d'intelligence artificielle générant des visuels de design",
-  },
-  "animation-flyer": {
-    url: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1200&h=630&fit=crop&auto=format",
-    alt: "Timeline de montage vidéo pour l'animation d'un flyer événementiel",
-  },
-}
-
 // Royalty-free autoplay clips (Pexels, free license, hotlink-friendly) shown
 // inline in motion/video articles so the client sees the medium in action.
 export const ARTICLE_VIDEO: Record<string, { url: string; alt: string }> = {
@@ -343,20 +120,8 @@ export const MEDIA_CAPTION: Record<string, { video: string; work: string }> = {
   ar: { video: "معاينة متحركة, مثال على النتيجة النهائية.", work: "مشروع من INOV لهذا النوع من الخدمات" },
 }
 
-import { ARTICLES, type Article } from "../data/blogArticles"
-export { ARTICLES }
+export { ARTICLES, ARTICLE_SLUG, ARTICLE_IMAGE, UI }
 export type { Article }
-
-export const UI: Record<Lang, { tag: string; title: string; sub: string; read: string; cta: string; back: string; download: string }> = {
-  fr: { tag: "Conseils", title: "Nos conseils branding", sub: "Des idées concrètes pour renforcer votre image de marque et attirer plus de clients.", read: "min de lecture", cta: "Lire l'article", back: "Fermer", download: "Télécharger en PDF" },
-  en: { tag: "Insights", title: "Our branding tips", sub: "Practical ideas to strengthen your brand image and attract more clients.", read: "min read", cta: "Read article", back: "Close", download: "Download as PDF" },
-  es: { tag: "Consejos", title: "Nuestros consejos de branding", sub: "Ideas concretas para reforzar tu imagen de marca y atraer más clientes.", read: "min de lectura", cta: "Leer artículo", back: "Cerrar", download: "Descargar en PDF" },
-  ht: { tag: "Konsèy", title: "Konsèy branding nou yo", sub: "Lide konkrè pou ranfòse imaj mak ou epi atire plis kliyan.", read: "min lekti", cta: "Li atik la", back: "Fèmen", download: "Telechaje an PDF" },
-  pt: { tag: "Dicas", title: "Nossas dicas de branding", sub: "Ideias concretas para reforçar sua imagem de marca e atrair mais clientes.", read: "min de leitura", cta: "Ler artigo", back: "Fechar", download: "Baixar em PDF" },
-  it: { tag: "Consigli", title: "I nostri consigli di branding", sub: "Idee concrete per rafforzare la tua immagine di marca e attirare più clienti.", read: "min di lettura", cta: "Leggi l'articolo", back: "Chiudi", download: "Scarica in PDF" },
-  de: { tag: "Tipps", title: "Unsere Branding-Tipps", sub: "Konkrete Ideen, um Ihr Markenimage zu stärken und mehr Kunden zu gewinnen.", read: "Min. Lesezeit", cta: "Artikel lesen", back: "Schließen", download: "Als PDF herunterladen" },
-  ar: { tag: "نصائح", title: "نصائحنا في العلامة التجارية", sub: "أفكار عملية لتعزيز صورة علامتك التجارية وجذب المزيد من العملاء.", read: "دقيقة قراءة", cta: "اقرأ المقال", back: "إغلاق", download: "تحميل بصيغة PDF" },
-}
 
 // Map an admin-authored blog onto the render-time Article shape.
 export function adminBlogToArticle(b: AdminBlog): Article {
@@ -371,46 +136,54 @@ export function useBlogArticles() {
   const { lang } = useSettings()
   const [added, setAdded] = useState<AdminBlog[]>([])
   const [removed, setRemoved] = useState<string[]>([])
+  const [settingsStatus, setSettingsStatus] = useState<"loading" | "ready" | "failed">("loading")
 
   useEffect(() => {
-    api.getSettings()
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 6000)
+    let active = true
+    api.getSettings(controller.signal)
       .then((r) => {
-        const s = r.settings
-        if (!s) return
+        if (!active) return
+        const s = r.settings ?? {}
         if (Array.isArray(s.blogsAdded)) setAdded(s.blogsAdded)
         if (Array.isArray(s.blogsRemoved)) setRemoved(s.blogsRemoved)
+        setSettingsStatus("ready")
       })
-      .catch(() => {})
+      .catch(() => { if (active) setSettingsStatus("failed") })
+      .finally(() => clearTimeout(timeout))
+    return () => { active = false; controller.abort(); clearTimeout(timeout) }
   }, [])
 
   const base = ARTICLES[lang] ?? ARTICLES.fr
-  const articles = useMemo(() => {
+  const articles = useMemo<(ArticleSummary & { body?: string[] })[]>(() => {
     const rm = new Set(removed)
     return [...base.filter((a) => !rm.has(a.id)), ...added.map(adminBlogToArticle)]
   }, [base, added, removed])
 
   const imageFor = (id: string): { url: string; alt: string } | undefined => {
-    if (ARTICLE_IMAGE[id]) return ARTICLE_IMAGE[id]
+    if (Object.prototype.hasOwnProperty.call(ARTICLE_IMAGE, id)) return ARTICLE_IMAGE[id]
     const b = added.find((x) => x.id === id)
     return b?.image ? { url: b.image, alt: b.title } : undefined
   }
   const slugFor = (id: string): string => {
-    if (ARTICLE_SLUG[id]) return ARTICLE_SLUG[id]
+    if (Object.prototype.hasOwnProperty.call(ARTICLE_SLUG, id)) return ARTICLE_SLUG[id]
     const b = added.find((x) => x.id === id)
     return b?.slug || id
   }
   const idFromSlug = (slug: string): string => {
-    if (SLUG_TO_ID[slug]) return SLUG_TO_ID[slug]
+    const staticId = SLUG_TO_ID.get(slug)
+    if (staticId) return staticId
     const b = added.find((x) => (x.slug || x.id) === slug || x.id === slug)
     return b?.id ?? slug
   }
 
-  return { articles, added, imageFor, slugFor, idFromSlug }
+  return { articles, added, removed, imageFor, slugFor, idFromSlug, settingsStatus }
 }
 
-export function Paragraph({ text }: { text: string }) {
+export function Paragraph({ text, id }: { text: string; id?: string }) {
   if (text.startsWith("## ")) {
-    return <h3 style={{ fontFamily: "'Outfit', sans-serif", fontSize: 21, fontWeight: 800, color: "#000", margin: "28px 0 8px" }}>{text.slice(3)}</h3>
+    return <h2 id={id} style={{ fontFamily: "'Outfit', sans-serif", fontSize: 21, fontWeight: 800, color: "#000", margin: "28px 0 8px", scrollMarginTop: "calc(var(--header-h) + 16px)" }}>{text.slice(3)}</h2>
   }
   return <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 16, color: "var(--ds-text-sec)", lineHeight: 1.75, marginBottom: 14 }}>{text}</p>
 }
@@ -626,12 +399,15 @@ function ArticleModal({ article, slug, lang, ui, onClose }: {
 }
 
 export default function Blog() {
-  const { lang } = useSettings()
+  const { lang, t } = useSettings()
   const ui = UI[lang] ?? UI.fr
   const { articles, imageFor, slugFor } = useBlogArticles()
   // Article opened in-place, without leaving the blog section.
   const [openId, setOpenId] = useState<string | null>(null)
-  const openArticle = articles.find((a) => a.id === openId) ?? null
+  const openSummary = articles.find((a) => a.id === openId)
+  const { bodies, failed } = useBlogBodies(lang, !!openSummary && !openSummary.body)
+  const openBody = openSummary && (openSummary.body ?? bodies?.[openSummary.id])
+  const openArticle = openSummary && openBody ? { ...openSummary, body: openBody } : null
 
   return (
     <section id="blog" style={{ background: "var(--ds-bg-sec)", padding: "96px 0" }}>
@@ -731,6 +507,11 @@ export default function Blog() {
         </div>
       </div>
 
+      {openSummary && !openArticle && (
+        <p role="status">
+          {failed ? <Link to={`/blog/${slugFor(openSummary.id)}?lang=${lang}`}>{ui.cta}</Link> : t.loader.loading}
+        </p>
+      )}
       {openArticle && (
         <ArticleModal
           article={openArticle}

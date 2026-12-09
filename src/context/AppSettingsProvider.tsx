@@ -1,49 +1,63 @@
-import { useState, useEffect, type ReactNode } from "react"
+import { useState, useEffect, useRef, type ReactNode } from "react"
 import { EAGER, getDict, loadDict, isLang, type Lang, type Dict } from "../i18n/translations"
 import { Ctx, CURRENCIES, FALLBACK_RATES, LANG_DEFAULT_CURRENCY, RTL_LANGS, type CurrencyCode } from "./AppSettings"
 import { REGIONS, regionForCountry, type RegionCode } from "../data/regions"
 import { applySeo } from "../lib/seo"
 
+function stored(key: string) {
+  try { return localStorage.getItem(key) } catch { return null }
+}
+
+function query() {
+  return new URLSearchParams(typeof window === "undefined" ? "" : window.location.search)
+}
+
+function isCurrency(value: string | null): value is CurrencyCode {
+  return !!value && Object.prototype.hasOwnProperty.call(CURRENCIES, value)
+}
+
+function isRegion(value: string | null): value is RegionCode {
+  return !!value && Object.prototype.hasOwnProperty.call(REGIONS, value)
+}
+
+function normalizeCountry(value: unknown) {
+  return typeof value === "string" && /^[A-Za-z]{2}$/.test(value) ? value.toUpperCase() : ""
+}
+
+function localCountry() {
+  try {
+    if (Intl.DateTimeFormat().resolvedOptions().timeZone === "America/Port-au-Prince") return "HT"
+    return normalizeCountry(new Intl.Locale(navigator.language).region)
+  } catch { return "" }
+}
+
 export function AppSettingsProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
-    // Priority: ?lang= in the URL (shareable, crawlable) → saved choice → default.
-    if (typeof window !== "undefined") {
-      const urlLang = new URLSearchParams(window.location.search).get("lang")
-      if (isLang(urlLang)) return urlLang
-    }
-    const saved = typeof localStorage !== "undefined" ? localStorage.getItem("inov-lang") : null
-    return isLang(saved) ? saved : "en"
+    const fromUrl = query().get("lang")
+    const saved = stored("inov-lang")
+    return isLang(fromUrl) ? fromUrl : isLang(saved) ? saved : "en"
   })
   const [currency, setCurrencyState] = useState<CurrencyCode>(() => {
-    // A dedicated per-country share link (?currency=) wins, then the saved choice.
-    if (typeof window !== "undefined") {
-      const urlCur = new URLSearchParams(window.location.search).get("currency")
-      if (urlCur && urlCur in CURRENCIES) return urlCur as CurrencyCode
-    }
-    const saved = typeof localStorage !== "undefined" ? localStorage.getItem("inov-currency") : null
-    return saved && saved in CURRENCIES ? (saved as CurrencyCode) : "USD"
+    const fromUrl = query().get("currency")
+    const fromRegion = query().get("region")
+    const saved = stored("inov-currency")
+    if (isCurrency(fromUrl)) return fromUrl
+    if (isRegion(fromRegion)) return REGIONS[fromRegion].currency
+    return isCurrency(saved) ? saved : "USD"
   })
-  // Active dictionary. Eager languages (fr/en/es/ht) resolve synchronously; lazy
-  // ones (pt/it/de/ar) fall back to FR until their module finishes loading.
   const [t, setT] = useState<Dict>(() => getDict(lang) ?? EAGER.fr!)
   const [rates, setRates] = useState<Record<CurrencyCode, number>>(FALLBACK_RATES)
   const [region, setRegionState] = useState<RegionCode>(() => {
-    // ?region= on a dedicated per-country link wins, then the saved choice.
-    if (typeof window !== "undefined") {
-      const urlRegion = new URLSearchParams(window.location.search).get("region")
-      if (urlRegion && urlRegion in REGIONS) return urlRegion as RegionCode
-    }
-    const saved = typeof localStorage !== "undefined" ? localStorage.getItem("inov-region") : null
-    return saved && saved in REGIONS ? (saved as RegionCode) : "OTHER"
+    const fromUrl = query().get("region")
+    const saved = stored("inov-region")
+    return isRegion(fromUrl) ? fromUrl : isRegion(saved) ? saved : "OTHER"
   })
-  // Precise ISO country of the visitor (for the phone dial code). "" until resolved.
-  const [country, setCountry] = useState<string>(() => {
-    if (typeof window !== "undefined") {
-      const q = new URLSearchParams(window.location.search).get("country")
-      if (q && /^[A-Za-z]{2}$/.test(q)) return q.toUpperCase()
-    }
-    const saved = typeof localStorage !== "undefined" ? localStorage.getItem("inov-country") : null
-    return saved && /^[A-Za-z]{2}$/.test(saved) ? saved.toUpperCase() : ""
+  const [country, setCountry] = useState(() => normalizeCountry(query().get("country")) || normalizeCountry(stored("inov-country")) || localCountry())
+  const startingCountry = useRef(country)
+  const manual = useRef({
+    region: isRegion(query().get("region")) || stored("inov-region-set") === "1",
+    currency: isCurrency(query().get("currency")) || isRegion(query().get("region")) || stored("inov-currency-set") === "1",
+    lang: isLang(query().get("lang")) || isLang(stored("inov-lang")),
   })
 
   // A dedicated share link carrying ?region= / ?currency= counts as an explicit
@@ -55,11 +69,13 @@ export function AppSettingsProvider({ children }: { children: ReactNode }) {
     const urlRegion = q.get("region")
     const urlCur = q.get("currency")
     try {
-      if (urlRegion && urlRegion in REGIONS) {
+      if (isRegion(urlRegion)) {
         localStorage.setItem("inov-region", urlRegion)
         localStorage.setItem("inov-region-set", "1")
+        if (!isCurrency(urlCur)) localStorage.setItem("inov-currency", REGIONS[urlRegion].currency)
+        localStorage.setItem("inov-currency-set", "1")
       }
-      if (urlCur && urlCur in CURRENCIES) {
+      if (isCurrency(urlCur)) {
         localStorage.setItem("inov-currency", urlCur)
         localStorage.setItem("inov-currency-set", "1")
       }
@@ -67,6 +83,8 @@ export function AppSettingsProvider({ children }: { children: ReactNode }) {
   }, [])
 
   function setRegion(r: RegionCode) {
+    manual.current.region = true
+    manual.current.currency = true
     setRegionState(r)
     try {
       localStorage.setItem("inov-region", r)
@@ -83,6 +101,7 @@ export function AppSettingsProvider({ children }: { children: ReactNode }) {
   }
 
   function setLang(l: Lang) {
+    manual.current.lang = true
     setLangState(l)
     try { localStorage.setItem("inov-lang", l) } catch {}
     // Reflect the language in the URL (?lang=xx) so it stays shareable and the
@@ -90,16 +109,16 @@ export function AppSettingsProvider({ children }: { children: ReactNode }) {
     try {
       const url = new URL(window.location.href)
       url.searchParams.set("lang", l)
-      window.history.replaceState({}, "", url)
+      window.history.replaceState(window.history.state, "", url)
     } catch {}
     // Suggest the currency naturally tied to the chosen language, but never
     // override a currency the user has explicitly picked themselves.
-    const userChose = typeof localStorage !== "undefined" && localStorage.getItem("inov-currency-set") === "1"
-    if (userChose) return
+    if (manual.current.currency) return
     const suggested = LANG_DEFAULT_CURRENCY[l]
     if (suggested) setCurrencyState(suggested)
   }
   function setCurrency(c: CurrencyCode) {
+    manual.current.currency = true
     setCurrencyState(c)
     try {
       localStorage.setItem("inov-currency", c)
@@ -143,7 +162,8 @@ export function AppSettingsProvider({ children }: { children: ReactNode }) {
           if (!d || !d.rates) return
           const next = { ...FALLBACK_RATES }
           ;(Object.keys(CURRENCIES) as CurrencyCode[]).forEach((c) => {
-            if (typeof d.rates[c] === "number") next[c] = d.rates[c]
+            const rate = d.rates[c]
+            if (c !== "USD" && typeof rate === "number" && Number.isFinite(rate) && rate > 0) next[c] = rate
           })
           setRates(next)
         })
@@ -156,107 +176,46 @@ export function AppSettingsProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  // Auto-detect the visitor's region unless they've already chosen one.
-  // Privacy-first: try LOCAL signals (timezone, browser locale), which make no
-  // network request and share no data, and only fall back to an IP lookup when
-  // those are inconclusive. Silent, deferred, non-blocking.
+  // One resolution serves both currency suggestions and the phone dial code.
+  // Only use the IP service if URL, storage and local browser clues are missing.
   useEffect(() => {
-    const regionSet = typeof localStorage !== "undefined" && localStorage.getItem("inov-region-set") === "1"
-    const currencySet = typeof localStorage !== "undefined" && localStorage.getItem("inov-currency-set") === "1"
-    if (regionSet || currencySet) return
-
-    // Has the visitor already picked a language (URL ?lang= or a saved choice)?
-    const langChosen = (() => {
-      try {
-        if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("lang")) return true
-        return typeof localStorage !== "undefined" && !!localStorage.getItem("inov-lang")
-      } catch { return false }
-    })()
-
-    function applyRegion(r: RegionCode) {
-      setRegionState(r)
-      try { localStorage.setItem("inov-region", r) } catch {}
-      const cur = REGIONS[r].currency
-      setCurrencyState(cur)
-      try { localStorage.setItem("inov-currency", cur) } catch {}
-      // Haiti visitors get the site in French with prices in gourdes by default
-      // (currency already set above via REGIONS.HT.currency = HTG).
-      if (r === "HT" && !langChosen) {
-        setLangState("fr")
-        try { localStorage.setItem("inov-lang", "fr") } catch {}
+    function applyCountry(cc: string) {
+      if (!cc) return
+      setCountry(cc)
+      const r = regionForCountry(cc)
+      try { localStorage.setItem("inov-country", cc) } catch {}
+      if (!manual.current.region && !manual.current.currency) {
+        const cur = REGIONS[r].currency
+        setRegionState(r)
+        setCurrencyState(cur)
+        try {
+          localStorage.setItem("inov-region", r)
+          localStorage.setItem("inov-currency", cur)
+        } catch {}
       }
+      if (r === "HT" && !manual.current.lang) setLangState("fr")
     }
 
-    // 1) Local, no-network detection first.
-    function detectLocal(): RegionCode {
-      try {
-        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""
-        if (tz.includes("Port-au-Prince")) return "HT"
-      } catch {}
-      const loc = (typeof navigator !== "undefined" && navigator.language) || ""
-      const cc = loc.split("-")[1]
-      return regionForCountry(cc)
-    }
-
-    const local = detectLocal()
-    if (local !== "OTHER") {
-      applyRegion(local)
+    if (startingCountry.current) {
+      applyCountry(startingCountry.current)
       return
     }
 
-    // 2) Only if local signals were inconclusive, do an IP lookup as a last resort.
     const controller = new AbortController()
     const abortTimer = setTimeout(() => controller.abort(), 6000)
     const startTimer = setTimeout(() => {
       fetch("https://ipapi.co/json/", { signal: controller.signal })
-        .then((r) => r.json())
-        .then((d) => applyRegion(regionForCountry(d && d.country_code)))
-        .catch(() => applyRegion("OTHER"))
+        .then((r) => r.ok ? r.json() : null)
+        .then((data) => { if (!controller.signal.aborted) applyCountry(normalizeCountry(data?.country_code)) })
+        .catch(() => {})
+        .finally(() => clearTimeout(abortTimer))
     }, 800)
-
     return () => {
       clearTimeout(startTimer)
       clearTimeout(abortTimer)
       controller.abort()
     }
   }, [])
-
-  // Resolve the visitor's precise country (ISO alpha-2) for the phone dial code.
-  // Privacy-first, same as region detection: try local, no-network signals first
-  // (timezone → browser locale), then fall back to an IP lookup only if needed.
-  useEffect(() => {
-    if (country) return
-    function saveCountry(cc?: string | null) {
-      if (!cc || !/^[A-Za-z]{2}$/.test(cc)) return false
-      const up = cc.toUpperCase()
-      setCountry(up)
-      try { localStorage.setItem("inov-country", up) } catch {}
-      return true
-    }
-
-    // 1) Local signals, no network, no data shared.
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""
-      if (tz.includes("Port-au-Prince") && saveCountry("HT")) return
-    } catch {}
-    const loc = (typeof navigator !== "undefined" && navigator.language) || ""
-    if (saveCountry(loc.split("-")[1])) return
-
-    // 2) IP lookup as a last resort, deferred, aborted on timeout.
-    const controller = new AbortController()
-    const abortTimer = setTimeout(() => controller.abort(), 6000)
-    const startTimer = setTimeout(() => {
-      fetch("https://ipapi.co/json/", { signal: controller.signal })
-        .then((r) => r.json())
-        .then((d) => saveCountry(d && d.country_code))
-        .catch(() => {})
-    }, 800)
-    return () => {
-      clearTimeout(startTimer)
-      clearTimeout(abortTimer)
-      controller.abort()
-    }
-  }, [country])
 
   function fmt(usd: number) {
     const c = CURRENCIES[currency]
@@ -270,10 +229,7 @@ export function AppSettingsProvider({ children }: { children: ReactNode }) {
     return Math.round(usd)
   }
 
-  // Purchasing-power pricing adjusts the PRICE only, the service itself is equal
-  // everywhere. Every region gets the same revision window and the same number of
-  // included revisions, so a cheaper region is never a lesser offer.
-  // (To tie terms back to the regional factor, multiply by REGIONS[region].pppFactor.)
+  // Revision terms, like USD base prices, are identical in every region.
   function revisionDaysFor(days: number) {
     return Math.max(1, Math.round(days))
   }
