@@ -8,7 +8,8 @@ import { useSettings } from "../context/AppSettings"
 import { track } from "../lib/analytics"
 import type { Lang } from "../i18n/translations"
 import { api, type AdminBlog } from "../lib/api"
-import { ARTICLES, ARTICLE_SLUG, ARTICLE_IMAGE, SLUG_TO_ID, UI, type Article, type ArticleSummary } from "../data/blogArticles"
+import { ARTICLES, ARTICLE_SLUG, SLUG_TO_ID, UI, type Article, type ArticleSummary } from "../data/blogArticles"
+import { blogCoverImage } from "../data/blogCovers.js"
 import { useBlogBodies } from "../hooks/useBlogBodies"
 import logo from "../imports/logo.webp"
 
@@ -120,7 +121,7 @@ export const MEDIA_CAPTION: Record<string, { video: string; work: string }> = {
   ar: { video: "معاينة متحركة, مثال على النتيجة النهائية.", work: "مشروع من INOV لهذا النوع من الخدمات" },
 }
 
-export { ARTICLES, ARTICLE_SLUG, ARTICLE_IMAGE, UI }
+export { ARTICLES, ARTICLE_SLUG, UI }
 export type { Article }
 
 // Map an admin-authored blog onto the render-time Article shape.
@@ -129,7 +130,7 @@ export function adminBlogToArticle(b: AdminBlog): Article {
 }
 
 // Shared hook: fetch admin blog overrides once and expose the merged article
-// list for the active language plus resolvers for image/slug that fall back to
+// list for the active language plus slug resolvers that fall back to
 // admin-supplied values. Used by the blog section, the list page and the
 // article page so all three stay in sync.
 export function useBlogArticles() {
@@ -161,11 +162,6 @@ export function useBlogArticles() {
     return [...base.filter((a) => !rm.has(a.id)), ...added.map(adminBlogToArticle)]
   }, [base, added, removed])
 
-  const imageFor = (id: string): { url: string; alt: string } | undefined => {
-    if (Object.prototype.hasOwnProperty.call(ARTICLE_IMAGE, id)) return ARTICLE_IMAGE[id]
-    const b = added.find((x) => x.id === id)
-    return b?.image ? { url: b.image, alt: b.title } : undefined
-  }
   const slugFor = (id: string): string => {
     if (Object.prototype.hasOwnProperty.call(ARTICLE_SLUG, id)) return ARTICLE_SLUG[id]
     const b = added.find((x) => x.id === id)
@@ -178,7 +174,7 @@ export function useBlogArticles() {
     return b?.id ?? slug
   }
 
-  return { articles, added, removed, imageFor, slugFor, idFromSlug, settingsStatus }
+  return { articles, added, removed, slugFor, idFromSlug, settingsStatus }
 }
 
 export function Paragraph({ text, id }: { text: string; id?: string }) {
@@ -307,7 +303,7 @@ function ArticleModal({ article, slug, lang, ui, onClose }: {
 }) {
   const ref = useModal<HTMLDivElement>(true, onClose)
   const Icon = ARTICLE_ICON[article.id] ?? Globe
-  const img = ARTICLE_IMAGE[article.id]
+  const cover = blogCoverImage(slug)
   const vid = ARTICLE_VIDEO[article.id]
   const isRTL = lang === "ar"
 
@@ -344,15 +340,15 @@ function ArticleModal({ article, slug, lang, ui, onClose }: {
           <X size={20} />
         </button>
 
-        {/* Hero, animated clip when available, else the cover image */}
+        {/* Keep the cover visible until the reader plays an optional clip. */}
         <div style={{ width: "100%", height: "clamp(180px, 34vw, 320px)", background: "var(--ds-bg-sec)", overflow: "hidden", position: "relative" }}>
           {vid ? (
-            <video src={vid.url} poster={img?.url} autoPlay muted loop playsInline preload="metadata" aria-label={vid.alt}
+            <video src={vid.url} poster={cover} controls muted playsInline preload="none" aria-label={vid.alt}
               style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-          ) : img && (
-            <img loading="lazy" decoding="async" src={img.url} alt={img.alt} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+          ) : (
+            <img loading="lazy" decoding="async" src={cover} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
           )}
-          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.12) 0%, transparent 45%, rgba(0,0,0,0.45) 100%)" }} />
+          <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "linear-gradient(to bottom, rgba(0,0,0,0.12) 0%, transparent 45%, rgba(0,0,0,0.45) 100%)" }} />
           <div style={{
             position: "absolute", bottom: 16, insetInlineStart: 20, width: 48, height: 48, borderRadius: "var(--r-lg)",
             background: "var(--ds-accent-grad)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center",
@@ -401,7 +397,7 @@ function ArticleModal({ article, slug, lang, ui, onClose }: {
 export default function Blog() {
   const { lang, t } = useSettings()
   const ui = UI[lang] ?? UI.fr
-  const { articles, imageFor, slugFor } = useBlogArticles()
+  const { articles, slugFor } = useBlogArticles()
   // Article opened in-place, without leaving the blog section.
   const [openId, setOpenId] = useState<string | null>(null)
   const openSummary = articles.find((a) => a.id === openId)
@@ -423,7 +419,7 @@ export default function Blog() {
         <AutoCarousel visibleCount={3} mobileVisibleCount={1} interval={5000}>
           {articles.map((a) => {
             const Icon = ARTICLE_ICON[a.id] ?? Globe
-            const img = imageFor(a.id)
+            const cover = blogCoverImage(slugFor(a.id))
             return (
             <article
               key={a.id}
@@ -443,15 +439,13 @@ export default function Blog() {
             >
               {/* Cover image */}
               <div style={{ position: "relative", width: "100%", height: 180, background: "var(--ds-bg-card-hover)", flexShrink: 0, overflow: "hidden" }}>
-                {img && (
-                  <img
-                    src={img.url}
-                    alt={img.alt}
-                    loading="lazy"
-                    className="blog-card-img"
-                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.4s ease" }}
-                  />
-                )}
+                <img
+                  src={cover}
+                  alt=""
+                  loading="lazy"
+                  className="blog-card-img"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.4s ease" }}
+                />
                 {/* Gradient scrim */}
                 <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.28) 100%)" }} />
                 {/* Topic icon badge */}

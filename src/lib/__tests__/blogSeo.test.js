@@ -1,10 +1,13 @@
 import { readFileSync } from "node:fs"
+import { createHash } from "node:crypto"
+import sharp from "sharp"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import blogShare, { withBlogMeta } from "../../../api/blog-share.js"
 import robots from "../../../api/robots.js"
 import sitemapHandler from "../../../api/sitemap.js"
 import { sitemap } from "../../../scripts/sitemap.mjs"
 import catalog from "../../data/blogCatalog.json"
+import { blogCoverImage, DEFAULT_BLOG_COVER } from "../../data/blogCovers.js"
 import { blogCanonical, resolveBlogPage } from "../../data/blogSeo.js"
 
 const shell = '<html lang="fr"><head><title>Accueil</title><link rel="canonical" href="https://example.com/"><meta name="description" content="Generic"></head><body><div id="root"></div></body></html>'
@@ -42,6 +45,41 @@ describe("blog SEO and localized content", () => {
     }
   })
 
+  it("uses the same local cover for every translation and for all social metadata", () => {
+    const slugs = new Set()
+    for (const [lang, articles] of Object.entries(catalog.summaries)) {
+      for (const { id } of articles) {
+        const slug = catalog.slugs[id] ?? id
+        slugs.add(slug)
+        const expected = catalog.covers[slug].coverImage ?? DEFAULT_BLOG_COVER
+        expect(blogCoverImage(slug)).toBe(expected)
+        const page = resolveBlogPage(slug, lang, {})
+        expect(page.coverImage).toBe(expected)
+        const html = withBlogMeta(shell, page, VERCEL)
+        expect(html).toContain(`<meta property="og:image" content="${VERCEL}${expected}">`)
+        expect(html).toContain(`<meta name="twitter:image" content="${VERCEL}${expected}">`)
+        expect(html).toContain(`"image":"${VERCEL}${expected}"`)
+      }
+    }
+    expect(Object.keys(catalog.covers).sort()).toEqual([...slugs].sort())
+    expect(resolveBlogPage(undefined, "fr", {}).coverImage).toBe(DEFAULT_BLOG_COVER)
+  })
+
+  it("ships distinct 1200 × 630 JPEGs for dedicated covers and a neutral fallback", async () => {
+    const files = Object.entries(catalog.covers).flatMap(([slug, { coverImage }]) => {
+      if (!coverImage) return []
+      expect(coverImage).toBe(`/images/blog/${slug}.jpg`)
+      return [coverImage]
+    })
+    files.push(DEFAULT_BLOG_COVER)
+    const hashes = await Promise.all(files.map(async (file) => {
+      const bytes = readFileSync(`public${file}`)
+      expect(await sharp(bytes).metadata()).toMatchObject({ format: "jpeg", width: 1200, height: 630 })
+      return createHash("sha256").update(bytes).digest("hex")
+    }))
+    expect(new Set(hashes).size).toBe(files.length)
+  })
+
   it("returns a real 404 only when the editorial settings are available", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(fixture({ settings: { blogsRemoved: ["logo"] } })))
     const knownDeleted = response()
@@ -60,8 +98,9 @@ describe("blog SEO and localized content", () => {
     await blogShare(request("inov-digital-services"), fallback)
     expect(fallback.statusCode).toBe(200)
     expect(fallback.body).toContain('<html lang="ht">')
-    const page = resolveBlogPage("published", "fr", { blogsAdded: [{ id: "custom-id", slug: "published", title: "Published", excerpt: "Custom article" }] })
+    const page = resolveBlogPage("published", "fr", { blogsAdded: [{ id: "custom-id", slug: "published", title: "Published", excerpt: "Custom article", image: "https://example.com/legacy.jpg" }] })
     expect(blogCanonical(OFFICIAL, page)).toBe("https://inovdigitalservices.com/blog/published")
+    expect(page.coverImage).toBe(DEFAULT_BLOG_COVER)
   })
 
   it("uses Vercel today and switches to the official domain without a code change", async () => {

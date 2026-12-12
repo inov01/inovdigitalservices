@@ -14,7 +14,7 @@ import { pricingServices, tierValues, TIER_KEYS, type PricingService, type TierK
 import { albums as portfolioAlbums } from "../../../data/portfolio"
 import { serviceProcedures, procedureToText, type ServiceProcedure } from "../../../data/serviceProcedures"
 import { loadReminders, saveReminders, newReminderId, kindLabel, downloadICS, ensureNotificationPermission, fireNotification, type Reminder, type ReminderKind } from "../../../lib/reminders"
-import { ARTICLES, ARTICLE_SLUG, ARTICLE_IMAGE, type Article } from "../../../components/Blog"
+import { ARTICLES, ARTICLE_SLUG, type Article } from "../../../components/Blog"
 import { useBlogBodies } from "../../../hooks/useBlogBodies"
 import { LANGS, type Lang } from "../../../i18n/translations"
 import { REGIONS, type RegionCode } from "../../../data/regions"
@@ -1006,7 +1006,7 @@ function PortfolioTab() {
 
 // ── Procedures tab: recommended method to give clients, per service ────────────
 
-const NEW_BLOG: AdminBlog = { id: "", tag: "", read: 3, title: "", excerpt: "", body: [], image: "", slug: "" }
+const NEW_BLOG: AdminBlog = { id: "", tag: "", read: 3, title: "", excerpt: "", body: [], slug: "" }
 
 // ── Video-script generator ───────────────────────────────────────────────────
 // Turns a blog article into a production-ready narration script: an attention
@@ -1372,11 +1372,11 @@ function BlogTab() {
           <textarea style={{ ...input, minHeight: 220, resize: "vertical", lineHeight: 1.6, fontFamily: "inherit" }} value={bodyRaw} onChange={(e) => setBodyRaw(e.target.value)} placeholder={"Paragraphe d'introduction…\n\n## Un sous-titre\n\nLe paragraphe suivant…"} />
         </EditField>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
-          <EditField label="Image de couverture (URL)" hint="Lien https vers une image (optionnel).">
-            <input style={input} value={draft.image ?? ""} onChange={(e) => setDraft((d) => ({ ...d, image: e.target.value }))} placeholder="https://…" />
-          </EditField>
           <EditField label="Slug (URL)" hint="Laisser vide = généré depuis le titre.">
             <input style={input} value={draft.slug ?? ""} onChange={(e) => setDraft((d) => ({ ...d, slug: e.target.value }))} placeholder="carte-de-visite" />
+          </EditField>
+          <EditField label="Image de couverture">
+            <p style={{ fontSize: 13 }}>Un visuel neutre s’affiche tant qu’une couverture dédiée n’a pas été ajoutée au catalogue du site.</p>
           </EditField>
         </div>
         <div>

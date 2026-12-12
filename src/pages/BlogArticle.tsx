@@ -12,6 +12,7 @@ import { useBlogBodies } from "../hooks/useBlogBodies"
 import useReducedMotion from "../hooks/useReducedMotion"
 import NotFound from "./NotFound"
 import { ARTICLES, articleLocales, type ArticleSummary } from "../data/blogArticles"
+import { blogCoverImage, DEFAULT_BLOG_COVER } from "../data/blogCovers.js"
 import logo from "../imports/logo.webp"
 
 // Heading + copy for the "work from our portfolio" showcase, per language.
@@ -50,7 +51,7 @@ export default function BlogArticle() {
   const navigate = useNavigate()
   const location = useLocation()
   const ui = UI[lang] ?? UI.fr
-  const { articles, imageFor, slugFor, idFromSlug, settingsStatus, removed } = useBlogArticles()
+  const { articles, slugFor, idFromSlug, settingsStatus, removed } = useBlogArticles()
   // Resolve the SEO slug (e.g. "logo-professionnel") to the article id, while
   // still accepting a bare id ("logo") for backwards-compatible links.
   const resolvedId = slug ? idFromSlug(slug) : undefined
@@ -64,7 +65,7 @@ export default function BlogArticle() {
   const article = summary && body ? { ...summary, body } : undefined
   const cta = CTA[lang] ?? CTA.fr
   const canonicalSlug = summary ? slugFor(summary.id) : undefined
-  const imageUrl = summary ? imageFor(summary.id)?.url : undefined
+  const imageUrl = canonicalSlug ? blogCoverImage(canonicalSlug) : DEFAULT_BLOG_COVER
 
   useEffect(() => {
     if (summary && canonicalSlug) {
@@ -86,9 +87,8 @@ export default function BlogArticle() {
   const showcase = article ? worksByCategories(ARTICLE_WORK_CATEGORIES[article.id] ?? [], 6) : []
   const sc = SHOWCASE[lang] ?? SHOWCASE.fr
   const mc = MEDIA_CAPTION[lang] ?? MEDIA_CAPTION.fr
-  // Inline media: an autoplay clip for motion/video articles, otherwise a real
-  // portfolio piece featured mid-read. The featured piece is removed from the
-  // grid below so it isn't shown twice.
+  // Articles without a video can feature a portfolio piece mid-read.
+  // Remove that piece from the grid below so it isn't shown twice.
   const vid = article ? ARTICLE_VIDEO[article.id] : undefined
   const inlineWork = !vid && showcase.length > 0 ? showcase[0] : null
   const gridWorks = inlineWork ? showcase.slice(1) : showcase
@@ -99,7 +99,6 @@ export default function BlogArticle() {
 
   const Icon = ARTICLE_ICON[article.id] ?? Globe
 
-  const img = imageFor(article.id)
   const canGoBack = location.key !== "default"
   const contents = article.id === "inov-digital-services" ? article.body.flatMap((text, index) =>
     text.startsWith("## ") ? [{ id: `section-${index}`, title: text.slice(3) }] : [],
@@ -112,7 +111,7 @@ export default function BlogArticle() {
         {vid && !reducedMotion ? (
           <video
             src={vid.url}
-            poster={img?.url}
+            poster={imageUrl}
             muted
             playsInline
             controls
@@ -120,15 +119,15 @@ export default function BlogArticle() {
             aria-label={vid.alt}
             style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
           />
-        ) : img && (
+        ) : (
           <img fetchPriority="high" decoding="async"
-            src={img.url}
-            alt={img.alt}
+            src={imageUrl}
+            alt=""
             style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
           />
         )}
         {/* Gradient scrim at bottom so back button is always readable */}
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(0,0,0,0.18) 0%, transparent 40%, rgba(0,0,0,0.52) 100%)" }} />
+        <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "linear-gradient(to bottom, rgba(0,0,0,0.18) 0%, transparent 40%, rgba(0,0,0,0.52) 100%)" }} />
         {/* Back button overlaid on hero */}
         <button
           onClick={() => canGoBack ? navigate(-1) : navigate("/blog")}
@@ -298,9 +297,7 @@ export default function BlogArticle() {
                     style={{ display: "flex", flexDirection: "column", textDecoration: "none", boxSizing: "border-box", overflow: "hidden", padding: 0 }}
                   >
                     <div style={{ position: "relative", height: 110, background: "var(--ds-bg-sec)", overflow: "hidden", flexShrink: 0 }}>
-                      {imageFor(r.id) && (
-                        <img src={imageFor(r.id)!.url} alt={imageFor(r.id)!.alt} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                      )}
+                      <img src={blogCoverImage(slugFor(r.id))} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                       <div style={{
                         position: "absolute", bottom: 8, left: 10,
                         width: 32, height: 32, borderRadius: "var(--r-sm)",

@@ -14,7 +14,8 @@ import { pricingServices, tierValues, TIER_KEYS, type PricingService, type TierK
 import { albums as portfolioAlbums } from "../../../data/portfolio"
 import { serviceProcedures, procedureToText, type ServiceProcedure } from "../../../data/serviceProcedures"
 import { loadReminders, saveReminders, newReminderId, kindLabel, downloadICS, ensureNotificationPermission, fireNotification, type Reminder, type ReminderKind } from "../../../lib/reminders"
-import { ARTICLES, ARTICLE_SLUG, ARTICLE_IMAGE, type Article } from "../../../components/Blog"
+import { ARTICLES, ARTICLE_SLUG, type Article } from "../../../components/Blog"
+import { blogCoverImage } from "../../../data/blogCovers.js"
 import { LANGS, type Lang } from "../../../i18n/translations"
 import { REGIONS, type RegionCode } from "../../../data/regions"
 import { registerStepUpVerifier } from "../../../lib/stepup"
@@ -104,12 +105,12 @@ function CampaignsTab({ subs, adminEmail }: { subs: Subscriber[]; adminEmail: st
   const articleList = useMemo(() => {
     const stat = (ARTICLES[artLang as keyof typeof ARTICLES] ?? ARTICLES.fr).map((a) => ({
       id: a.id, tag: a.tag, title: a.title, excerpt: a.excerpt, read: a.read,
-      img: ARTICLE_IMAGE[a.id]?.url ?? `${SITE_URL}/og-image.png`,
+      img: new URL(blogCoverImage(ARTICLE_SLUG[a.id] ?? a.id), SITE_URL).href,
       slug: ARTICLE_SLUG[a.id] ?? a.id,
     }))
     const extra = extraBlogs.map((b) => ({
       id: b.id, tag: b.tag || "Blog", title: b.title, excerpt: b.excerpt, read: b.read || 3,
-      img: b.image || `${SITE_URL}/og-image.png`, slug: b.slug || b.id,
+      img: new URL(blogCoverImage(b.slug || b.id), SITE_URL).href, slug: b.slug || b.id,
     }))
     return [...stat, ...extra]
   }, [artLang, extraBlogs])
@@ -139,12 +140,13 @@ function CampaignsTab({ subs, adminEmail }: { subs: Subscriber[]; adminEmail: st
   function nlArticles(): NlArticle[] {
     return selected.map((id) => {
       const a = articleList.find((x) => x.id === id)
+      const slug = a?.slug ?? id
       return {
         tag: a?.tag ?? "",
         title: a?.title ?? id,
         excerpt: a?.excerpt ?? "",
-        img: a?.img ?? `${SITE_URL}/og-image.png`,
-        url: `${SITE_URL}/blog/${a?.slug ?? id}`,
+        img: a?.img ?? new URL(blogCoverImage(slug), SITE_URL).href,
+        url: `${SITE_URL}/blog/${slug}`,
       }
     })
   }

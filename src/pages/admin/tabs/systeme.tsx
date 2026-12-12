@@ -14,7 +14,7 @@ import { pricingServices, tierValues, TIER_KEYS, type PricingService, type TierK
 import { albums as portfolioAlbums } from "../../../data/portfolio"
 import { serviceProcedures, procedureToText, type ServiceProcedure } from "../../../data/serviceProcedures"
 import { loadReminders, saveReminders, newReminderId, kindLabel, downloadICS, ensureNotificationPermission, fireNotification, type Reminder, type ReminderKind } from "../../../lib/reminders"
-import { ARTICLES, ARTICLE_SLUG, ARTICLE_IMAGE, type Article } from "../../../components/Blog"
+import { ARTICLES, ARTICLE_SLUG, type Article } from "../../../components/Blog"
 import { LANGS, type Lang } from "../../../i18n/translations"
 import { REGIONS, type RegionCode } from "../../../data/regions"
 import { registerStepUpVerifier } from "../../../lib/stepup"

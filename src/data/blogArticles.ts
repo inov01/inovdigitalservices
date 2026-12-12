@@ -12,7 +12,6 @@ export type Article = ArticleSummary & { body: string[] }
 
 export const ARTICLES: Record<Lang, ArticleSummary[]> = catalog.summaries
 export const ARTICLE_SLUG: Record<string, string> = catalog.slugs
-export const ARTICLE_IMAGE: Record<string, { url: string; alt: string }> = catalog.images
 export const UI = catalog.ui
 export const SLUG_TO_ID = new Map(Object.entries(ARTICLE_SLUG).map(([id, slug]) => [slug, id]))
 

@@ -6,18 +6,10 @@ const PUBLISHABLE_KEY = process.env.SUPABASE_ANON_KEY || "sb_publishable_hlRvsVj
 
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
 
-function safeImage(value, origin) {
-  try {
-    const url = new URL(value || "/og-image.png", origin)
-    if (url.protocol === "https:" && !url.username && !url.password) return url.href
-  } catch { /* Use the default for invalid or unsupported image URLs. */ }
-  return `${origin}/og-image.png`
-}
-
 export function withBlogMeta(html, page, origin) {
   const title = `${page.title} | INOV Digital Services`
   const canonical = blogCanonical(origin, page)
-  const image = safeImage(page.image, origin)
+  const image = new URL(page.coverImage, origin).href
   const tags = [
     `<title>${esc(title)}</title>`,
     `<link rel="canonical" href="${esc(canonical)}">`,

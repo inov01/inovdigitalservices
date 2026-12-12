@@ -2,6 +2,7 @@ import { useEffect } from "react"
 import { Link } from "react-router"
 import { ArrowLeft, ArrowRight, Clock, Globe } from "lucide-react"
 import { UI, ARTICLE_ICON, useBlogArticles } from "../components/Blog"
+import { blogCoverImage, DEFAULT_BLOG_COVER } from "../data/blogCovers.js"
 import { useSettings } from "../context/AppSettings"
 import { track } from "../lib/analytics"
 import { applyPageMeta } from "../lib/seo"
@@ -16,13 +17,14 @@ const BACK_HOME: Record<string, string> = {
 export default function BlogList() {
   const { lang } = useSettings()
   const ui = UI[lang] ?? UI.fr
-  const { articles, imageFor, slugFor } = useBlogArticles()
+  const { articles, slugFor } = useBlogArticles()
 
   useEffect(() => {
     applyPageMeta({
       title: `${ui.title}, INOV Digital Services`,
       description: ui.sub,
       type: "website",
+      image: DEFAULT_BLOG_COVER,
       url: `/blog?lang=${lang}`,
       alternatesBase: "/blog",
       lang,
@@ -73,8 +75,8 @@ export default function BlogList() {
                 {/* Hero image */}
                 <div style={{ position: "relative", width: "100%", height: 200, background: "var(--ds-bg-sec)", flexShrink: 0, overflow: "hidden" }}>
                   <img
-                    src={imageFor(a.id)?.url}
-                    alt={imageFor(a.id)?.alt ?? a.title}
+                    src={blogCoverImage(slugFor(a.id))}
+                    alt=""
                     loading="lazy"
                     style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.4s ease" }}
                     onMouseOver={(e) => { (e.currentTarget as HTMLImageElement).style.transform = "scale(1.04)" }}
