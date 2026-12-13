@@ -14,6 +14,7 @@ import {
 } from "../lib/accounts"
 import { albums, workPoster } from "../data/portfolio"
 import SmartImage from "../components/SmartImage"
+import FreelanceAccountStatus from "../components/FreelanceAccountStatus"
 
 type Copy = {
   back: string
@@ -792,6 +793,8 @@ export default function Compte() {
           <LogOut size={16} /> {c.logout}
         </button>
       </div>
+
+      <FreelanceAccountStatus key={`freelance-${session.user.id}`} />
 
       {/* Referral zone, always visible so the client can find and copy their
           link at any time, with no "activation" step required. */}

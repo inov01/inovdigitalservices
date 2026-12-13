@@ -11,6 +11,7 @@ import { applyPageMeta } from "../lib/seo"
 import { track } from "../lib/analytics"
 import { api, type PublicCollaborateur, type CollaborateurInput } from "../lib/api"
 import { supabase } from "../lib/supabaseClient"
+import FreelanceApplication from "../components/FreelanceApplication"
 
 type Str = {
   eyebrow: string; title: string; intro: string; back: string
@@ -35,7 +36,7 @@ const TR: Record<Lang, Str> = {
     intro: "Tu es un pro (photographe, monteur, développeur, community manager…) ? Propose tes services et obtiens une carte promo aux couleurs d'INOV, mise en avant après validation.",
     back: "Retour à l'accueil", galleryTitle: "Nos collaborateurs",
     empty: "Sois le premier collaborateur", emptyHint: "Remplis le formulaire ci-dessous, ta carte sera publiée après validation.",
-    applyTitle: "Deviens collaborateur", applyIntro: "Remplis tes infos : on génère automatiquement ta carte promo. L'aperçu se met à jour en direct.",
+    applyTitle: "Propose ta fiche pour la galerie", applyIntro: "Crée une carte promotionnelle pour la galerie publique. Cette fiche ne donne pas accès aux missions INOV.",
     name: "Nom / marque", profession: "Métier", professionPh: "Ex. Photographe, Monteur vidéo…",
     service: "Service proposé", servicePh: "Ex. Shooting produit, montage réels…",
     desc: "Description", descPh: "Décris ton service en quelques mots percutants.",
@@ -62,7 +63,7 @@ const TR: Record<Lang, Str> = {
     intro: "Are you a pro (photographer, editor, developer, community manager…)? Offer your services and get a promo card in INOV's colours, featured after review.",
     back: "Back to home", galleryTitle: "Our collaborators",
     empty: "Be the first collaborator", emptyHint: "Fill in the form below, your card is published after review.",
-    applyTitle: "Become a collaborator", applyIntro: "Enter your info: we auto-generate your promo card. The preview updates live.",
+    applyTitle: "Submit a gallery listing", applyIntro: "Create a promotional card for the public gallery. A listing does not grant access to INOV assignments.",
     name: "Name / brand", profession: "Profession", professionPh: "e.g. Photographer, Video editor…",
     service: "Service offered", servicePh: "e.g. Product shoot, reels editing…",
     desc: "Description", descPh: "Describe your service in a few punchy words.",
@@ -89,7 +90,7 @@ const TR: Record<Lang, Str> = {
     intro: "¿Eres un profesional (fotógrafo, editor, desarrollador, community manager…)? Ofrece tus servicios y obtén una tarjeta promo con los colores de INOV, destacada tras validación.",
     back: "Volver al inicio", galleryTitle: "Nuestros colaboradores",
     empty: "Sé el primer colaborador", emptyHint: "Rellena el formulario, tu tarjeta se publica tras validación.",
-    applyTitle: "Hazte colaborador", applyIntro: "Ingresa tus datos: generamos tu tarjeta promo automáticamente. La vista previa se actualiza en vivo.",
+    applyTitle: "Envía tu ficha para la galería", applyIntro: "Crea una tarjeta promocional para la galería pública. La ficha no da acceso a los encargos de INOV.",
     name: "Nombre / marca", profession: "Profesión", professionPh: "Ej. Fotógrafo, Editor…",
     service: "Servicio ofrecido", servicePh: "Ej. Sesión de producto, edición de reels…",
     desc: "Descripción", descPh: "Describe tu servicio en pocas palabras.",
@@ -116,7 +117,7 @@ const TR: Record<Lang, Str> = {
     intro: "Ou se yon pwofesyonèl (fotograf, montè, devlopè, jesyonè rezo sosyal…)? Pwopoze sèvis ou epi jwenn yon kat pwomosyon nan koulè INOV, ki parèt apre validasyon.",
     back: "Tounen nan akèy", galleryTitle: "Kolaboratè nou yo",
     empty: "Vin premye kolaboratè a", emptyHint: "Ranpli fòm nan anba a, kat ou ap pibliye apre validasyon.",
-    applyTitle: "Vin yon kolaboratè", applyIntro: "Mete enfòmasyon ou : n ap kreye kat pwomosyon ou otomatikman. Apèsi a chanje an dirèk.",
+    applyTitle: "Voye fich ou pou galri a", applyIntro: "Kreye yon kat pwomosyon pou galri piblik la. Fich sa a pa bay aksè ak misyon INOV yo.",
     name: "Non / mak", profession: "Metye", professionPh: "Egz. Fotograf, Montè videyo…",
     service: "Sèvis ou pwopoze", servicePh: "Egz. Foto pwodwi, montaj reels…",
     desc: "Deskripsyon", descPh: "Dekri sèvis ou an kèk mo ki frape.",
@@ -143,7 +144,7 @@ const TR: Record<Lang, Str> = {
     intro: "É um profissional (fotógrafo, editor, desenvolvedor, community manager…)? Ofereça seus serviços e ganhe um cartão promo nas cores da INOV, destacado após validação.",
     back: "Voltar ao início", galleryTitle: "Nossos colaboradores",
     empty: "Seja o primeiro colaborador", emptyHint: "Preencha o formulário, seu cartão é publicado após validação.",
-    applyTitle: "Torne-se colaborador", applyIntro: "Insira seus dados: geramos seu cartão promo automaticamente. A prévia atualiza em tempo real.",
+    applyTitle: "Envie seu perfil para a galeria", applyIntro: "Crie um cartão promocional para a galeria pública. O perfil não dá acesso às missões da INOV.",
     name: "Nome / marca", profession: "Profissão", professionPh: "Ex. Fotógrafo, Editor…",
     service: "Serviço oferecido", servicePh: "Ex. Foto de produto, edição de reels…",
     desc: "Descrição", descPh: "Descreva seu serviço em poucas palavras.",
@@ -170,7 +171,7 @@ const TR: Record<Lang, Str> = {
     intro: "Sei un professionista (fotografo, montatore, sviluppatore, community manager…)? Offri i tuoi servizi e ottieni una card promo nei colori INOV, in evidenza dopo la verifica.",
     back: "Torna alla home", galleryTitle: "I nostri collaboratori",
     empty: "Sii il primo collaboratore", emptyHint: "Compila il modulo, la tua card viene pubblicata dopo la verifica.",
-    applyTitle: "Diventa collaboratore", applyIntro: "Inserisci i tuoi dati: generiamo la tua card promo automaticamente. L'anteprima si aggiorna dal vivo.",
+    applyTitle: "Invia la tua scheda per la galleria", applyIntro: "Crea una scheda promozionale per la galleria pubblica. La scheda non dà accesso agli incarichi INOV.",
     name: "Nome / brand", profession: "Professione", professionPh: "Es. Fotografo, Montatore…",
     service: "Servizio offerto", servicePh: "Es. Shooting prodotto, montaggio reels…",
     desc: "Descrizione", descPh: "Descrivi il tuo servizio in poche parole.",
@@ -197,7 +198,7 @@ const TR: Record<Lang, Str> = {
     intro: "Du bist ein Profi (Fotograf, Cutter, Entwickler, Community-Manager…)? Biete deine Dienste an und erhalte eine Promo-Karte in INOV-Farben, hervorgehoben nach Prüfung.",
     back: "Zur Startseite", galleryTitle: "Unsere Kollaborateure",
     empty: "Sei der erste Kollaborateur", emptyHint: "Fülle das Formular aus, deine Karte wird nach Prüfung veröffentlicht.",
-    applyTitle: "Kollaborateur werden", applyIntro: "Gib deine Infos ein: Wir erstellen deine Promo-Karte automatisch. Die Vorschau aktualisiert sich live.",
+    applyTitle: "Ein Profil für die Galerie einreichen", applyIntro: "Erstelle eine Karte für die öffentliche Galerie. Das Profil gewährt keinen Zugang zu INOV-Aufträgen.",
     name: "Name / Marke", profession: "Beruf", professionPh: "z. B. Fotograf, Cutter…",
     service: "Angebotener Service", servicePh: "z. B. Produktshooting, Reels-Schnitt…",
     desc: "Beschreibung", descPh: "Beschreibe deinen Service in wenigen Worten.",
@@ -224,7 +225,7 @@ const TR: Record<Lang, Str> = {
     intro: "هل أنت محترف (مصوّر، مونتير، مطوّر، مدير مجتمع…)؟ اعرض خدماتك واحصل على بطاقة ترويجية بألوان INOV، تُبرَز بعد المراجعة.",
     back: "العودة للرئيسية", galleryTitle: "متعاونونا",
     empty: "كن أول متعاون", emptyHint: "املأ النموذج أدناه, تُنشر بطاقتك بعد المراجعة.",
-    applyTitle: "كن متعاوناً", applyIntro: "أدخل بياناتك: ننشئ بطاقتك الترويجية تلقائياً. تتحدّث المعاينة مباشرة.",
+    applyTitle: "أرسل بطاقتك إلى المعرض", applyIntro: "أنشئ بطاقة ترويجية للمعرض العام. لا تمنحك البطاقة حق الوصول إلى مهام INOV.",
     name: "الاسم / العلامة", profession: "المهنة", professionPh: "مثل مصوّر، مونتير…",
     service: "الخدمة المقدّمة", servicePh: "مثل تصوير منتجات، مونتاج ريلز…",
     desc: "الوصف", descPh: "صف خدمتك بكلمات موجزة ومؤثرة.",
@@ -550,6 +551,8 @@ export default function Collaborateur() {
           </p>
         </div>
 
+        <FreelanceApplication />
+
         {/* Gallery */}
         {gallery && gallery.length > 0 && (
           <div style={{ marginBottom: 64 }}>
@@ -608,7 +611,7 @@ export default function Collaborateur() {
           </div>
         )}
 
-        {/* Application form + live preview */}
+        {/* Existing public gallery listing, separate from private freelance applications. */}
         <div id="apply" className="collab-apply" style={{ display: "grid", gap: 32, gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 0.9fr)", alignItems: "start" }}>
           <div style={{ background: "var(--ds-bg-card)", border: "1px solid var(--ds-border)", borderRadius: "var(--r-xl)", padding: 28 }}>
             {done ? (

@@ -4,6 +4,7 @@ import { logger } from "npm:hono/logger";
 import { createClient } from "jsr:@supabase/supabase-js@2.49.8";
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 import * as kv from "./kv_store.tsx";
+import { registerFreelanceRoutes } from "./freelance.ts";
 
 // Primary site server for INOV Digital Services.
 // Public routes (site → server) are authenticated only with the anon key at the
@@ -3098,4 +3099,5 @@ app.get(`${P}/tiktok/publish-status/:id`, async (c) => {
   }
 });
 
+registerFreelanceRoutes(app, P, { db: admin, requireAdmin, sendMail });
 Deno.serve(app.fetch);

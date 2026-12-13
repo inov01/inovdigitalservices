@@ -24,6 +24,7 @@ import { useSessionTimeout, ADMIN_SESSION_POLICY } from "../../../hooks/useSessi
 import { supabase } from "../../../lib/supabaseClient"
 import { adminApi, api, type Lead, type LeadItem, type Subscriber, type SiteSettings, type Campaign, type AdminService, type AdminWork, type AdminAlbum, type AdminBlog, type AssistantMessage, type Testimonial, type Formation, type Collaborateur, type Eventualite, type EventualiteInput } from "../../../lib/api"
 import { useSettings } from "../../../context/AppSettings"
+import FreelanceAdmin from "../FreelanceAdmin"
 import logoDark from "../../../imports/logo_pour_fond_noir.webp"
 import logoLight from "../../../imports/logo.webp"
 import { SITE_URL, EMAIL_LOGO_DARK, NL_LANGS, NL_INTRO, STATUSES, STATUS_LABEL, STATUS_COLOR, PAY_STATUS_LABEL, SORT_LABEL, TIER_FR, shell, card, btn, btnPrimary, input, STYLE, sectionTitle, smallLabel, Stat, Toolbar, Chip, matchLead, sortLeads, downloadCsv, withLocalAmounts, esc, fmtMoney, receiptNo, localMultiplier, svcLineAmount, firstName, replyGreeting, amountLabel, mailtoReply, waReply, waServiceReply, buildReceiptHtml, printReceipt, buildProformaHtml, buildDeliveryHtml, printDoc, ListSkeleton, Field, BriefAttachments, EditField, ProcedureCard, Empty, buildNewsletterHtml, AdminStyle, type SortKey, type SvcLine, type NlArticle } from "../shared"
@@ -378,6 +379,7 @@ function CollaborateursTab() {
 
   return (
     <div style={{ display: "grid", gap: 18 }}>
+      <FreelanceAdmin />
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
         <span style={{ fontSize: 12.5, color: "var(--ds-text-faint)" }}>Espace public non lié depuis le site (bientôt disponible).</span>
         <a
