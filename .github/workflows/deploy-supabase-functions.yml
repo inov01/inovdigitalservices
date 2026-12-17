@@ -1,8 +1,8 @@
 name: Deploy Supabase Edge Functions
 
 # Deploys the site's edge function to the self-managed Supabase project whenever
-# its source changes on main. Runs in GitHub CI (Docker available), so it avoids
-# the local "Docker network" failure. Never touches the frontend/Vercel deploy.
+# its source changes on main. Uses Supabase API bundling in GitHub CI.
+# Never touches the frontend/Vercel deploy.
 #
 # Required repository secrets (Settings → Secrets and variables → Actions):
 #   SUPABASE_ACCESS_TOKEN  — a Supabase personal access token (sbp_...)
@@ -40,8 +40,9 @@ jobs:
           # verify_jwt stays false so public routes (anon key) and the cron
           # dispatch (x-cron-secret, no Authorization header) keep working.
           supabase functions deploy make-server-df4bb120 \
-            --project-ref "$PROJECT_ID" \
+            --remote="$PROJECT_ID" \
             --no-verify-jwt \
+            --use-api \
             --yes
 
       # Note: the `secrets` context is NOT allowed in step `if:` conditions, so
