@@ -1,0 +1,66 @@
+import { describe, expect, it } from "vitest"
+import { pricingServices } from "../../data/services"
+import { FAMILIES, styleCardSlots } from "../../data/orderForms/forms"
+import { buildSteps, estimate, resolveService, suggestionsFor, summarize, validate } from "../orderForm"
+
+const svc = (id: number) => pricingServices.find((s) => s.id === id)!
+
+describe("order form definitions", () => {
+  it("resolves legacy slugs and numeric service ids", () => {
+    expect(resolveService("logo")?.id).toBe(2)
+    expect(resolveService("flyers")?.id).toBe(9)
+    expect(resolveService("27")?.id).toBe(27)
+    expect(resolveService("999")).toBeUndefined()
+    expect(resolveService("branding")).toBeUndefined()
+  })
+  it("gives every barème service a form with unique screen ids", () => {
+    for (const s of pricingServices) {
+      const ids = buildSteps(s, {}).map((q) => q.id)
+      expect(new Set(ids).size).toBe(ids.length)
+      expect(ids[0]).toBe("tier")
+      expect(ids.at(-1)).toBe("recap")
+    }
+  })
+  it("uses valid, unique, short image keys for admin-editable style cards", () => {
+    const keys = styleCardSlots().map((s) => s.key)
+    expect(new Set(keys).size).toBe(keys.length)
+    expect(keys.length + 4).toBeLessThanOrEqual(60)
+    for (const k of keys) expect(k).toMatch(/^[a-z][A-Za-z0-9]{1,40}$/)
+    expect(Object.keys(FAMILIES)).toEqual(["logo", "flyers", "video", "motion", "generic"])
+  })
+})
+
+describe("estimate", () => {
+  it("starts from the barème price of the chosen formula", () => {
+    expect(estimate(svc(2), {}).total).toBe(111)
+    expect(estimate(svc(2), { tier: "essentiel" }).base).toBe(Math.round(111 * 0.7))
+  })
+  it("adds the barème deltas of selected options", () => {
+    const answers = { "opt.rush": ["rush"], "opt.usage": ["exclusive"], "opt.moreRevisions": ["plus2"] }
+    expect(estimate(svc(2), answers).extras).toBe(20 + 60 + 10)
+  })
+  it("never invents a price for quote-only services", () => {
+    expect(estimate(svc(17), {}).quoteOnly).toBe(true)
+    expect(estimate(svc(17), {}).total).toBe(0)
+  })
+})
+
+describe("validation and summary", () => {
+  const steps = buildSteps(svc(2), {})
+  const q = (id: string) => steps.find((s) => s.id === id)!
+  it("enforces required answers, limits and https links", () => {
+    expect(validate(q("projectName"), {})).not.toBe("")
+    expect(validate(q("projectName"), { projectName: "Soleil" })).toBe("")
+    expect(validate(q("personality"), { personality: ["a", "b", "c", "d"] })).not.toBe("")
+    expect(validate(q("references"), { references: ["http://x.com"] })).not.toBe("")
+    expect(validate(q("references"), { references: ["https://x.com"] })).toBe("")
+    expect(validate(q("references"), { references: Array(6).fill("https://x.com") })).not.toBe("")
+    expect(validate(q("contact"), { "contact.name": "A", "contact.email": "nope" })).not.toBe("")
+    expect(validate(q("contact"), { "contact.name": "A", "contact.email": "a@b.co" })).toBe("")
+  })
+  it("ranks card choices and adapts suggestions to the brand personality", () => {
+    const text = summarize(svc(2), { logoStyle: ["minimal", "geometric"] }).find((r) => r.title.startsWith("Quels styles"))
+    expect(text?.value).toBe("1. Minimaliste, 2. Géométrique")
+    expect(suggestionsFor(q("logoStyle"), { personality: ["luxurious"] })[0].value).toEqual(["luxe", "minimal", "geometric"])
+  })
+})

@@ -81,6 +81,10 @@ const SERVICES: BriefService[] = [
     ],
   },
   {
+    // Rendered by the guided order form (see data/orderForms), which defines its own questions.
+    slug: "flyers", icon: FileText, fields: [],
+  },
+  {
     slug: "retouche", icon: Wand2, fields: [
       { id: "retouchePhotos", type: "text", required: true },
       { id: "retoucheType", type: "checkbox", options: ["cleanup", "skin", "color", "background", "object", "restore"] },
@@ -166,6 +170,8 @@ const FR: Dict = {
 
   "svc.logo.name": "Création de logo",
   "svc.logo.intro": "Quelques questions pour concevoir un logo qui vous ressemble.",
+  "svc.flyers.name": "Flyers & affiches",
+  "svc.flyers.intro": "Quelques questions pour concevoir un flyer ou une affiche qui attire l'œil.",
   "svc.branding.name": "Branding & identité",
   "svc.branding.intro": "Aidez-nous à cerner votre marque de A à Z.",
   "svc.site.name": "Site web",

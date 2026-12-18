@@ -33,3 +33,9 @@ export default function SiteContentProvider({ children }: { children: ReactNode 
 export function useSiteImage(key: SiteImageKey): string {
   return useContext(ContentCtx).images[key] ?? SITE_IMAGE_DEFAULTS[key]
 }
+
+/** Returns the admin-uploaded image for an arbitrary slot key (e.g. a style card), if any. */
+export function useContentImage(key: string | undefined): string | undefined {
+  const images = useContext(ContentCtx).images
+  return key ? images[key] : undefined
+}

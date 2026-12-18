@@ -2,11 +2,15 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { ImagePlus, RotateCcw, Search, Save } from "lucide-react"
 import { LANGS, loadDict, type Lang } from "../../i18n/translations"
 import { SITE_IMAGES } from "../../data/siteImages"
+import { styleCardSlots } from "../../data/orderForms/forms"
 import {
   EMPTY_CONTENT, fetchSiteContent, flattenTexts, saveSiteContent, uploadSiteImage, type SiteContent,
 } from "../../lib/siteContent"
 import { btn, btnPrimary, card, input } from "./shared"
 
+type Slot = { key: string; label: string; src?: string }
+const SITE_SLOTS: Slot[] = SITE_IMAGES.map((i) => ({ key: i.key, label: i.label, src: i.src }))
+const CARD_SLOTS: Slot[] = styleCardSlots()
 const PAGE_SIZE = 40
 const MAX_LENGTH = 4000
 
@@ -80,6 +84,34 @@ export default function SiteContentAdmin() {
     finally { setBusy(false) }
   }
 
+  function renderSlots(title: string, slots: Slot[]) {
+    return (
+      <div style={{ display: "grid", gap: 10 }}>
+        <h3 style={{ margin: 0, fontSize: 15 }}>{title}</h3>
+        <div style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))" }}>
+          {slots.map((slot) => {
+            const custom = content.images[slot.key]
+            const shown = custom ?? slot.src
+            return (
+              <figure key={slot.key} style={{ margin: 0, display: "grid", gap: 8 }}>
+                <div style={{ background: "repeating-conic-gradient(#8883 0 25%, transparent 0 50%) 50% / 16px 16px", borderRadius: 10, height: 110, display: "grid", placeItems: "center", overflow: "hidden" }}>
+                  {shown ? <img src={shown} alt={slot.label} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }} /> : <span style={{ fontSize: 12, opacity: 0.7, padding: 8, textAlign: "center" }}>Illustration par défaut</span>}
+                </div>
+                <figcaption style={{ fontSize: 13 }}>{slot.label}{custom ? " (modifiée)" : ""}</figcaption>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  <button type="button" style={btn} disabled={busy} onClick={() => { fileTarget.current = slot.key; fileInput.current?.click() }}>
+                    <ImagePlus size={15} aria-hidden="true" /> {custom ? "Remplacer" : "Ajouter"}
+                  </button>
+                  {custom && <button type="button" style={btn} onClick={() => setImage(slot.key, null)}><RotateCcw size={15} aria-hidden="true" /> Restaurer</button>}
+                </div>
+              </figure>
+            )
+          })}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <section style={{ ...card, display: "grid", gap: 20 }} aria-labelledby="site-content-title">
       <div>
@@ -92,26 +124,8 @@ export default function SiteContentAdmin() {
       </div>
 
       <input ref={fileInput} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={(e) => void pickImage(e.target.files?.[0])} />
-      <div style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))" }}>
-        {SITE_IMAGES.map((img) => {
-          const custom = content.images[img.key]
-          return (
-            <figure key={img.key} style={{ margin: 0, display: "grid", gap: 8 }}>
-              <div style={{ background: "repeating-conic-gradient(#8883 0 25%, transparent 0 50%) 50% / 16px 16px", borderRadius: 10, height: 120, display: "grid", placeItems: "center", overflow: "hidden" }}>
-                <img src={custom ?? img.src} alt={img.label} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }} />
-              </div>
-              <figcaption style={{ fontSize: 13 }}>{img.label}{custom ? " (modifiée)" : ""}</figcaption>
-              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                <button type="button" style={btn} disabled={busy} onClick={() => { fileTarget.current = img.key; fileInput.current?.click() }}>
-                  <ImagePlus size={15} aria-hidden="true" /> Remplacer
-                </button>
-                {custom && <button type="button" style={btn} onClick={() => setImage(img.key, null)}><RotateCcw size={15} aria-hidden="true" /> Restaurer</button>}
-              </div>
-            </figure>
-          )
-        })}
-      </div>
-
+      {renderSlots("Images du site", SITE_SLOTS)}
+      {renderSlots("Cartes de style des formulaires de commande (une illustration par défaut s'affiche tant qu'aucune image n'est envoyée)", CARD_SLOTS)}
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
         <select aria-label="Langue" style={{ ...input, width: "auto" }} value={lang} onChange={(e) => { setLang(e.target.value as Lang); setPage(0) }}>
           {LANGS.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
