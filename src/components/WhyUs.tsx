@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react"
 import { Zap, Wallet, Award, MessageCircle, Globe, RefreshCw } from "lucide-react"
 import AutoCarousel from "./AutoCarousel"
 import { useSettings } from "../context/AppSettings"
-import logo from "../imports/logo.webp"
+import { useSiteImage } from "./SiteContentProvider"
 
 const reasonIcons: LucideIcon[] = [Zap, Wallet, Award, MessageCircle, Globe, RefreshCw]
 
@@ -27,6 +27,7 @@ function ReasonCard({ icon: Icon, title, desc }: { icon: LucideIcon; title: stri
 }
 
 export default function WhyUs() {
+  const logo = useSiteImage("logoLight")
   const { t } = useSettings()
   return (
     <section id="why-us" style={{ background: "var(--ds-bg-sec)", padding: "96px 0" }}>

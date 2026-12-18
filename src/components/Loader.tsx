@@ -1,4 +1,4 @@
-import logoDark from "../imports/logo_pour_fond_noir.webp"
+import { useSiteImage } from "./SiteContentProvider"
 import { useSettings } from "../context/AppSettings"
 
 interface LoaderProps {
@@ -6,6 +6,7 @@ interface LoaderProps {
 }
 
 export default function Loader({ visible }: LoaderProps) {
+  const logoDark = useSiteImage("logoDark")
   const { t } = useSettings()
   // Fully unmount once hidden so the infinite halo/spin animations stop repainting.
   // A permanently-mounted animated overlay starves the Make canvas source-data

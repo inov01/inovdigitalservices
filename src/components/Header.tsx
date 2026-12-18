@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react"
 import { Link } from "react-router"
 import { FileText, ChevronDown, Globe, UserRound } from "lucide-react"
-import logo from "../imports/logo.webp"
+import { useSiteImage } from "./SiteContentProvider"
 import { useSettings } from "../context/AppSettings"
 import { LANGS, type Lang } from "../i18n/translations"
 import { NAV_ITEMS } from "../data/nav"
@@ -26,6 +26,7 @@ const LANG_LABEL: Record<Lang, string> = {
 }
 
 export default function Header() {
+  const logo = useSiteImage("logoLight")
   const { t, lang, setLang } = useSettings()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)

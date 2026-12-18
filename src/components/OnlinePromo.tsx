@@ -2,7 +2,7 @@ import { useState } from "react"
 import { TrendingUp, Eye, Clock, Sparkles, Lock, Plus, ShieldCheck, UserCheck, Link2, BarChart3, Users, ChevronDown, type LucideIcon } from "lucide-react"
 import { SiWhatsapp, SiInstagram, SiTiktok, SiFacebook, SiYoutube, SiPinterest } from "./SocialIcons"
 import { useSettings } from "../context/AppSettings"
-import promoFlyer from "../imports/INOV_Digital_Services__4__png.webp"
+import { useSiteImage } from "./SiteContentProvider"
 
 const WA = "50936255920"
 const waHref = (msg: string) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`
@@ -186,6 +186,7 @@ function CustomTier() {
 // Online-promotion offer priced in gourdes, shown to Haitian visitors only.
 // Rendered by App conditionally on region === "HT".
 export default function OnlinePromo() {
+  const promoFlyer = useSiteImage("promoFlyer")
   const [open, setOpen] = useState(false)
   const panelId = "promo-en-ligne-panel"
 

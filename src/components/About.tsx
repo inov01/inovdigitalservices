@@ -2,14 +2,13 @@ import { Fragment, useState, type ReactNode } from "react"
 import { ChevronDown, Quote, MapPin, Globe, Check, Users, Sparkles, User } from "lucide-react"
 import { useSettings } from "../context/AppSettings"
 import { renderRich } from "../i18n/renderRich"
-import logo from "../imports/logo.webp"
-import founderPhoto from "../imports/their_is_your_receipt__4_.webp"
+import { useSiteImage } from "./SiteContentProvider"
 
 // Flags are language-independent; labels come from translations (t.about.regions).
 const regionFlags = ["🇭🇹", "🇨🇦", "🇻🇪", "🇺🇸", "🌍"]
 
 // Renders a title string, swapping the {logo} marker for the INOV logo inline.
-function renderTitleWithLogo(str: string) {
+function renderTitleWithLogo(str: string, logo: string) {
   return str.split(/(\{logo\})/g).map((part, i) =>
     part === "{logo}" ? (
       <img loading="lazy" decoding="async"
@@ -75,6 +74,8 @@ function Accordion({
 }
 
 export default function About() {
+  const logo = useSiteImage("logoLight")
+  const founderPhoto = useSiteImage("founderPhoto")
   const { t } = useSettings()
   const a = t.about
 
@@ -86,7 +87,7 @@ export default function About() {
           <div style={{ marginBottom: 20 }}>
             <span className="section-tag"><span className="dot-pulse" />{a.tag}</span>
           </div>
-          <h2 className="section-title" style={{ marginBottom: 16 }}>{renderTitleWithLogo(a.title)}</h2>
+          <h2 className="section-title" style={{ marginBottom: 16 }}>{renderTitleWithLogo(a.title, logo)}</h2>
           <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 17.6, color: "var(--ds-text-sec)", maxWidth: 620, margin: "0 auto", lineHeight: 1.7 }}>
             {renderRich(a.intro)}
           </p>

@@ -1,7 +1,7 @@
 import { Link } from "react-router"
 import { SiInstagram, SiTiktok, SiFacebook, SiYoutube, SiPinterest, SiWhatsapp } from "./SocialIcons"
 import { Mail, MapPin } from "lucide-react"
-import logoDark from "../imports/logo_pour_fond_noir.webp"
+import { useSiteImage } from "./SiteContentProvider"
 import { useSettings } from "../context/AppSettings"
 import { renderRich } from "../i18n/renderRich"
 import { FOOTER_NAV_ITEMS } from "../data/nav"
@@ -40,6 +40,7 @@ const LEGAL_LABELS: Record<string, { blog: string; terms: string; privacy: strin
 }
 
 export default function Footer() {
+  const logoDark = useSiteImage("logoDark")
   const { t, lang } = useSettings()
   const navLinks = FOOTER_NAV_ITEMS.map((i) => ({ label: t.nav[i.key], href: i.href }))
   const legal = LEGAL_LABELS[lang] ?? LEGAL_LABELS.fr

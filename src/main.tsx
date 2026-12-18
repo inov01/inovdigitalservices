@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 import App from './App'
 import { AppSettingsProvider } from './context/AppSettingsProvider'
 import ErrorBoundary from './components/ErrorBoundary'
+import SiteContentProvider from './components/SiteContentProvider'
 // Self-hosted variable fonts, no external Google Fonts network request.
 import '@fontsource-variable/outfit'
 import '@fontsource-variable/space-grotesk'
@@ -12,7 +13,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <ErrorBoundary>
       <AppSettingsProvider>
-        <App />
+        <SiteContentProvider>
+          <App />
+        </SiteContentProvider>
       </AppSettingsProvider>
     </ErrorBoundary>
   </React.StrictMode>,

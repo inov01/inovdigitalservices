@@ -1,6 +1,6 @@
 import {
   Home, Inbox, Wallet, MessageSquareQuote, FileText, Tags, Package, LayoutGrid,
-  Newspaper, GraduationCap, Handshake, Mail, Send, Link2, Sparkles, CalendarClock,
+  Newspaper, PenLine, GraduationCap, Handshake, Mail, Send, Link2, Sparkles, CalendarClock,
   ClipboardList, Bell, Settings as SettingsIcon, BookOpen, MessagesSquare, UserRound,
 } from "lucide-react"
 
@@ -10,7 +10,7 @@ import {
 export type Tab =
   | "home"
   | "leads" | "payments" | "reviews" | "documents"
-  | "pricing" | "services" | "portfolio" | "blog" | "formation" | "collaborateurs"
+  | "content" | "pricing" | "services" | "portfolio" | "blog" | "formation" | "collaborateurs"
   | "newsletter" | "campaigns" | "reminder-emails" | "links" | "social"
   | "assistant" | "reminders" | "procedures" | "eventualites" | "scripts"
   | "settings" | "cv"
@@ -44,6 +44,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: "Contenu du site",
     items: [
+      { key: "content", label: "Textes et images", icon: <PenLine {...ic} />, hint: "modifier textes images logo photo traduction accueil" },
       { key: "pricing", label: "Tarifs", icon: <Tags {...ic} />, hint: "prix ppp régions" },
       { key: "services", label: "Cartes de service", icon: <Package {...ic} /> },
       { key: "portfolio", label: "Portfolio", icon: <LayoutGrid {...ic} />, hint: "galeries albums travaux" },
@@ -108,6 +109,7 @@ export const DESCRIPTIONS: Record<Tab, string> = {
   payments: "Vérifiez les paiements déclarés (MonCash, NatCash, BUH) et les demandes Upwork.",
   reviews: "Modérez les avis clients avant leur publication sur le site.",
   documents: "Créez et téléchargez proformas, reçus et fiches de livraison en PDF ou PNG.",
+  content: "Modifiez les textes et les images principales du site, dans chaque langue, sans toucher au code.",
   pricing: "Ajustez les tarifs affichés sur le site.",
   services: "Gérez les cartes de service présentées aux visiteurs.",
   portfolio: "Ajoutez, masquez ou réorganisez les albums de réalisations.",

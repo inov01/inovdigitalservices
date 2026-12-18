@@ -36,6 +36,7 @@ import { NewsletterTab, CampaignsTab, LinksTab, RemindersEmailTab } from "./tabs
 import { SocialRepliesTab } from "./tabs/social"
 import { ProceduresTab, AssistantTab, RemindersTab, EventualitesTab } from "./tabs/outils"
 import { SettingsTab } from "./tabs/systeme"
+import SiteContentAdmin from "./SiteContentAdmin"
 import FormationScriptsTab from "./FormationScriptsTab"
 import ProfilTab from "./ProfilTab"
 
@@ -245,6 +246,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
             {tab === "procedures" && <ProceduresTab />}
             {tab === "scripts" && <FormationScriptsTab />}
             {tab === "documents" && <DocumentsTab leads={leads} onChange={refresh} />}
+            {tab === "content" && <SiteContentAdmin />}
             {tab === "pricing" && <PricingTab />}
             {tab === "services" && <ServicesTab />}
             {tab === "portfolio" && <PortfolioTab />}
