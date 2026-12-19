@@ -17,7 +17,11 @@ export default function OrderForm({ service, param }: { service: PricingService;
     applyPageMeta({ title: `${service.name}, INOV Digital Services`, description: service.advantage, lang, type: "website" })
     track("view_brief", { service: param, engine: quick ? "quick" : "v2" })
   }, [lang, param, service, quick])
-  return quick
-    ? <QuickQuote key={service.id} service={service} param={param} />
-    : <OrderFormEngine key={service.id} service={service} param={param} quickAvailable={quickAvailable} />
+  return (
+    <div className="dark text-[var(--ds-text)] [color-scheme:dark]">
+      {quick
+        ? <QuickQuote key={service.id} service={service} param={param} />
+        : <OrderFormEngine key={service.id} service={service} param={param} quickAvailable={quickAvailable} />}
+    </div>
+  )
 }

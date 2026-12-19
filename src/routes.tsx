@@ -1,8 +1,11 @@
 import { createBrowserRouter } from "react-router"
-import { lazy, Suspense, type ReactNode } from "react"
+import { lazy, Suspense, useEffect, type ReactNode } from "react"
 import RootLayout from "./layout/RootLayout"
 import Home from "./pages/Home"
 import RouteError from "./components/RouteError"
+import BriefLoading from "./components/orderform/BriefLoading"
+import { useSettings } from "./context/AppSettings"
+import { applyStaticMeta } from "./lib/seo"
 
 // Home stays eager (it's the landing page / LCP). Everything else is code-split
 // so transactional & back-office routes don't ship in the initial bundle.
@@ -26,10 +29,16 @@ const Collaborateur = lazy(() => import("./pages/Collaborateur"))
 // Minimal fallback, keeps layout height stable while a route chunk loads.
 const L = (node: ReactNode) => <Suspense fallback={<div style={{ minHeight: "60vh" }} />}>{node}</Suspense>
 
+function StaticSeo({ path, children }: { path: string; children: ReactNode }) {
+  const { lang } = useSettings()
+  useEffect(() => applyStaticMeta(path, lang), [path, lang])
+  return <>{children}</>
+}
+
 export const router = createBrowserRouter([
-  { path: "/admin", element: L(<Admin />), errorElement: <RouteError /> },
+  { path: "/admin", element: <StaticSeo path="/admin">{L(<Admin />)}</StaticSeo>, errorElement: <RouteError /> },
   { path: "/designer", element: L(<Designer />), errorElement: <RouteError /> },
-  { path: "/directions", element: L(<Directions />), errorElement: <RouteError /> },
+  { path: "/directions", element: <StaticSeo path="/directions">{L(<Directions />)}</StaticSeo>, errorElement: <RouteError /> },
   {
     path: "/",
     Component: RootLayout,
@@ -39,9 +48,9 @@ export const router = createBrowserRouter([
       { path: "devis", element: L(<Devis />) },
       { path: "blog", element: L(<BlogList />) },
       { path: "blog/:slug", element: L(<BlogArticle />) },
-      { path: "paiement", element: L(<Payer />) },
-      { path: "compte", element: L(<Compte />) },
-      { path: "brief/:service", element: L(<Brief />) },
+      { path: "paiement", element: <StaticSeo path="/paiement">{L(<Payer />)}</StaticSeo> },
+      { path: "compte", element: <StaticSeo path="/compte">{L(<Compte />)}</StaticSeo> },
+      { path: "brief/:service", element: <Suspense fallback={<BriefLoading />}><Brief /></Suspense> },
       { path: "formation", element: L(<Formation />) },
       { path: "formation/:slug", element: L(<FormationDetail />) },
       { path: "portfolio/:id", element: L(<PortfolioShare />) },

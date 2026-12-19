@@ -157,7 +157,7 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
     return (
       <Shell>
         <div style={{ textAlign: "center", padding: "40px 8px" }}>
-          <CheckCircle2 size={48} color="var(--ds-orange)" aria-hidden="true" />
+          <CheckCircle2 size={48} color="var(--ds-accent-text)" aria-hidden="true" />
           <h1 style={{ ...font, fontWeight: 800, fontSize: 28, margin: "16px 0 10px", color: "var(--ds-text)" }}>Votre demande est envoyée</h1>
           <p style={{ ...font, color: "var(--ds-text-sec)", lineHeight: 1.6 }}>L’équipe INOV va lire vos réponses et vous recontacter pour discuter des livrables et du délai. Aucun paiement n’a été effectué.</p>
           <Link to="/" className="btn-orange" style={{ display: "inline-flex", marginTop: 24 }}>Retour au site</Link>
@@ -178,7 +178,7 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
         <h1 style={{ ...font, fontWeight: 800, fontSize: "clamp(22px,5vw,30px)", margin: "10px 0 4px", color: "var(--ds-text)" }}>{service.name}</h1>
         {quickAvailable && <Link to="?format=rapide" className="mb-3 inline-block text-sm font-bold text-[var(--ds-accent-text)] underline">Passer à la demande rapide</Link>}
         <div role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={at + 1} aria-label={`Étape ${at + 1} sur ${steps.length}`} style={{ height: 6, borderRadius: 6, background: "var(--ds-border)", overflow: "hidden" }}>
-          <div style={{ width: `${progress}%`, height: "100%", background: "var(--ds-orange)", transition: "width .3s ease" }} />
+          <div style={{ width: `${progress}%`, height: "100%", background: "var(--ds-accent)", transition: "width .3s ease" }} />
         </div>
         <p style={{ ...font, fontSize: 13, color: "var(--ds-text-sec)", margin: "6px 0 0" }}>{progress} % du parcours{restored && at > 0 ? " · brouillon repris" : ""}</p>
       </div>
@@ -190,7 +190,7 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
         </div>}
         <div style={{ display: "flex", gap: 10, alignItems: "flex-start", justifyContent: "space-between" }}>
           <h2 ref={heading} tabIndex={-1} aria-describedby={reply ? "of-reply" : undefined} style={{ ...font, fontWeight: 800, fontSize: "clamp(19px,4.6vw,24px)", lineHeight: 1.25, margin: 0, color: "var(--ds-text)", outline: "none" }}>
-            {q.title}{q.required && <span aria-label="obligatoire" style={{ color: "var(--ds-orange)" }}> *</span>}
+            {q.title}{q.required && <span aria-label="obligatoire" style={{ color: "var(--ds-accent-text)" }}> *</span>}
           </h2>
           {q.help && (
             <button type="button" aria-expanded={helpOpen} aria-label="Afficher l'aide détaillée" onClick={() => setHelpOpen(!helpOpen)} style={{ ...iconBtn }}><CircleHelp size={20} aria-hidden="true" /></button>
@@ -294,7 +294,7 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
           </div>
         )}
 
-        <div aria-live="polite" style={{ minHeight: 20 }}>{error && <p role="alert" style={{ ...font, margin: 0, fontSize: 14, fontWeight: 600, color: "#dc2626" }}>{error}</p>}</div>
+        <div aria-live="polite" style={{ minHeight: 20 }}>{error && <p role="alert" style={{ ...font, margin: 0, fontSize: 14, fontWeight: 600, color: "var(--ds-danger)" }}>{error}</p>}</div>
       </div>
 
       <div style={{ position: "sticky", bottom: 0, marginTop: 14, padding: "12px 0 calc(12px + env(safe-area-inset-bottom))", background: "var(--ds-bg-sec)" }}>
@@ -325,8 +325,8 @@ const iconBtn: CSSProperties = { flexShrink: 0, display: "inline-flex", padding:
 const pillBtn: CSSProperties = { ...font, display: "inline-flex", alignItems: "center", gap: 6, padding: "11px 16px", borderRadius: 999, border: "1px solid var(--ds-border)", background: "var(--ds-bg)", color: "var(--ds-text)", fontSize: 14, fontWeight: 700, cursor: "pointer" }
 const countStyle: CSSProperties = { ...font, margin: 0, fontSize: 13, color: "var(--ds-text-sec)" }
 const choiceStyle = (on: boolean): CSSProperties => ({
-  ...font, textAlign: "left", padding: "14px 16px", borderRadius: 14, cursor: "pointer", fontSize: 15, fontWeight: 600, color: on ? "var(--ds-orange)" : "var(--ds-text)",
-  border: on ? "2px solid var(--ds-orange)" : "1px solid var(--ds-border)", background: on ? "color-mix(in srgb, var(--ds-orange) 10%, transparent)" : "var(--ds-bg)",
+  ...font, textAlign: "left", padding: "14px 16px", borderRadius: 14, cursor: "pointer", fontSize: 15, fontWeight: 600, color: on ? "var(--ds-accent-text)" : "var(--ds-text)",
+  border: on ? "2px solid var(--ds-accent)" : "1px solid var(--ds-border)", background: on ? "var(--ds-accent-a10)" : "var(--ds-bg)",
 })
 
 function Labeled({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
@@ -353,7 +353,7 @@ function VisualCard({ choice, on, rank, onClick }: { choice: import("../../data/
         ) : <StyleArt seed={choice.imageKey ?? choice.id} />}
       </span>
       <span style={{ padding: "10px 12px", fontSize: 14 }}>{choice.label}</span>
-      {rank > 0 && <span aria-label={`Choix numéro ${rank}`} style={{ position: "absolute", top: 8, right: 8, width: 26, height: 26, borderRadius: 999, background: "var(--ds-orange)", color: "#fff", display: "grid", placeItems: "center", fontSize: 13, fontWeight: 800 }}>{rank}</span>}
+      {rank > 0 && <span aria-label={`Choix numéro ${rank}`} style={{ position: "absolute", top: 8, right: 8, width: 26, height: 26, borderRadius: 999, background: "var(--ds-accent-text)", color: "var(--ds-bg)", display: "grid", placeItems: "center", fontSize: 13, fontWeight: 800 }}>{rank}</span>}
     </button>
   )
 }
@@ -398,7 +398,7 @@ function Recap({ rows, fileCount, onEdit, steps }: { rows: { title: string; valu
           <div key={r.title} style={{ padding: "10px 12px", borderRadius: 12, background: "var(--ds-bg-sec)" }}>
             <dt style={{ ...font, fontSize: 12, color: "var(--ds-text-sec)", display: "flex", justifyContent: "space-between", gap: 8 }}>
               <span>{r.title}</span>
-              {idFor(r.title) && <button type="button" onClick={() => onEdit(idFor(r.title)!)} style={{ border: "none", background: "none", color: "var(--ds-orange)", fontWeight: 700, cursor: "pointer", padding: 0 }}>Modifier</button>}
+              {idFor(r.title) && <button type="button" onClick={() => onEdit(idFor(r.title)!)} style={{ border: "none", background: "none", color: "var(--ds-accent-text)", fontWeight: 700, cursor: "pointer", padding: 0 }}>Modifier</button>}
             </dt>
             <dd style={{ ...font, margin: "2px 0 0", fontSize: 14, color: "var(--ds-text)", overflowWrap: "anywhere" }}>{r.value}</dd>
           </div>
