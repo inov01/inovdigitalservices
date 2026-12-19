@@ -528,6 +528,10 @@ textarea:focus-visible {
 }
 
 /* Loader */
+@keyframes brief-logo-trace {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
