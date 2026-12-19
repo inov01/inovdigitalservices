@@ -30,7 +30,7 @@ export default function BriefLinks() {
           {items.map(({ slug, icon: Icon }) => (
             <Link
               key={slug}
-              to={`/brief/${slug}`}
+              to={`/brief/${slug}${guided ? "?format=rapide" : ""}`}
               className="brief-card"
               style={{
                 display: "flex", alignItems: "center", gap: 14,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { pricingServices } from "../../data/services"
 import { FAMILIES, styleCardSlots } from "../../data/orderForms/forms"
-import { buildSteps, estimate, resolveService, suggestionsFor, summarize, validate } from "../orderForm"
+import { buildSteps, estimate, hasQuickQuote, quickQuoteDetails, resolveService, suggestionsFor, summarize, validate } from "../orderForm"
 
 const svc = (id: number) => pricingServices.find((s) => s.id === id)!
 
@@ -42,6 +42,25 @@ describe("estimate", () => {
   it("never invents a price for quote-only services", () => {
     expect(estimate(svc(17), {}).quoteOnly).toBe(true)
     expect(estimate(svc(17), {}).total).toBe(0)
+  })
+})
+
+describe("quick quote", () => {
+  const input = { tier: "essentiel", deadline: "flexible", description: "  Logo pour ma boutique. ", email: " contact@example.test " }
+
+  it("is available only for the four priority services", () => {
+    expect(pricingServices.filter(hasQuickQuote).map((service) => service.id)).toEqual([2, 4, 5, 9])
+    expect(quickQuoteDetails(svc(17), input)).toBeNull()
+  })
+
+  it("validates and prices a short request without requiring a name", () => {
+    const details = quickQuoteDetails(svc(2), input)
+    expect(details?.email).toBe("contact@example.test")
+    expect(details?.description).toBe("Logo pour ma boutique.")
+    expect(details?.price).toEqual(estimate(svc(2), { tier: "essentiel" }))
+    for (const bad of [{ tier: "other" }, { deadline: "" }, { description: "   " }, { description: "x".repeat(1001) }, { email: "bad" }]) {
+      expect(quickQuoteDetails(svc(2), { ...input, ...bad })).toBeNull()
+    }
   })
 })
 

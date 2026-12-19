@@ -6,6 +6,7 @@ const card = (family: string, id: string, label: string, hint?: string): Choice 
   id, label, hint, imageKey: `style${cap(family)}${cap(id)}`,
 })
 const opts = (list: [string, string][]): Choice[] => list.map(([id, label]) => ({ id, label }))
+export const DEADLINE_CHOICES = opts([["urgent", "Urgent (moins d'une semaine)"], ["twoWeeks", "Dans 2 semaines"], ["month", "Dans le mois"], ["flexible", "Flexible"]])
 
 // ── Shared opening and closing steps, identical for every service ───────────
 const OPENING: Question[] = [
@@ -21,7 +22,7 @@ const OPENING: Question[] = [
     why: "Le délai décide de la priorité de votre projet dans notre planning.",
     example: "Un événement dans 10 jours demande un traitement prioritaire.",
     help: "Si c'est urgent, choisissez aussi l'option Express à l'étape des options : elle réduit le délai de moitié.",
-    choices: opts([["urgent", "Urgent (moins d'une semaine)"], ["twoWeeks", "Dans 2 semaines"], ["month", "Dans le mois"], ["flexible", "Flexible"]]),
+    choices: DEADLINE_CHOICES,
   },
   {
     id: "projectName", type: "text", required: true, placeholder: "Nom de votre entreprise ou projet",

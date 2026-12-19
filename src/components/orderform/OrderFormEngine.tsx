@@ -21,7 +21,7 @@ const inputStyle: CSSProperties = { ...font, width: "100%", padding: "13px 14px"
 const asList = (a: Answer | undefined): string[] => (Array.isArray(a) ? a : a ? [a] : [])
 const humanSize = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} Ko` : `${(b / 1024 / 1024).toFixed(1)} Mo`)
 
-export default function OrderFormEngine({ service, param }: { service: PricingService; param: string }) {
+export default function OrderFormEngine({ service, param, quickAvailable }: { service: PricingService; param: string; quickAvailable: boolean }) {
   const { lang, fmt, priceFor } = useSettings()
   const draftKey = `inov-order-draft:${service.id}`
   const [answers, setAnswers] = useState<Answers>({})
@@ -133,7 +133,7 @@ export default function OrderFormEngine({ service, param }: { service: PricingSe
       const city = String(answers["contact.city"] ?? "").trim()
       if (city) lines.unshift(`Ville ou pays : ${city}`)
       lines.push(price.quoteOnly ? "Estimation : sur devis" : `Estimation indicative : ${price.total} USD (formule ${TIER_LABEL[tierOf(answers)]})`)
-      await api.submitLead({
+      const result = await api.submitLead({
         source: `brief:${param}`,
         name: String(answers["contact.name"]).trim(),
         email: String(answers["contact.email"]).trim(),
@@ -142,6 +142,7 @@ export default function OrderFormEngine({ service, param }: { service: PricingSe
         message: lines.join("\n"),
         meta: { brief: { service: param, serviceName: service.name, serviceId: service.id, engine: "v2", answers, estimateUsd: price.total }, attachments, driveLinks: asList(answers.references) },
       })
+      if (!result?.ok) throw new Error("lead")
       track("brief_submit", { service: param, files: attachments.length, engine: "v2" })
       try { localStorage.removeItem(draftKey) } catch { /* ignore */ }
       setDone(true)
@@ -174,6 +175,7 @@ export default function OrderFormEngine({ service, param }: { service: PricingSe
       <div style={{ marginBottom: 18 }}>
         <Link to="/" style={{ ...font, display: "inline-flex", alignItems: "center", gap: 6, color: "var(--ds-text-sec)", textDecoration: "none", fontSize: 14, fontWeight: 600 }}><ArrowLeft size={15} aria-hidden="true" /> Retour au site</Link>
         <h1 style={{ ...font, fontWeight: 800, fontSize: "clamp(22px,5vw,30px)", margin: "10px 0 4px", color: "var(--ds-text)" }}>{service.name}</h1>
+        {quickAvailable && <Link to="?format=rapide" className="mb-3 inline-block text-sm font-bold text-[var(--ds-accent-text)] underline">Passer à la demande rapide</Link>}
         <div role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={at + 1} aria-label={`Étape ${at + 1} sur ${steps.length}`} style={{ height: 6, borderRadius: 6, background: "var(--ds-border)", overflow: "hidden" }}>
           <div style={{ width: `${progress}%`, height: "100%", background: "var(--ds-orange)", transition: "width .3s ease" }} />
         </div>

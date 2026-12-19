@@ -1,6 +1,6 @@
 import { pricingServices, tierValues, type PricingService, type TierKey } from "../data/services"
 import { optionsFor, defaultSelection, type ServiceOptionGroup } from "../data/serviceOptions"
-import { CLOSING_STEPS, OPENING_STEPS, familyForService, SLUG_TO_SERVICE } from "../data/orderForms/forms"
+import { CLOSING_STEPS, DEADLINE_CHOICES, OPENING_STEPS, familyForService, SLUG_TO_SERVICE } from "../data/orderForms/forms"
 import type { Answer, Answers, Question } from "../data/orderForms/types"
 
 export const MAX_FILES = 10
@@ -10,6 +10,21 @@ export const MAX_LINKS = 5
 export function resolveService(param: string): PricingService | undefined {
   const id = SLUG_TO_SERVICE[param] ?? (/^\d{1,3}$/.test(param) ? Number(param) : NaN)
   return pricingServices.find((s) => s.id === id)
+}
+
+export function hasQuickQuote(service: PricingService): boolean {
+  return !service.quoteOnly && Object.values(SLUG_TO_SERVICE).includes(service.id)
+}
+
+export function quickQuoteDetails(service: PricingService, input: { tier: string; deadline: string; description: string; email: string }) {
+  const deadline = DEADLINE_CHOICES.find((choice) => choice.id === input.deadline)
+  const tier = input.tier
+  const description = input.description.trim()
+  const email = input.email.trim()
+  if (!hasQuickQuote(service) || !deadline || (tier !== "essentiel" && tier !== "standard" && tier !== "premium")
+    || description.length < 10 || description.length > 1000 || email.length > 200 || !EMAIL.test(email)) return null
+  const formula: TierKey = tier
+  return { tier: formula, deadline, description, email, price: estimate(service, { tier }) }
 }
 
 const asList = (a: Answer | undefined): string[] => (Array.isArray(a) ? a : a ? [a] : [])

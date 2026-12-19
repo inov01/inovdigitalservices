@@ -28,7 +28,7 @@ const fr = {
     seeExample: "Voir un exemple",
     hideExample: "Masquer l'exemple",
     cards: [
-      { title: "Branding & Identité", desc: "Logo + 4 mockups, 4 flyers, charte graphique, imagerie branding, pattern et 3 modèles, 1 révision sous 1 mois." },
+      { title: "Branding & Identité", desc: "Une identité visuelle et des supports coordonnés pour lancer ou repositionner votre marque. Consultez le détail du pack dans les tarifs." },
       { title: "Création de Logo", desc: "Un logo sur-mesure + 2 mockups, variante couleur & N&B, formats PNG, JPEG et PDF, simple, mémorable et déclinable." },
       { title: "Animation de Logo", desc: "Nous donnons vie à votre logo grâce à une animation fluide et percutante, idéale pour vos vidéos et réseaux sociaux." },
       { title: "Montage Vidéo / Animation 2D-3D", desc: "Montage professionnel, motion design et animations 2D & 3D pour vos contenus promotionnels et réseaux sociaux." },
@@ -43,12 +43,12 @@ const fr = {
     title: "La différence INOV",
     subtitle: "Nous ne faisons pas que créer, nous comprenons votre marché et construisons des visuels qui convertissent.",
     reasons: [
-      { title: "Rapidité d'exécution", desc: "48h pour un flyer ou montage simple. 1 semaine pour un logo ou motion design. 1 mois pour un branding complet. On respecte vos deadlines." },
+      { title: "Délais annoncés à l’avance", desc: "Le délai indicatif est affiché pour chaque service. La date de livraison est confirmée dans le devis selon votre projet." },
       { title: "Prix adaptés au marché", desc: "Des tarifs pensés pour les entreprises haïtiennes et caribéennes, sans compromis sur la qualité professionnelle." },
-      { title: "Qualité professionnelle", desc: "Fichiers sources livrés en haute résolution, formats adaptés à tous vos supports numériques et print." },
+      { title: "Formats adaptés à vos supports", desc: "Les formats livrés sont précisés dans le devis. Un fichier source modifiable est inclus uniquement si la formule ou l’option choisie le prévoit." },
       { title: "Support WhatsApp direct", desc: "Votre projet suivi en temps réel via WhatsApp. On répond vite, on vous tient informé à chaque étape." },
       { title: "Expérience internationale", desc: "Nous maîtrisons les codes visuels qui fonctionnent dans la Caraïbe et à l'international." },
-      { title: "Révisions incluses", desc: "3 rounds de révisions inclus sur chaque projet pour vous assurer d'obtenir exactement le résultat voulu." },
+      { title: "Révisions incluses", desc: "Le nombre de révisions et le délai pour envoyer vos retours dépendent du service et de la formule choisie." },
     ],
   },
   pricing: {
@@ -269,7 +269,7 @@ const fr = {
     items: [
       { q: "Quels sont vos délais de livraison ?", a: "Nos délais sont comptés à partir de l'acompte et du brief complet : les services de communication visuelle (28 à 69 $US) sont livrés sous 2 jours max, les services de 77 à 120 $US sous 5 jours, la landing page sous 7 jours, et le package Branding & Identité complet sous 2 semaines." },
       { q: "Comment se passe le paiement ?", a: "Nous demandons un acompte de 70% pour démarrer le projet, le solde de 30% étant dû à la livraison finale. Le paiement se fait via MonCash, Bank Transfer ou Western Union selon votre préférence." },
-      { q: "Combien de révisions sont incluses ?", a: "Les services de 28 à 69 $US incluent 4 révisions à demander sous 3 jours après la livraison ; ceux de 77 à 120 $US (et la landing page) incluent 6 révisions sous 7 jours ; le package Branding & Identité offre 1 révision sous 1 mois. Au-delà, les révisions sont facturées à un tarif préférentiel." },
+      { q: "Combien de révisions sont incluses ?", a: "Le nombre de révisions et la période pour les demander sont affichés dans les tarifs pour chaque formule, puis confirmés dans le devis. Les demandes en dehors du périmètre convenu font l’objet d’un accord séparé." },
       { q: "Qu'est-ce que la « fenêtre de révision » ?", a: "La fenêtre de révision, c'est le délai dont vous disposez après la livraison pour nous envoyer vos demandes de corrections incluses. Par exemple, avec une fenêtre de 7 jours, vous pouvez demander vos révisions à tout moment pendant les 7 jours qui suivent la livraison ; passé ce délai, le projet est considéré comme validé et les retouches ultérieures sont facturées à un tarif préférentiel. Cette fenêtre s'ajuste selon votre région : un tarif adapté au pouvoir d'achat local s'accompagne d'une fenêtre proportionnelle." },
       { q: "Travaillez-vous avec des clients hors d'Haïti ?", a: "Oui ! Nous avons déjà livré des projets pour des clients aux États-Unis, au Canada, en France et dans la Caraïbe. Nous avons déjà accompagné plus de 20 marques et livré plus de 80 visuels, en Haïti comme à distance." },
       { q: "Puis-je commander plusieurs fois le même service ?", a: "Absolument. Notre section Tarifs vous permet de choisir la quantité souhaitée pour chaque service. Besoin de 3 logos pour différentes marques ? Ajoutez simplement la quantité 3 et bénéficiez des réductions par palier." },
