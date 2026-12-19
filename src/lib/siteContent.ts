@@ -1,4 +1,3 @@
-import { supabase } from "./supabaseClient"
 import { projectId, publicAnonKey } from "./supabaseConfig"
 import { ensureStepUp } from "./stepup"
 
@@ -21,6 +20,7 @@ export async function fetchSiteContent(signal?: AbortSignal): Promise<SiteConten
 
 async function admin<T>(path: string, method: string, body: object): Promise<T> {
   await ensureStepUp(method)
+  const { supabase } = await import("./supabaseClient")
   const { data } = await supabase.auth.getSession()
   if (!data.session) throw new Error("Connectez-vous à l’administration.")
   const res = await fetch(`${BASE}${path}`, {
@@ -40,6 +40,7 @@ async function admin<T>(path: string, method: string, body: object): Promise<T> 
 export const saveSiteContent = (content: SiteContent) => admin<{ ok: boolean }>("/admin/site-content", "PUT", content)
 
 export async function uploadSiteImage(file: File): Promise<string> {
+  const { supabase } = await import("./supabaseClient")
   const target = await admin<{ path: string; token: string; bucket: string; publicUrl: string }>(
     "/admin/site-content/upload-url", "POST", { filename: file.name, size: file.size, type: file.type },
   )
