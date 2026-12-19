@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react"
 import { ExternalLink, Handshake } from "lucide-react"
 import { freelanceAdmin, FREELANCE_STATUS, rateInBasisPoints, type FreelanceAdminData, type FreelanceProfile, type FreelanceStatus } from "../../lib/freelance"
 import { btn, btnPrimary, card, input, ListSkeleton } from "./shared"
+import InstructorAdmin from "./InstructorAdmin"
 
 const statuses = Object.keys(FREELANCE_STATUS) as FreelanceStatus[]
 const actions: Record<FreelanceStatus, { status: FreelanceStatus; label: string }[]> = {
@@ -70,6 +71,7 @@ export default function FreelanceAdmin() {
         <h2 style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 800, fontSize: 18 }}><Handshake size={19} /> Comptes freelance</h2>
         <p className="mt-1 text-sm text-[var(--ds-text-muted)]">Candidatures privées aux missions INOV, indépendantes de la galerie publique.</p>
       </div>
+      <InstructorAdmin invitationRevision={revision} />
       {error && <p role="alert" className="text-sm text-[var(--ds-danger)]">{error} <button type="button" style={btn} disabled={busy} onClick={refresh}>Actualiser</button></p>}
       {message && <p role="status" className="text-sm text-[var(--ds-success)]">{message}</p>}
       {loading && <ListSkeleton />}
@@ -131,6 +133,11 @@ export default function FreelanceAdmin() {
                     <li key={i}><a className="inline-flex items-center gap-1 text-sm underline text-[var(--ds-accent-text)]" href={url} target="_blank" rel="noopener noreferrer">Portfolio {i + 1} <ExternalLink size={13} /></a></li>
                   ))}
                 </ul>
+                {profile.status === "approved" && <button type="button" style={btn} className="mb-3" disabled={busy} onClick={() => {
+                  if (window.confirm(`Inviter ${profile.display_name} à candidater comme formateur ?`)) {
+                    void update(() => freelanceAdmin(`/instructors/invite/${profile.user_id}`, "POST"), "Invitation ajoutée à l’espace du collaborateur.")
+                  }
+                }}>Inviter comme formateur</button>}
                 <form className="grid gap-2" onSubmit={(e) => submitReview(e, profile)}>
                   <div className="grid gap-2 sm:grid-cols-2">
                     <label className="grid gap-1 text-sm">Taux personnalisé (%) — facultatif

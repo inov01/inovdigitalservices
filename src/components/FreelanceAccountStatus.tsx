@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router"
 import { supabase } from "../lib/supabaseClient"
 import { FREELANCE_STATUS, type FreelanceStatus } from "../lib/freelance"
+import InstructorAccount from "./InstructorAccount"
 
 export default function FreelanceAccountStatus() {
   const [status, setStatus] = useState<FreelanceStatus | null | undefined>(undefined)
@@ -20,6 +21,7 @@ export default function FreelanceAccountStatus() {
       <Link to="/collaborateur" className="text-sm font-bold text-[var(--ds-accent-text)] underline">
         {status ? "Voir l’espace collaborateur" : "Candidater aux missions INOV"}
       </Link>
+      {status === "approved" && <InstructorAccount />}
     </section>
   )
 }

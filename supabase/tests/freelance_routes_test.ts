@@ -80,3 +80,24 @@ Deno.test("SMTP failure preserves the decision and retry does not create another
   equal(sends, 2);
   equal(reviews, 1);
 });
+
+Deno.test("instructor invitations require MFA and record the authenticated admin", async () => {
+  const app = new Hono();
+  let calls = 0;
+  registerFreelanceRoutes(app, "/site", {
+    db: { rpc: (name: string, args: { p_user: string; p_actor: string }) => {
+      equal(name, "admin_invite_instructor");
+      equal(args.p_user, id);
+      equal(args.p_actor, reviewer);
+      calls++;
+      return Promise.resolve({ error: null });
+    } } as never,
+    requireAdmin: () => Promise.resolve({ id: reviewer, email_confirmed_at: "verified" } as never),
+    sendMail: () => Promise.reject(new Error("should not send")),
+  });
+  const url = `${prefix}/instructors/invite/${id}`;
+  equal((await app.request(url, { method: "POST", headers: { Authorization: token("aal1") } })).status, 403);
+  equal(calls, 0);
+  equal((await app.request(url, { method: "POST", headers: { Authorization: token("aal2") } })).status, 200);
+  equal(calls, 1);
+});

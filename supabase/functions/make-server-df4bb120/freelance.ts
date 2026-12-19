@@ -52,6 +52,56 @@ export function registerFreelanceRoutes(app: Hono, prefix: string, { db, require
     return c.json({ error: "freelance_unavailable" }, 500);
   }
 
+  const instructorPath = `${path}/instructors`;
+  app.get(instructorPath, async (c) => {
+    const user = await owner(c);
+    if (user instanceof Response) return user;
+    const status = c.req.query("status") ?? "pending";
+    const page = Number(c.req.query("page") ?? 0);
+    if (!(status === "invited" || validStatus(status)) || !Number.isInteger(page) || page < 0 || page > 1000) {
+      return c.json({ error: "invalid_filter" }, 400);
+    }
+    const [settings, profiles] = await Promise.all([
+      db.from("instructor_settings").select("default_rate_bps,active_terms_version").single(),
+      db.from("instructor_profiles").select("user_id,status,topic,experience,example_url,freelance_profiles(display_name)")
+        .eq("status", status).order("updated_at", { ascending: false }).order("user_id").range(page * 20, page * 20 + 20),
+    ]);
+    if (settings.error || profiles.error) return failed(c, (settings.error || profiles.error)!);
+    return c.json({ settings: settings.data, profiles: profiles.data.slice(0, 20), hasMore: profiles.data.length > 20 });
+  });
+
+  app.post(`${instructorPath}/invite/:id`, async (c) => {
+    const user = await owner(c);
+    if (user instanceof Response) return user;
+    const id = c.req.param("id");
+    if (!UUID.test(id)) return c.json({ error: "invalid_application" }, 400);
+    const { error } = await db.rpc("admin_invite_instructor", { p_user: id, p_actor: user.id });
+    return error ? failed(c, error) : c.json({ ok: true });
+  });
+
+  app.patch(`${instructorPath}/reviews/:id`, async (c) => {
+    const user = await owner(c);
+    if (user instanceof Response) return user;
+    const id = c.req.param("id");
+    const body = await c.req.json<Record<string, unknown>>().catch(() => null);
+    if (!UUID.test(id) || !validStatus(body?.status) || !validStatus(body?.expected_status)
+      || typeof body?.note !== "string" || body.note.length > 1000) return c.json({ error: "invalid_review" }, 400);
+    const { error } = await db.rpc("admin_review_instructor", {
+      p_user: id, p_actor: user.id, p_status: body.status, p_expected: body.expected_status, p_note: body.note,
+    });
+    return error ? failed(c, error) : c.json({ ok: true });
+  });
+
+  app.post(`${instructorPath}/terms`, async (c) => {
+    const user = await owner(c);
+    if (user instanceof Response) return user;
+    const body = await c.req.json<Record<string, unknown>>().catch(() => null);
+    if (typeof body?.version !== "string" || !/^[A-Za-z0-9._-]{1,40}$/.test(body.version)
+      || typeof body.body !== "string" || !body.body.trim() || body.body.length > 25000) return c.json({ error: "invalid_terms" }, 400);
+    const { error } = await db.rpc("admin_publish_instructor_terms", { p_version: body.version, p_body: body.body });
+    return error ? failed(c, error) : c.json({ ok: true });
+  });
+
   async function notify(id: number, userId: string) {
     const { data: event } = await db.from("freelance_reviews")
       .update({ email_state: "sending", email_attempted_at: new Date().toISOString() })
