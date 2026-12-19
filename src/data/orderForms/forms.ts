@@ -15,14 +15,14 @@ const OPENING: Question[] = [
     title: "Parlons de votre projet",
   },
   {
-    id: "deadline", type: "single", required: true,
+    id: "deadline", type: "single", required: true, noAdvice: true,
     title: "Pour quand en avez-vous besoin ?",
     why: "Une date nous aide à vous dire ce qui est possible avant de nous engager.",
     example: "Vous préparez un événement ? Pensez au temps nécessaire pour diffuser ou imprimer le visuel.",
     choices: DEADLINE_CHOICES,
   },
   {
-    id: "projectName", type: "text", required: true, placeholder: "Nom de votre entreprise ou projet",
+    id: "projectName", type: "text", required: true, noAdvice: true, placeholder: "Nom de votre entreprise ou projet",
     title: "Comment s'appelle votre entreprise ou votre projet ?",
     why: "Le nom est l'élément central de la création et doit être écrit exactement comme vous le souhaitez.",
     example: "« Boulangerie Soleil Levant », avec les majuscules et accents voulus.",
@@ -60,7 +60,7 @@ const OPENING: Question[] = [
     choices: opts([["known", "Me faire connaître"], ["sell", "Vendre davantage"], ["launch", "Lancer un produit ou un service"], ["modernize", "Moderniser mon image"], ["other", "Autre objectif"]]),
   },
   {
-    id: "audience", type: "textarea", required: true, placeholder: "Âge, lieu, profil de vos clients",
+    id: "audience", type: "textarea", placeholder: "Âge, lieu, profil de vos clients",
     title: "Qui sont vos clients ?",
     why: "On ne dessine pas de la même manière pour des étudiants et pour des chefs d'entreprise.",
     example: "« Femmes de 25 à 45 ans à Port-au-Prince, actives sur Instagram ».",
@@ -72,7 +72,7 @@ const OPENING: Question[] = [
     ],
   },
   {
-    id: "personality", type: "multi", max: 3, required: true,
+    id: "personality", type: "multi", max: 3,
     title: "Quelle impression voulez-vous donner ? (3 mots maximum)",
     why: "Ces mots guident le ton de toute la création, mieux que de longues descriptions.",
     example: "« Chaleureux, local, rassurant » donnera un résultat très différent de « luxueux, audacieux, innovant ».",
@@ -116,8 +116,8 @@ const CLOSING: Question[] = [
   },
   {
     id: "contact", type: "contact", required: true,
-    title: "Comment pouvons-nous vous joindre ?",
-    why: "Pour vous envoyer votre brief et vous répondre rapidement.",
+    title: "Où pouvons-nous vous répondre ?",
+    why: "Pour vous écrire avec une proposition adaptée à votre projet. Votre nom et votre e-mail suffisent.",
     example: "Un numéro WhatsApp nous permet de valider un détail en quelques minutes.",
   },
   { id: "recap", type: "recap", title: "Vérifiez votre demande" },
@@ -204,7 +204,7 @@ const LOGO: FormFamily = {
       ],
     },
     {
-      id: "logoUses", type: "multi", required: true,
+      id: "logoUses", type: "multi",
       title: "Où sera utilisé le logo ?",
       why: "Un logo pour une enseigne doit rester lisible de loin ; sur un réseau social, il doit tenir dans un petit rond.",
       example: "Réseaux sociaux et cartes de visite.",
@@ -232,7 +232,7 @@ const FLYER: FormFamily = {
       choices: opts([["event", "Événement"], ["promo", "Promotion"], ["party", "Concert ou soirée"], ["institution", "Annonce institutionnelle"], ["other", "Autre"]]),
     },
     {
-      id: "flyerFormat", type: "single", required: true,
+      id: "flyerFormat", type: "single",
       title: "Quelle taille imaginez-vous pour votre flyer ?",
       why: "Le format détermine la taille des textes et la mise en page.",
       example: "A4 pour un flyer distribué, A3 pour un affichage, vertical pour une story.",
@@ -248,7 +248,7 @@ const FLYER: FormFamily = {
       choices: opts([["portrait", "Portrait (vertical)"], ["landscape", "Paysage (horizontal)"]]),
     },
     {
-      id: "flyerInfos", type: "multi", required: true,
+      id: "flyerInfos", type: "multi",
       title: "Quelles informations doivent apparaître ?",
       why: "Chaque information ajoutée réduit la place des autres : on hiérarchise ensemble.",
       example: "Titre, date, lieu et un numéro WhatsApp.",
@@ -275,7 +275,7 @@ const FLYER: FormFamily = {
       choices: opts([["provided", "Je fournis mes photos"], ["designer", "Le designer s'en occupe"], ["illustrated", "Illustrations"]]),
     },
     {
-      id: "flyerStyle", type: "cards", max: 3, required: true,
+      id: "flyerStyle", type: "cards", max: 3,
       title: "Quel style visuel ? (3 maximum, par ordre de préférence)",
       why: "Le style donne le ton avant même qu'on lise le texte.",
       example: "« Audacieux et coloré » pour une soirée, « élégant et sobre » pour un gala.",
@@ -286,7 +286,7 @@ const FLYER: FormFamily = {
       suggestions: [{ label: "Fête", value: ["bold", "typo", "retro"] }, { label: "Chic", value: ["elegant", "photo", "typo"] }, { label: "Créatif", value: ["illustrated", "bold", "retro"] }],
     },
     {
-      id: "flyerOutput", type: "single", required: true,
+      id: "flyerOutput", type: "single",
       title: "Sera-t-il imprimé ou diffusé en ligne ?",
       why: "On ne prépare pas le même fichier pour un imprimeur que pour un écran.",
       example: "Impression chez votre imprimeur et publication sur Instagram : « les deux ».",
@@ -307,7 +307,7 @@ const VIDEO: FormFamily = {
       choices: opts([["ad", "Publicité"], ["event", "Événement"], ["interview", "Interview"], ["clip", "Clip"], ["training", "Formation"], ["social", "Contenu réseaux sociaux"]]),
     },
     {
-      id: "videoFootage", type: "single", required: true,
+      id: "videoFootage", type: "single",
       title: "Avez-vous déjà vos images et vos sons ?",
       why: "Savoir ce que vous avez déjà nous aide à proposer un montage réaliste.",
       example: "« Oui, 12 clips filmés au téléphone ».",
@@ -315,7 +315,7 @@ const VIDEO: FormFamily = {
       choices: opts([["yes", "Oui, tout est prêt"], ["partial", "Une partie seulement"], ["no", "Non, j'ai besoin d'aide"]]),
     },
     {
-      id: "videoStyle", type: "cards", max: 3, required: true,
+      id: "videoStyle", type: "cards", max: 3,
       title: "Quel style de montage ? (3 maximum, par ordre de préférence)",
       why: "Le rythme et les transitions changent complètement l'impression laissée.",
       example: "Rythme rapide et sous-titres pour TikTok, plans longs pour une interview.",
@@ -361,7 +361,7 @@ const MOTION: FormFamily = {
       choices: opts([["logo", "Logo animé"], ["intro", "Intro vidéo"], ["explainer", "Vidéo explicative"], ["ad", "Publicité réseaux sociaux"], ["text", "Textes animés"], ["other", "Autre"]]),
     },
     {
-      id: "motionStyle", type: "cards", max: 3, required: true,
+      id: "motionStyle", type: "cards", max: 3,
       title: "Quel style d'animation ? (3 maximum, par ordre de préférence)",
       why: "Des formes simples aident à expliquer une idée ; un rendu en volume peut mieux montrer un objet.",
       example: "2D plat pour une vidéo explicative, 3D pour un produit.",
@@ -408,7 +408,7 @@ const GENERIC: FormFamily = {
       help: "Citez le support, la quantité (nombre de pages, de déclinaisons) et l'usage prévu.",
     },
     {
-      id: "genericStyle", type: "cards", max: 3, required: true,
+      id: "genericStyle", type: "cards", max: 3,
       title: "Quel style vous attire ? (3 maximum, par ordre de préférence)",
       why: "Le style oriente toutes les décisions graphiques.",
       example: "« Épuré » pour un cabinet, « coloré » pour une boutique de jeux.",

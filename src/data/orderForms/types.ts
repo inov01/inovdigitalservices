@@ -14,7 +14,7 @@ export interface Choice {
 export interface Suggestion { label: string; value: Answer }
 
 export type QuestionType =
-  | "intro" | "contact" | "single" | "multi" | "cards" | "colors"
+  | "intro" | "refine" | "contact" | "single" | "multi" | "cards" | "colors"
   | "text" | "textarea" | "date" | "links" | "files" | "optionGroup" | "recap"
 
 export interface Condition { q: string; anyOf: string[] }
@@ -29,6 +29,8 @@ export interface Question {
   /** Longer explanation opened by the help button. */
   help?: string
   required?: boolean
+  /** Hides "Je ne sais pas, conseillez-moi" when an answer is needed to go on. */
+  noAdvice?: boolean
   /** Max selections (multi/cards/colors) or max items (links). */
   max?: number
   placeholder?: string

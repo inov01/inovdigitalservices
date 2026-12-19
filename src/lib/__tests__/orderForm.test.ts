@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { pricingServices } from "../../data/services"
 import { FAMILIES, styleCardSlots } from "../../data/orderForms/forms"
 import { conversationReply, serviceGuide } from "../../data/orderForms/conversation"
-import { buildSteps, estimate, hasQuickQuote, quickQuoteDetails, resolveService, suggestionsFor, summarize, validate } from "../orderForm"
+import { ADVICE_ID, buildSteps, essentialCount, estimate, hasQuickQuote, quickQuoteDetails, resolveService, suggestionsFor, summarize, validate } from "../orderForm"
 
 const svc = (id: number) => pricingServices.find((s) => s.id === id)!
 
@@ -93,5 +93,17 @@ describe("validation and summary", () => {
     const text = summarize(svc(2), { logoStyle: ["minimal", "geometric"] }).find((r) => r.title.startsWith("Quels styles"))
     expect(text?.value).toBe("1. Minimaliste, 2. Géométrique")
     expect(suggestionsFor(q("logoStyle"), { personality: ["luxurious"] })[0].value).toEqual(["luxe", "minimal", "geometric"])
+  })
+  it("keeps the essentials short, asks for contact before the optional part, and accepts an advice answer", () => {
+    for (const s of pricingServices) {
+      const steps = buildSteps(s, {})
+      const refine = steps.findIndex((x) => x.type === "refine")
+      expect(essentialCount(steps)).toBeLessThanOrEqual(8)
+      expect(steps[refine - 1].type).toBe("contact")
+      expect(steps.slice(1, refine - 1).every((x) => x.required)).toBe(true)
+      expect(steps.slice(refine + 1, -1).some((x) => x.required)).toBe(false)
+    }
+    expect(validate(buildSteps(svc(2), {}).find((x) => x.id === "logoStyle")!, { logoStyle: [ADVICE_ID] })).toBe("")
+    expect(summarize(svc(2), { logoStyle: [ADVICE_ID] }).find((r) => r.title.startsWith("Quels styles"))?.value).toContain("conseiller par INOV")
   })
 })

@@ -41,7 +41,12 @@ export function buildSteps(service: PricingService, answers: Answers): Question[
           why: g.intro, example: undefined,
         }))
       : [q]
-  return [...OPENING_STEPS, ...familyForService(service.id).steps.flatMap(expand), ...CLOSING_STEPS].filter((q) => isShown(q, answers))
+  const [intro, ...opening] = OPENING_STEPS
+  const contact = CLOSING_STEPS.find((q) => q.type === "contact")!
+  const recap = CLOSING_STEPS.find((q) => q.type === "recap")!
+  const rest = [...opening, ...familyForService(service.id).steps.flatMap(expand), ...CLOSING_STEPS.filter((q) => q !== contact && q !== recap)].filter((q) => isShown(q, answers))
+  // Essentials first, then contact, then the optional "refine" questions.
+  return [intro, ...rest.filter((q) => q.required), contact, REFINE_STEP, ...rest.filter((q) => !q.required), recap]
 }
 
 export function groupById(service: PricingService, groupId: string): ServiceOptionGroup | undefined {
@@ -71,6 +76,16 @@ export function estimate(service: PricingService, answers: Answers) {
   return { quoteOnly, base, extras, total: quoteOnly ? 0 : base + extras }
 }
 
+export const ADVICE_ID = "__advice"
+export const ADVICE_LABEL = "Je ne sais pas : à conseiller par INOV"
+const REFINE_STEP: Question = { id: "refine", type: "refine", title: "Votre demande peut déjà partir" }
+
+/** Number of steps before the optional part: intro excluded, contact included. */
+export function essentialCount(steps: Question[]): number {
+  const refine = steps.findIndex((q) => q.type === "refine")
+  return Math.max(0, refine - 1)
+}
+
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 export const isHttps = (v: string) => { try { return new URL(v).protocol === "https:" } catch { return false } }
 
@@ -98,7 +113,7 @@ export function validate(q: Question, answers: Answers): string {
 export function summarize(service: PricingService, answers: Answers): { title: string; value: string }[] {
   const out: { title: string; value: string }[] = []
   for (const q of buildSteps(service, answers)) {
-    if (q.type === "recap" || q.type === "files" || q.type === "intro") continue
+    if (q.type === "recap" || q.type === "files" || q.type === "intro" || q.type === "refine") continue
     let value = ""
     if (q.type === "contact") continue
     if (q.type === "optionGroup") {
@@ -106,7 +121,7 @@ export function summarize(service: PricingService, answers: Answers): { title: s
       if (g) value = g.options.filter((o) => groupSelection(g, answers).includes(o.id)).map((o) => o.label).join(", ")
     } else if (q.choices) {
       const labels = new Map(q.choices.map((c) => [c.id, c.label]))
-      value = asList(answers[q.id]).map((v, i) => (q.type === "cards" && q.max && q.max > 1 ? `${i + 1}. ` : "") + (labels.get(v) ?? v)).join(", ")
+      value = asList(answers[q.id]).map((v, i) => (q.type === "cards" && q.max && q.max > 1 ? `${i + 1}. ` : "") + (v === ADVICE_ID ? ADVICE_LABEL : labels.get(v) ?? v)).join(", ")
     } else value = asList(answers[q.id]).join(", ")
     if (value.trim()) out.push({ title: q.title.replace(/\s*\(.*?\)\s*$/, ""), value })
   }

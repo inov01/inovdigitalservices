@@ -9,8 +9,8 @@ import type { PricingService } from "../../data/services"
 import { conversationReply, serviceGuide } from "../../data/orderForms/conversation"
 import type { Answer, Answers, Question, Suggestion } from "../../data/orderForms/types"
 import {
-  MAX_FILES, MAX_FILE_BYTES, MAX_LINKS, buildSteps, groupById, groupSelection, isHttps, summarize,
-  suggestionsFor, validate,
+  ADVICE_ID, MAX_FILES, MAX_FILE_BYTES, MAX_LINKS, buildSteps, essentialCount, groupById, groupSelection, isHttps, summarize,
+  suggestionsFor, validate, ADVICE_LABEL,
 } from "../../lib/orderForm"
 import { useContentImage } from "../SiteContentProvider"
 import StyleArt from "./StyleArt"
@@ -43,7 +43,15 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
   const at = Math.min(index, steps.length - 1)
   const q = steps[at]
   const guide = serviceGuide(service.id)
-  const reply = previousAnswer?.to === q.id ? conversationReply(previousAnswer.from, answers[previousAnswer.from]) : undefined
+  const askedAdvice = !!previousAnswer && asList(answers[previousAnswer.from]).includes(ADVICE_ID)
+  const reply = previousAnswer?.to === q.id
+    ? askedAdvice ? "Pas de souci : on vous proposera une direction adaptée à votre projet, et vous pourrez la corriger ensuite." : conversationReply(previousAnswer.from, answers[previousAnswer.from])
+    : undefined
+  const essentials = essentialCount(steps)
+  const refineAt = steps.findIndex((s) => s.type === "refine")
+  const recapAt = steps.length - 1
+  const optionalPhase = refineAt >= 0 && at >= refineAt
+  const canAdvise = !q.noAdvice && ["single", "multi", "cards", "colors", "text", "textarea"].includes(q.type)
 
   // Resume a saved draft (answers and position; files cannot be stored).
   useEffect(() => {
@@ -74,13 +82,14 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
   const set = (id: string, v: Answer) => setAnswers((p) => ({ ...p, [id]: v }))
   function toggle(id: string, value: string, max?: number) {
     setAnswers((p) => {
-      const cur = asList(p[id])
+      const cur = asList(p[id]).filter((v) => v !== ADVICE_ID)
       if (max === 1) return { ...p, [id]: [value] }
       if (cur.includes(value)) return { ...p, [id]: cur.filter((v) => v !== value) }
       if (max && cur.length >= max) return p
       return { ...p, [id]: [...cur, value] }
     })
   }
+  const askAdvice = () => set(q.id, q.type === "text" || q.type === "textarea" ? ADVICE_LABEL : [ADVICE_ID])
   const applySuggestion = (s: Suggestion) => { set(q.id, s.value); setIdeasOpen(false) }
 
   function next() {
@@ -166,7 +175,8 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
     )
   }
 
-  const progress = Math.round(((at + 1) / steps.length) * 100)
+  const progress = optionalPhase ? 100 : Math.round((Math.max(0, at) / Math.max(1, essentials)) * 100)
+  const stepLabel = q.type === "intro" ? "" : optionalPhase ? (q.type === "recap" ? "Dernière vérification" : "Pour affiner, facultatif") : `Question ${at} sur ${essentials}`
   const ideas = suggestionsFor(q, answers)
   const isRecap = q.type === "recap"
 
@@ -177,10 +187,10 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
         <Link to="/" style={{ ...font, display: "inline-flex", alignItems: "center", gap: 6, color: "var(--ds-text-sec)", textDecoration: "none", fontSize: 14, fontWeight: 600 }}><ArrowLeft size={15} aria-hidden="true" /> Retour au site</Link>
         <h1 style={{ ...font, fontWeight: 800, fontSize: "clamp(22px,5vw,30px)", margin: "10px 0 4px", color: "var(--ds-text)" }}>{service.name}</h1>
         {quickAvailable && <Link to="?format=rapide" className="mb-3 inline-block text-sm font-bold text-[var(--ds-accent-text)] underline">Passer à la demande rapide</Link>}
-        <div role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={at + 1} aria-label={`Étape ${at + 1} sur ${steps.length}`} style={{ height: 6, borderRadius: 6, background: "var(--ds-border)", overflow: "hidden" }}>
+        <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={stepLabel || "Début du parcours"} style={{ height: 6, borderRadius: 6, background: "var(--ds-border)", overflow: "hidden" }}>
           <div style={{ width: `${progress}%`, height: "100%", background: "var(--ds-accent)", transition: "width .3s ease" }} />
         </div>
-        <p style={{ ...font, fontSize: 13, color: "var(--ds-text-sec)", margin: "6px 0 0" }}>{progress} % du parcours{restored && at > 0 ? " · brouillon repris" : ""}</p>
+        <p style={{ ...font, fontSize: 13, color: "var(--ds-text-sec)", margin: "6px 0 0" }}>{stepLabel}{stepLabel && restored && at > 0 ? " · " : ""}{restored && at > 0 ? " · brouillon repris" : ""}</p>
       </div>
 
       <div key={q.id} className="of-step card" style={{ padding: "clamp(18px,4vw,30px)", display: "grid", gap: 16 }}>
@@ -208,17 +218,28 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
           <div className="grid gap-3 text-[var(--ds-text-sec)]">
             <p>{guide.value}</p>
             <p><strong className="text-[var(--ds-text)]">Comment on travaille :</strong> {guide.delivery}</p>
-            {service.priceNote && <p className="text-sm">{service.priceNote}</p>}
-            <p className="text-sm">Pas besoin de connaître les termes du design. On va partir de votre idée, avec des exemples si vous hésitez.</p>
+            <p className="text-sm">Pas besoin de connaître les termes du design. Il y a {essentials} questions essentielles (votre contact compris), soit environ 2 minutes, puis un temps facultatif pour affiner. À chaque question, « Je ne sais pas » est une réponse acceptée.</p>
+          </div>
+        )}
+
+        {q.type === "refine" && (
+          <div className="grid gap-3 text-[var(--ds-text-sec)]">
+            <p>Merci, on a déjà de quoi comprendre votre projet. Vous pouvez l’envoyer maintenant et on en discutera ensemble.</p>
+            <p className="text-sm">Si vous avez 2 minutes de plus, les questions suivantes sont facultatives : style, références, fichiers. Elles nous aident à viser juste dès la première proposition.</p>
           </div>
         )}
 
         {q.type === "contact" && (
           <div style={{ display: "grid", gap: 12 }}>
+            <ol className="m-0 grid gap-1 rounded-xl border border-[var(--ds-border)] p-4 pl-8 text-sm text-[var(--ds-text-sec)]">
+              <li>L’équipe INOV lit votre demande.</li>
+              <li>On vous écrit pour préciser les livrables et le délai.</li>
+              <li>Vous décidez ensuite : aucun paiement ni engagement maintenant.</li>
+            </ol>
             <Labeled id="of-name" label="Nom complet *"><input id="of-name" autoComplete="name" value={String(answers["contact.name"] ?? "")} onChange={(e) => set("contact.name", e.target.value)} style={inputStyle} /></Labeled>
             <Labeled id="of-email" label="E-mail *"><input id="of-email" type="email" autoComplete="email" inputMode="email" value={String(answers["contact.email"] ?? "")} onChange={(e) => set("contact.email", e.target.value)} style={inputStyle} /></Labeled>
-            <Labeled id="of-wa" label="Numéro WhatsApp"><input id="of-wa" type="tel" autoComplete="tel" inputMode="tel" value={String(answers["contact.whatsapp"] ?? "")} onChange={(e) => set("contact.whatsapp", e.target.value)} style={inputStyle} /></Labeled>
-            <Labeled id="of-city" label="Pays ou ville"><input id="of-city" autoComplete="address-level2" value={String(answers["contact.city"] ?? "")} onChange={(e) => set("contact.city", e.target.value)} style={inputStyle} /></Labeled>
+            <Labeled id="of-wa" label="Numéro WhatsApp (facultatif)"><input id="of-wa" type="tel" autoComplete="tel" inputMode="tel" value={String(answers["contact.whatsapp"] ?? "")} onChange={(e) => set("contact.whatsapp", e.target.value)} style={inputStyle} /></Labeled>
+            <Labeled id="of-city" label="Pays ou ville (facultatif)"><input id="of-city" autoComplete="address-level2" value={String(answers["contact.city"] ?? "")} onChange={(e) => set("contact.city", e.target.value)} style={inputStyle} /></Labeled>
             <div aria-hidden="true" style={{ position: "absolute", left: -9999, height: 0, overflow: "hidden" }}>
               <label>Ne pas remplir<input tabIndex={-1} autoComplete="off" value={String(answers["contact.website"] ?? "")} onChange={(e) => set("contact.website", e.target.value)} /></label>
             </div>
@@ -278,19 +299,27 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
 
         {isRecap && <Recap rows={summarize(service, answers)} fileCount={files.length} onEdit={(id) => { setPreviousAnswer(null); setIndex(Math.max(0, steps.findIndex((s) => s.id === id))) }} steps={steps} />}
 
-        {ideas.length > 0 && (
+        {canAdvise && (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            <button type="button" aria-pressed={asList(answers[q.id]).includes(ADVICE_ID) || answers[q.id] === ADVICE_LABEL} onClick={askAdvice} style={{ ...pillBtn, background: "transparent" }}><CircleHelp size={16} aria-hidden="true" /> Je ne sais pas, conseillez-moi</button>
+            {ideas.length > 0 && <button type="button" aria-expanded={ideasOpen} onClick={() => setIdeasOpen(!ideasOpen)} style={{ ...pillBtn, background: "transparent" }}><Lightbulb size={16} aria-hidden="true" /> Voir des idées</button>}
+          </div>
+        )}
+        {ideas.length > 0 && !canAdvise && (
           <div>
-            <button type="button" aria-expanded={ideasOpen} onClick={() => setIdeasOpen(!ideasOpen)} style={{ ...pillBtn, background: "transparent" }}><Lightbulb size={16} aria-hidden="true" /> Je ne sais pas, aide-moi</button>
-            {ideasOpen && (
-              <ul style={{ listStyle: "none", margin: "10px 0 0", padding: 0, display: "grid", gap: 8 }}>
-                {ideas.map((s) => (
-                  <li key={s.label}><button type="button" onClick={() => applySuggestion(s)} style={{ ...choiceStyle(false), width: "100%" }}>
-                    <span style={{ fontWeight: 700 }}>{s.label}</span>
-                    <span style={{ display: "block", fontSize: 13, color: "var(--ds-text-sec)", fontWeight: 500 }}>Utiliser cette suggestion, vous pourrez la modifier</span>
-                  </button></li>
-                ))}
-              </ul>
-            )}
+            <button type="button" aria-expanded={ideasOpen} onClick={() => setIdeasOpen(!ideasOpen)} style={{ ...pillBtn, background: "transparent" }}><Lightbulb size={16} aria-hidden="true" /> Voir des idées</button>
+          </div>
+        )}
+        {ideas.length > 0 && ideasOpen && (
+          <div>
+            <ul style={{ listStyle: "none", margin: "0", padding: 0, display: "grid", gap: 8 }}>
+              {ideas.map((s) => (
+                <li key={s.label}><button type="button" onClick={() => applySuggestion(s)} style={{ ...choiceStyle(false), width: "100%" }}>
+                  <span style={{ fontWeight: 700 }}>{s.label}</span>
+                  <span style={{ display: "block", fontSize: 13, color: "var(--ds-text-sec)", fontWeight: 500 }}>Utiliser cette suggestion, vous pourrez la modifier</span>
+                </button></li>
+              ))}
+            </ul>
           </div>
         )}
 
@@ -305,9 +334,14 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
               <Send size={16} aria-hidden="true" /> {busy === "uploading" ? "Envoi des fichiers…" : busy ? "Envoi…" : "Envoyer ma demande"}
             </button>
           ) : (
-            <button type="button" className="btn-orange" onClick={next} style={{ flex: 1, display: "inline-flex", justifyContent: "center", alignItems: "center", gap: 8 }}>{q.type === "intro" ? "Commençons" : "Continuer"} <ArrowRight size={16} aria-hidden="true" /></button>
+            <button type="button" className="btn-orange" onClick={next} style={{ flex: 1, display: "inline-flex", justifyContent: "center", alignItems: "center", gap: 8 }}>{q.type === "intro" ? "Commençons" : q.type === "refine" ? "Ajouter des détails" : "Continuer"} <ArrowRight size={16} aria-hidden="true" /></button>
           )}
         </div>
+        {optionalPhase && !isRecap && (
+          <button type="button" onClick={() => { setPreviousAnswer(null); setIndex(recapAt) }} className="mt-2 w-full cursor-pointer border-0 bg-transparent p-2 text-sm font-bold text-[var(--ds-accent-text)] underline">
+            {q.type === "refine" ? "Envoyer ma demande maintenant" : "Passer au récapitulatif"}
+          </button>
+        )}
       </div>
     </Shell>
   )
