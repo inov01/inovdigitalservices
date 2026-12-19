@@ -381,7 +381,7 @@ function CollaborateursTab() {
     <div style={{ display: "grid", gap: 18 }}>
       <FreelanceAdmin />
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-        <span style={{ fontSize: 12.5, color: "var(--ds-text-faint)" }}>Espace public non lié depuis le site (bientôt disponible).</span>
+        <span style={{ fontSize: 12.5, color: "var(--ds-text-faint)" }}>Espace collaborateur accessible depuis le pied de page du site.</span>
         <a
           href="/collaborateur"
           target="_blank"

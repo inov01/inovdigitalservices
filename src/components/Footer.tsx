@@ -28,15 +28,15 @@ const CLIENT_LABELS: Record<string, { title: string; account: string; quote: str
   ar: { title: "منطقة العميل", account: "حسابي", quote: "عرض سعر مجاني", ambassador: "برنامج السفراء", pay: "الدفع عبر الإنترنت", formation: "التدريب" },
 }
 
-const LEGAL_LABELS: Record<string, { blog: string; terms: string; privacy: string; pay: string; collaborateur: string; soon: string; about: string }> = {
-  fr: { blog: "Blog", terms: "Mentions légales", privacy: "Confidentialité", pay: "Payer", collaborateur: "Devenir collaborateur", soon: "Bientôt", about: "À propos" },
-  en: { blog: "Blog", terms: "Legal notice", privacy: "Privacy", pay: "Pay", collaborateur: "Become a collaborator", soon: "Soon", about: "About" },
-  es: { blog: "Blog", terms: "Aviso legal", privacy: "Privacidad", pay: "Pagar", collaborateur: "Ser colaborador", soon: "Pronto", about: "Acerca de" },
-  ht: { blog: "Blog", terms: "Mansyon legal", privacy: "Konfidansyalite", pay: "Peye", collaborateur: "Vin kolaboratè", soon: "Talè", about: "Konsènan nou" },
-  pt: { blog: "Blog", terms: "Aviso legal", privacy: "Privacidade", pay: "Pagar", collaborateur: "Seja colaborador", soon: "Em breve", about: "Sobre" },
-  it: { blog: "Blog", terms: "Note legali", privacy: "Privacy", pay: "Paga", collaborateur: "Diventa collaboratore", soon: "Presto", about: "Chi siamo" },
-  de: { blog: "Blog", terms: "Impressum", privacy: "Datenschutz", pay: "Bezahlen", collaborateur: "Kollaborateur werden", soon: "Bald", about: "Über uns" },
-  ar: { blog: "المدونة", terms: "إشعار قانوني", privacy: "الخصوصية", pay: "ادفع", collaborateur: "كن متعاوناً", soon: "قريبًا", about: "من نحن" },
+const LEGAL_LABELS: Record<string, { blog: string; terms: string; privacy: string; pay: string; collaborateur: string; about: string }> = {
+  fr: { blog: "Blog", terms: "Mentions légales", privacy: "Confidentialité", pay: "Payer", collaborateur: "Devenir collaborateur", about: "À propos" },
+  en: { blog: "Blog", terms: "Legal notice", privacy: "Privacy", pay: "Pay", collaborateur: "Become a collaborator", about: "About" },
+  es: { blog: "Blog", terms: "Aviso legal", privacy: "Privacidad", pay: "Pagar", collaborateur: "Ser colaborador", about: "Acerca de" },
+  ht: { blog: "Blog", terms: "Mansyon legal", privacy: "Konfidansyalite", pay: "Peye", collaborateur: "Vin kolaboratè", about: "Konsènan nou" },
+  pt: { blog: "Blog", terms: "Aviso legal", privacy: "Privacidade", pay: "Pagar", collaborateur: "Seja colaborador", about: "Sobre" },
+  it: { blog: "Blog", terms: "Note legali", privacy: "Privacy", pay: "Paga", collaborateur: "Diventa collaboratore", about: "Chi siamo" },
+  de: { blog: "Blog", terms: "Impressum", privacy: "Datenschutz", pay: "Bezahlen", collaborateur: "Kollaborateur werden", about: "Über uns" },
+  ar: { blog: "المدونة", terms: "إشعار قانوني", privacy: "الخصوصية", pay: "ادفع", collaborateur: "كن متعاوناً", about: "من نحن" },
 }
 
 export default function Footer() {
@@ -160,38 +160,7 @@ export default function Footer() {
             <Link to="/blog" className="footer-link" style={{ fontFamily: "'Outfit', sans-serif", fontSize: 13, textDecoration: "none", color: "rgba(255,255,255,0.72)" }}>{legal.blog}</Link>
             <Link to="/mentions-legales" className="footer-link" style={{ fontFamily: "'Outfit', sans-serif", fontSize: 13, textDecoration: "none", color: "rgba(255,255,255,0.72)" }}>{legal.terms}</Link>
             <Link to="/confidentialite" className="footer-link" style={{ fontFamily: "'Outfit', sans-serif", fontSize: 13, textDecoration: "none", color: "rgba(255,255,255,0.72)" }}>{legal.privacy}</Link>
-            <span
-              aria-disabled="true"
-              aria-label={`${legal.collaborateur}, ${legal.soon}`}
-              title={legal.soon}
-              style={{
-                fontFamily: "'Outfit', sans-serif",
-                fontSize: 12.5,
-                textDecoration: "none",
-                color: "rgba(255,255,255,0.4)",
-                cursor: "not-allowed",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-              }}
-            >
-              <span aria-hidden="true">{legal.collaborateur}</span>
-              <span
-                aria-hidden="true"
-                style={{
-                  fontSize: 10,
-                  fontWeight: 700,
-                  letterSpacing: "0.04em",
-                  textTransform: "uppercase",
-                  color: "rgba(255,255,255,0.55)",
-                  border: "1px solid rgba(255,255,255,0.25)",
-                  borderRadius: "var(--r-full, 999px)",
-                  padding: "1px 6px",
-                }}
-              >
-                {legal.soon}
-              </span>
-            </span>
+            <Link to="/collaborateur" className="footer-link" style={{ fontFamily: "'Outfit', sans-serif", fontSize: 13, textDecoration: "none", color: "rgba(255,255,255,0.72)" }}>{legal.collaborateur}</Link>
           </div>
         </div>
       </div>
