@@ -20,14 +20,14 @@ const SHOWCASE = [
 ] as const
 
 const COPY = {
-  fr: ["Logos, flyers et vidéos pour **Haïti et sa diaspora**.", "Votre marque, votre produit ou votre événement : découvrez nos réalisations et obtenez une estimation pour votre projet.", "Estimer mon projet"],
-  en: ["Logos, flyers and videos for **Haiti and its diaspora**.", "Explore our work and get an estimate for your brand, product or event.", "Get an estimate"],
-  es: ["Logos, folletos y videos para **Haití y su diáspora**.", "Descubre nuestros proyectos y obtén un presupuesto para tu marca, producto o evento.", "Estimar mi proyecto"],
-  ht: ["Logo, flyer ak videyo pou **Ayiti ak dyaspora a**.", "Gade sa nou deja reyalize epi jwenn yon estimasyon pou mak, pwodwi oswa evènman w.", "Estime pwojè mwen"],
-  pt: ["Logotipos, flyers e vídeos para **o Haiti e sua diáspora**.", "Veja nossos trabalhos e obtenha uma estimativa para sua marca, produto ou evento.", "Estimar meu projeto"],
-  it: ["Loghi, volantini e video per **Haiti e la sua diaspora**.", "Scopri i nostri lavori e ottieni una stima per il tuo marchio, prodotto o evento.", "Stima il mio progetto"],
-  de: ["Logos, Flyer und Videos für **Haiti und seine Diaspora**.", "Entdecke unsere Arbeiten und erhalte eine Kostenschätzung für deine Marke, dein Produkt oder deine Veranstaltung.", "Projektkosten schätzen"],
-  ar: ["شعارات ومنشورات وفيديوهات **لهايتي وأبنائها في المهجر**.", "اطّلع على أعمالنا واحصل على تقدير لتكلفة مشروع علامتك التجارية أو منتجك أو فعاليتك.", "قدّر تكلفة مشروعي"],
+  fr: ["Logos, flyers et vidéos pour **Haïti et sa diaspora**.", "Découvrez nos réalisations et racontez-nous ce que vous voulez créer pour votre marque, votre produit ou votre événement.", "Parler de mon projet"],
+  en: ["Logos, flyers and videos for **Haiti and its diaspora**.", "Explore our work and tell us what you’d like to create for your brand, product or event.", "Tell us about your project"],
+  es: ["Logos, folletos y videos para **Haití y su diáspora**.", "Descubre nuestros proyectos y cuéntanos qué te gustaría crear para tu marca, producto o evento.", "Hablar de mi proyecto"],
+  ht: ["Logo, flyer ak videyo pou **Ayiti ak dyaspora a**.", "Gade sa nou deja reyalize epi di nou sa w ta renmen kreye pou mak, pwodwi oswa evènman w.", "Pale de pwojè mwen"],
+  pt: ["Logotipos, flyers e vídeos para **o Haiti e sua diáspora**.", "Veja nossos trabalhos e conte o que você quer criar para sua marca, produto ou evento.", "Falar sobre meu projeto"],
+  it: ["Loghi, volantini e video per **Haiti e la sua diaspora**.", "Scopri i nostri lavori e raccontaci cosa vuoi creare per il tuo marchio, prodotto o evento.", "Parlare del mio progetto"],
+  de: ["Logos, Flyer und Videos für **Haiti und seine Diaspora**.", "Entdecke unsere Arbeiten und erzähl uns, was du für deine Marke, dein Produkt oder deine Veranstaltung gestalten möchtest.", "Über mein Projekt sprechen"],
+  ar: ["شعارات ومنشورات وفيديوهات **لهايتي وأبنائها في المهجر**.", "اطّلع على أعمالنا وأخبرنا بما ترغب في تصميمه لعلامتك التجارية أو منتجك أو فعاليتك.", "لنتحدث عن مشروعي"],
 } as const
 
 const CAPTIONS = {

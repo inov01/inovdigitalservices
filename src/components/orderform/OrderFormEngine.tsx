@@ -5,27 +5,28 @@ import { useSettings } from "../../context/AppSettings"
 import { api, type BriefAttachment } from "../../lib/api"
 import { supabase } from "../../lib/supabaseClient"
 import { track } from "../../lib/analytics"
-import { tierValues, TIER_KEYS, type PricingService, type TierKey } from "../../data/services"
+import type { PricingService } from "../../data/services"
+import { conversationReply, serviceGuide } from "../../data/orderForms/conversation"
 import type { Answer, Answers, Question, Suggestion } from "../../data/orderForms/types"
 import {
-  MAX_FILES, MAX_FILE_BYTES, MAX_LINKS, buildSteps, estimate, groupById, groupSelection, isHttps, summarize,
-  suggestionsFor, tierOf, validate,
+  MAX_FILES, MAX_FILE_BYTES, MAX_LINKS, buildSteps, groupById, groupSelection, isHttps, summarize,
+  suggestionsFor, validate,
 } from "../../lib/orderForm"
 import { useContentImage } from "../SiteContentProvider"
 import StyleArt from "./StyleArt"
 
-const TIER_LABEL: Record<TierKey, string> = { essentiel: "Essentiel", standard: "Standard", premium: "Premium" }
 const ALLOWED = /\.(png|jpe?g|webp|gif|svg|pdf|docx?|xlsx?|pptx?|txt|zip|ai|psd|eps|mp4|mov|mp3|wav)$/i
 const font: CSSProperties = { fontFamily: "'Outfit', sans-serif" }
-const inputStyle: CSSProperties = { ...font, width: "100%", padding: "13px 14px", borderRadius: 12, border: "1px solid var(--ds-border)", background: "var(--ds-bg)", fontSize: 16, color: "var(--ds-text)", outline: "none" }
+const inputStyle: CSSProperties = { ...font, width: "100%", padding: "13px 14px", borderRadius: 12, border: "1px solid var(--ds-border)", background: "var(--ds-bg)", fontSize: 16, color: "var(--ds-text)" }
 const asList = (a: Answer | undefined): string[] => (Array.isArray(a) ? a : a ? [a] : [])
 const humanSize = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} Ko` : `${(b / 1024 / 1024).toFixed(1)} Mo`)
 
 export default function OrderFormEngine({ service, param, quickAvailable }: { service: PricingService; param: string; quickAvailable: boolean }) {
-  const { lang, fmt, priceFor } = useSettings()
+  const { lang } = useSettings()
   const draftKey = `inov-order-draft:${service.id}`
   const [answers, setAnswers] = useState<Answers>({})
   const [index, setIndex] = useState(0)
+  const [previousAnswer, setPreviousAnswer] = useState<{ from: string; to: string } | null>(null)
   const [files, setFiles] = useState<File[]>([])
   const [error, setError] = useState("")
   const [helpOpen, setHelpOpen] = useState(false)
@@ -41,8 +42,8 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
   const steps = useMemo(() => buildSteps(service, answers), [service, answers])
   const at = Math.min(index, steps.length - 1)
   const q = steps[at]
-  const price = estimate(service, answers)
-  const money = (usd: number) => fmt(priceFor(usd))
+  const guide = serviceGuide(service.id)
+  const reply = previousAnswer?.to === q.id ? conversationReply(previousAnswer.from, answers[previousAnswer.from]) : undefined
 
   // Resume a saved draft (answers and position; files cannot be stored).
   useEffect(() => {
@@ -68,7 +69,7 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
     return () => clearTimeout(timer)
   }, [answers, q.id, draftKey, done])
 
-  useEffect(() => { heading.current?.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); setError(""); setHelpOpen(false); setIdeasOpen(false); setLinkDraft("") }, [at])
+  useEffect(() => { heading.current?.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); setError(""); setHelpOpen(false); setIdeasOpen(false); setLinkDraft("") }, [q.id])
 
   const set = (id: string, v: Answer) => setAnswers((p) => ({ ...p, [id]: v }))
   function toggle(id: string, value: string, max?: number) {
@@ -85,6 +86,7 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
   function next() {
     const problem = validate(q, answers)
     if (problem) { setError(problem); return }
+    setPreviousAnswer({ from: q.id, to: steps[at + 1].id })
     setIndex(at + 1)
   }
 
@@ -132,7 +134,6 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
       const lines = summarize(service, answers).map((r) => `${r.title} : ${r.value}`)
       const city = String(answers["contact.city"] ?? "").trim()
       if (city) lines.unshift(`Ville ou pays : ${city}`)
-      lines.push(price.quoteOnly ? "Estimation : sur devis" : `Estimation indicative : ${price.total} USD (formule ${TIER_LABEL[tierOf(answers)]})`)
       const result = await api.submitLead({
         source: `brief:${param}`,
         name: String(answers["contact.name"]).trim(),
@@ -140,7 +141,7 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
         phone: String(answers["contact.whatsapp"] ?? "").trim(),
         lang,
         message: lines.join("\n"),
-        meta: { brief: { service: param, serviceName: service.name, serviceId: service.id, engine: "v2", answers, estimateUsd: price.total }, attachments, driveLinks: asList(answers.references) },
+        meta: { brief: { service: param, serviceName: service.name, serviceId: service.id, engine: "v2", answers }, attachments, driveLinks: asList(answers.references) },
       })
       if (!result?.ok) throw new Error("lead")
       track("brief_submit", { service: param, files: attachments.length, engine: "v2" })
@@ -158,7 +159,7 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
         <div style={{ textAlign: "center", padding: "40px 8px" }}>
           <CheckCircle2 size={48} color="var(--ds-orange)" aria-hidden="true" />
           <h1 style={{ ...font, fontWeight: 800, fontSize: 28, margin: "16px 0 10px", color: "var(--ds-text)" }}>Votre demande est envoyée</h1>
-          <p style={{ ...font, color: "var(--ds-text-sec)", lineHeight: 1.6 }}>Notre équipe examine votre brief et revient vers vous avec la confirmation du prix et des délais.</p>
+          <p style={{ ...font, color: "var(--ds-text-sec)", lineHeight: 1.6 }}>L’équipe INOV va lire vos réponses et vous recontacter pour discuter des livrables et du délai. Aucun paiement n’a été effectué.</p>
           <Link to="/" className="btn-orange" style={{ display: "inline-flex", marginTop: 24 }}>Retour au site</Link>
         </div>
       </Shell>
@@ -179,12 +180,16 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
         <div role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={at + 1} aria-label={`Étape ${at + 1} sur ${steps.length}`} style={{ height: 6, borderRadius: 6, background: "var(--ds-border)", overflow: "hidden" }}>
           <div style={{ width: `${progress}%`, height: "100%", background: "var(--ds-orange)", transition: "width .3s ease" }} />
         </div>
-        <p style={{ ...font, fontSize: 13, color: "var(--ds-text-sec)", margin: "6px 0 0" }}>Étape {at + 1} sur {steps.length}{restored && at > 0 ? " · brouillon repris" : ""}</p>
+        <p style={{ ...font, fontSize: 13, color: "var(--ds-text-sec)", margin: "6px 0 0" }}>{progress} % du parcours{restored && at > 0 ? " · brouillon repris" : ""}</p>
       </div>
 
       <div key={q.id} className="of-step card" style={{ padding: "clamp(18px,4vw,30px)", display: "grid", gap: 16 }}>
+        {reply && <div id="of-reply" className="rounded-xl border border-[var(--ds-border)] bg-[var(--ds-accent-a08)] px-4 py-3 text-sm">
+          <span className="font-bold text-[var(--ds-accent-text)]">Le conseil INOV</span>
+          <p className="mt-1 text-[var(--ds-text-sec)]">{reply}</p>
+        </div>}
         <div style={{ display: "flex", gap: 10, alignItems: "flex-start", justifyContent: "space-between" }}>
-          <h2 ref={heading} tabIndex={-1} style={{ ...font, fontWeight: 800, fontSize: "clamp(19px,4.6vw,24px)", lineHeight: 1.25, margin: 0, color: "var(--ds-text)", outline: "none" }}>
+          <h2 ref={heading} tabIndex={-1} aria-describedby={reply ? "of-reply" : undefined} style={{ ...font, fontWeight: 800, fontSize: "clamp(19px,4.6vw,24px)", lineHeight: 1.25, margin: 0, color: "var(--ds-text)", outline: "none" }}>
             {q.title}{q.required && <span aria-label="obligatoire" style={{ color: "var(--ds-orange)" }}> *</span>}
           </h2>
           {q.help && (
@@ -199,7 +204,14 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
         )}
         {helpOpen && q.help && <p role="note" style={{ ...font, margin: 0, padding: 12, borderRadius: 12, background: "var(--ds-bg-sec)", fontSize: 14, lineHeight: 1.55, color: "var(--ds-text)" }}>{q.help}</p>}
 
-        {q.type === "tier" && <TierStep service={service} value={tierOf(answers)} onPick={(t) => set("tier", t)} money={money} />}
+        {q.type === "intro" && (
+          <div className="grid gap-3 text-[var(--ds-text-sec)]">
+            <p>{guide.value}</p>
+            <p><strong className="text-[var(--ds-text)]">Comment on travaille :</strong> {guide.delivery}</p>
+            {service.priceNote && <p className="text-sm">{service.priceNote}</p>}
+            <p className="text-sm">Pas besoin de connaître les termes du design. On va partir de votre idée, avec des exemples si vous hésitez.</p>
+          </div>
+        )}
 
         {q.type === "contact" && (
           <div style={{ display: "grid", gap: 12 }}>
@@ -262,9 +274,9 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
           </div>
         )}
 
-        {q.type === "optionGroup" && <OptionGroupStep service={service} groupId={q.groupId!} answers={answers} onPick={(gid, v) => set(`opt.${gid}`, v)} money={money} />}
+        {q.type === "optionGroup" && <OptionGroupStep service={service} groupId={q.groupId!} answers={answers} onPick={(gid, v) => set(`opt.${gid}`, v)} />}
 
-        {isRecap && <Recap service={service} answers={answers} rows={summarize(service, answers)} fileCount={files.length} price={price} money={money} onEdit={(id) => setIndex(Math.max(0, steps.findIndex((s) => s.id === id)))} steps={steps} />}
+        {isRecap && <Recap rows={summarize(service, answers)} fileCount={files.length} onEdit={(id) => { setPreviousAnswer(null); setIndex(Math.max(0, steps.findIndex((s) => s.id === id))) }} steps={steps} />}
 
         {ideas.length > 0 && (
           <div>
@@ -286,17 +298,14 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
       </div>
 
       <div style={{ position: "sticky", bottom: 0, marginTop: 14, padding: "12px 0 calc(12px + env(safe-area-inset-bottom))", background: "var(--ds-bg-sec)" }}>
-        <p style={{ ...font, margin: "0 0 8px", fontSize: 13, color: "var(--ds-text-sec)", textAlign: "center" }}>
-          {price.quoteOnly ? "Estimation : sur devis" : <>Estimation en direct : <strong style={{ color: "var(--ds-text)", fontSize: 16 }}>{money(price.total)}</strong> · confirmée après validation du brief</>}
-        </p>
         <div style={{ display: "flex", gap: 10 }}>
-          <button type="button" disabled={at === 0 || !!busy} onClick={() => setIndex(at - 1)} style={{ ...pillBtn, opacity: at === 0 ? 0.4 : 1 }}><ArrowLeft size={16} aria-hidden="true" /> Retour</button>
+          <button type="button" disabled={at === 0 || !!busy} onClick={() => { setPreviousAnswer(null); setIndex(at - 1) }} style={{ ...pillBtn, opacity: at === 0 ? 0.4 : 1 }}><ArrowLeft size={16} aria-hidden="true" /> Retour</button>
           {isRecap ? (
             <button type="button" className="btn-orange" disabled={!!busy} onClick={() => void submit()} style={{ flex: 1, display: "inline-flex", justifyContent: "center", alignItems: "center", gap: 8 }}>
               <Send size={16} aria-hidden="true" /> {busy === "uploading" ? "Envoi des fichiers…" : busy ? "Envoi…" : "Envoyer ma demande"}
             </button>
           ) : (
-            <button type="button" className="btn-orange" onClick={next} style={{ flex: 1, display: "inline-flex", justifyContent: "center", alignItems: "center", gap: 8 }}>Continuer <ArrowRight size={16} aria-hidden="true" /></button>
+            <button type="button" className="btn-orange" onClick={next} style={{ flex: 1, display: "inline-flex", justifyContent: "center", alignItems: "center", gap: 8 }}>{q.type === "intro" ? "Commençons" : "Continuer"} <ArrowRight size={16} aria-hidden="true" /></button>
           )}
         </div>
       </div>
@@ -306,7 +315,7 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <section style={{ background: "var(--ds-bg-sec)", padding: "32px 0 24px", minHeight: "80vh" }}>
+    <section lang="fr" style={{ background: "var(--ds-bg-sec)", padding: "32px 0 24px", minHeight: "80vh" }}>
       <div style={{ maxWidth: 640, margin: "0 auto", padding: "0 var(--section-px, 16px)" }}>{children}</div>
     </section>
   )
@@ -363,24 +372,7 @@ function Removable({ items, onRemove }: { items: string[]; onRemove: (i: number)
   )
 }
 
-function TierStep({ service, value, onPick, money }: { service: PricingService; value: TierKey; onPick: (t: TierKey) => void; money: (usd: number) => string }) {
-  if (service.quoteOnly) return <p style={{ ...font, margin: 0, color: "var(--ds-text)" }}>Ce service est réalisé sur devis : nous chiffrerons votre projet après lecture du brief.</p>
-  return (
-    <div role="radiogroup" aria-label="Formule" style={{ display: "grid", gap: 10 }}>
-      {TIER_KEYS.map((t) => {
-        const v = tierValues(service, t)
-        return (
-          <button key={t} type="button" role="radio" aria-checked={value === t} onClick={() => onPick(t)} style={choiceStyle(value === t)}>
-            <span style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><span>{TIER_LABEL[t]}</span><span>{money(v.price)}</span></span>
-            <span style={{ display: "block", fontSize: 13, fontWeight: 500, color: "var(--ds-text-sec)" }}>{v.revisions} révision(s) incluse(s) pendant {v.revisionDays} jours · livraison sous {service.deliveryDays} jours maximum</span>
-          </button>
-        )
-      })}
-    </div>
-  )
-}
-
-function OptionGroupStep({ service, groupId, answers, onPick, money }: { service: PricingService; groupId: string; answers: Answers; onPick: (gid: string, v: string[]) => void; money: (usd: number) => string }) {
+function OptionGroupStep({ service, groupId, answers, onPick }: { service: PricingService; groupId: string; answers: Answers; onPick: (gid: string, v: string[]) => void }) {
   const group = groupById(service, groupId)
   if (!group) return null
   const chosen = groupSelection(group, answers)
@@ -389,7 +381,7 @@ function OptionGroupStep({ service, groupId, answers, onPick, money }: { service
     <div role={group.kind === "single" ? "radiogroup" : "group"} aria-label={group.label} style={{ display: "grid", gap: 8 }}>
       {group.options.map((o) => (
         <div key={o.id}>
-          <Choice on={chosen.includes(o.id)} onClick={() => pick(o.id)} role={group.kind === "single" ? "radio" : "checkbox"} label={`${o.label}${o.delta ? ` · +${money(o.delta)}` : " · inclus"}`} hint={o.hint} />
+          <Choice on={chosen.includes(o.id)} onClick={() => pick(o.id)} role={group.kind === "single" ? "radio" : "checkbox"} label={o.label} hint={o.hint} />
           {o.help && chosen.includes(o.id) && <p style={{ ...font, margin: "6px 4px 0", fontSize: 13, color: "var(--ds-text-sec)", lineHeight: 1.5 }}>{o.help}</p>}
         </div>
       ))}
@@ -397,7 +389,7 @@ function OptionGroupStep({ service, groupId, answers, onPick, money }: { service
   )
 }
 
-function Recap({ rows, price, money, fileCount, onEdit, steps }: { service: PricingService; answers: Answers; rows: { title: string; value: string }[]; fileCount: number; price: ReturnType<typeof estimate>; money: (usd: number) => string; onEdit: (id: string) => void; steps: Question[] }) {
+function Recap({ rows, fileCount, onEdit, steps }: { rows: { title: string; value: string }[]; fileCount: number; onEdit: (id: string) => void; steps: Question[] }) {
   const idFor = (title: string) => steps.find((s) => s.title.replace(/\s*\(.*?\)\s*$/, "") === title)?.id
   return (
     <div style={{ display: "grid", gap: 12 }}>
@@ -414,13 +406,8 @@ function Recap({ rows, price, money, fileCount, onEdit, steps }: { service: Pric
       </dl>
       {fileCount > 0 && <p style={countStyle}>{fileCount} fichier(s) joint(s)</p>}
       <div style={{ padding: 14, borderRadius: 14, border: "1px solid var(--ds-border)" }}>
-        {price.quoteOnly ? <strong style={{ ...font, color: "var(--ds-text)" }}>Estimation : sur devis</strong> : (
-          <>
-            <p style={{ ...font, margin: 0, color: "var(--ds-text)" }}>Formule : {money(price.base)} · Options : {money(price.extras)}</p>
-            <p style={{ ...font, margin: "4px 0 0", fontSize: 20, fontWeight: 800, color: "var(--ds-text)" }}>Total estimé : {money(price.total)}</p>
-          </>
-        )}
-        <p style={{ ...font, margin: "6px 0 0", fontSize: 13, color: "var(--ds-text-sec)" }}>Estimation indicative : le prix final est confirmé par notre équipe après validation du brief.</p>
+        <strong>Et ensuite ?</strong>
+        <p style={{ ...font, margin: "6px 0 0", fontSize: 13, color: "var(--ds-text-sec)" }}>L’équipe INOV lira vos réponses et vous recontactera avec une proposition adaptée, sans engagement.</p>
       </div>
     </div>
   )

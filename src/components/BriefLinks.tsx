@@ -5,7 +5,7 @@ import { allBriefServices, briefStr } from "../data/briefs"
 
 // Section heading copy per language. The per-service names come from briefStr().
 const COPY: Record<string, { tag: string; title: string; subtitle: string; cta: string }> = {
-  fr: { tag: "Estimation indicative", title: "Quel est votre projet ?", subtitle: "Choisissez un service pour voir les formules et votre estimation avant de partager vos coordonnées.", cta: "Remplir le brief" },
+  fr: { tag: "Parlons de votre projet", title: "Qu’aimeriez-vous créer ?", subtitle: "Choisissez un service. On vous explique ce qu’il peut apporter à votre projet, puis on vous aide à décrire votre idée.", cta: "Remplir le brief" },
   en: { tag: "Project briefs", title: "Start your project", subtitle: "Pick your service and fill in a detailed brief, we get back to you with a tailored proposal.", cta: "Fill the brief" },
   es: { tag: "Formularios de brief", title: "Empieza tu proyecto", subtitle: "Elige tu servicio y completa un brief detallado, te respondemos con una propuesta a medida.", cta: "Completar el brief" },
   ht: { tag: "Fòm brief", title: "Kòmanse pwojè ou", subtitle: "Chwazi sèvis ou epi ranpli yon brief detaye, n ap reponn ou ak yon pwopozisyon sou mezi.", cta: "Ranpli brief la" },
@@ -57,7 +57,7 @@ export default function BriefLinks() {
                   {t(`svc.${slug}.name`)}
                 </span>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 5, marginTop: 4, fontFamily: "var(--font-outfit)", fontSize: 13, fontWeight: 700, color: "var(--ds-accent-text)" }}>
-                  {guided && lang === "fr" ? "Voir mon estimation" : c.cta} <ArrowRight size={14} aria-hidden="true" />
+                  {guided && lang === "fr" ? "Parler de mon projet" : c.cta} <ArrowRight size={14} aria-hidden="true" />
                 </span>
               </span>
             </Link>

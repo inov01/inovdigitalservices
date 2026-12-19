@@ -14,7 +14,7 @@ export interface Choice {
 export interface Suggestion { label: string; value: Answer }
 
 export type QuestionType =
-  | "tier" | "contact" | "single" | "multi" | "cards" | "colors"
+  | "intro" | "contact" | "single" | "multi" | "cards" | "colors"
   | "text" | "textarea" | "date" | "links" | "files" | "optionGroup" | "recap"
 
 export interface Condition { q: string; anyOf: string[] }

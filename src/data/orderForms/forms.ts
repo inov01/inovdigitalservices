@@ -11,17 +11,14 @@ export const DEADLINE_CHOICES = opts([["urgent", "Urgent (moins d'une semaine)"]
 // ── Shared opening and closing steps, identical for every service ───────────
 const OPENING: Question[] = [
   {
-    id: "tier", type: "tier", required: true,
-    title: "Quelle formule et quel budget vous conviennent ?",
-    why: "La formule fixe le prix de départ, le nombre de révisions et le délai. Elle vient directement de notre barème.",
-    example: "Standard convient à la plupart des projets ; Essentiel si le budget est serré ; Premium pour plus de retouches.",
+    id: "intro", type: "intro",
+    title: "Parlons de votre projet",
   },
   {
     id: "deadline", type: "single", required: true,
     title: "Pour quand en avez-vous besoin ?",
-    why: "Le délai décide de la priorité de votre projet dans notre planning.",
-    example: "Un événement dans 10 jours demande un traitement prioritaire.",
-    help: "Si c'est urgent, choisissez aussi l'option Express à l'étape des options : elle réduit le délai de moitié.",
+    why: "Une date nous aide à vous dire ce qui est possible avant de nous engager.",
+    example: "Vous préparez un événement ? Pensez au temps nécessaire pour diffuser ou imprimer le visuel.",
     choices: DEADLINE_CHOICES,
   },
   {
@@ -76,7 +73,7 @@ const OPENING: Question[] = [
   },
   {
     id: "personality", type: "multi", max: 3, required: true,
-    title: "Quelle personnalité pour la marque ? (3 mots maximum)",
+    title: "Quelle impression voulez-vous donner ? (3 mots maximum)",
     why: "Ces mots guident le ton de toute la création, mieux que de longues descriptions.",
     example: "« Chaleureux, local, rassurant » donnera un résultat très différent de « luxueux, audacieux, innovant ».",
     choices: opts([
@@ -236,7 +233,7 @@ const FLYER: FormFamily = {
     },
     {
       id: "flyerFormat", type: "single", required: true,
-      title: "Quel format ?",
+      title: "Quelle taille imaginez-vous pour votre flyer ?",
       why: "Le format détermine la taille des textes et la mise en page.",
       example: "A4 pour un flyer distribué, A3 pour un affichage, vertical pour une story.",
       help: "Pas sûr ? Le format A4 convient aux flyers imprimés ; le format vertical 9:16 aux stories et statuts WhatsApp.",
@@ -291,7 +288,7 @@ const FLYER: FormFamily = {
     {
       id: "flyerOutput", type: "single", required: true,
       title: "Sera-t-il imprimé ou diffusé en ligne ?",
-      why: "Pour l'impression, on prépare un fichier avec marges et fonds perdus ; pour l'écran, un format optimisé.",
+      why: "On ne prépare pas le même fichier pour un imprimeur que pour un écran.",
       example: "Impression chez votre imprimeur et publication sur Instagram : « les deux ».",
       choices: opts([["print", "Impression"], ["digital", "Numérique"], ["both", "Les deux"]]),
     },
@@ -312,7 +309,7 @@ const VIDEO: FormFamily = {
     {
       id: "videoFootage", type: "single", required: true,
       title: "Avez-vous déjà vos images et vos sons ?",
-      why: "Cela détermine si l'on monte vos rushes ou si l'on doit chercher des éléments complémentaires.",
+      why: "Savoir ce que vous avez déjà nous aide à proposer un montage réaliste.",
       example: "« Oui, 12 clips filmés au téléphone ».",
       help: "Envoyez les fichiers à l'étape des fichiers, ou donnez un lien Drive/WeTransfer dans les références.",
       choices: opts([["yes", "Oui, tout est prêt"], ["partial", "Une partie seulement"], ["no", "Non, j'ai besoin d'aide"]]),
@@ -366,10 +363,10 @@ const MOTION: FormFamily = {
     {
       id: "motionStyle", type: "cards", max: 3, required: true,
       title: "Quel style d'animation ? (3 maximum, par ordre de préférence)",
-      why: "Un style plat n'a ni le coût ni le rendu d'une animation 3D.",
+      why: "Des formes simples aident à expliquer une idée ; un rendu en volume peut mieux montrer un objet.",
       example: "2D plat pour une vidéo explicative, 3D pour un produit.",
       choices: [
-        card("motion", "flat", "2D plat"), card("motion", "typo", "Typographique"), card("motion", "threed", "3D"),
+        card("motion", "flat", "Formes et dessins simples (2D)"), card("motion", "typo", "Textes qui bougent"), card("motion", "threed", "Objets en volume (3D)"),
         card("motion", "hand", "Dessiné à la main"), card("motion", "fast", "Dynamique et rapide"), card("motion", "smooth", "Doux et fluide"),
       ],
       suggestions: [{ label: "Explicatif", value: ["flat", "smooth", "typo"] }, { label: "Impact", value: ["fast", "typo", "threed"] }, { label: "Créatif", value: ["hand", "smooth", "flat"] }],

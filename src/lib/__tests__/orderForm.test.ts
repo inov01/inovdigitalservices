@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { pricingServices } from "../../data/services"
 import { FAMILIES, styleCardSlots } from "../../data/orderForms/forms"
+import { conversationReply, serviceGuide } from "../../data/orderForms/conversation"
 import { buildSteps, estimate, hasQuickQuote, quickQuoteDetails, resolveService, suggestionsFor, summarize, validate } from "../orderForm"
 
 const svc = (id: number) => pricingServices.find((s) => s.id === id)!
@@ -17,7 +18,7 @@ describe("order form definitions", () => {
     for (const s of pricingServices) {
       const ids = buildSteps(s, {}).map((q) => q.id)
       expect(new Set(ids).size).toBe(ids.length)
-      expect(ids[0]).toBe("tier")
+      expect(ids[0]).toBe("intro")
       expect(ids.at(-1)).toBe("recap")
     }
   })
@@ -46,21 +47,32 @@ describe("estimate", () => {
 })
 
 describe("quick quote", () => {
-  const input = { tier: "essentiel", deadline: "flexible", description: "  Logo pour ma boutique. ", email: " contact@example.test " }
+  const input = { deadline: "flexible", description: "  Logo pour ma boutique. ", email: " contact@example.test " }
 
   it("is available only for the four priority services", () => {
     expect(pricingServices.filter(hasQuickQuote).map((service) => service.id)).toEqual([2, 4, 5, 9])
     expect(quickQuoteDetails(svc(17), input)).toBeNull()
   })
 
-  it("validates and prices a short request without requiring a name", () => {
+  it("validates a short request without requiring a name or formula", () => {
     const details = quickQuoteDetails(svc(2), input)
     expect(details?.email).toBe("contact@example.test")
     expect(details?.description).toBe("Logo pour ma boutique.")
-    expect(details?.price).toEqual(estimate(svc(2), { tier: "essentiel" }))
-    for (const bad of [{ tier: "other" }, { deadline: "" }, { description: "   " }, { description: "x".repeat(1001) }, { email: "bad" }]) {
+    expect(Object.keys(details ?? {})).toEqual(["deadline", "description", "email"])
+    for (const bad of [{ deadline: "" }, { description: "   " }, { description: "x".repeat(1001) }, { email: "bad" }]) {
       expect(quickQuoteDetails(svc(2), { ...input, ...bad })).toBeNull()
     }
+  })
+})
+
+describe("conversation", () => {
+  it("responds to recognized choices only and explains delivery by service", () => {
+    expect(conversationReply("flyerUse", "event")).toContain("date et le lieu")
+    expect(conversationReply("goal", ["other", "sell"])).toContain("commander")
+    expect(conversationReply("videoFootage", "no")).not.toBe(conversationReply("videoFootage", "yes"))
+    expect(conversationReply("projectName", "Client test")).toBeUndefined()
+    expect(conversationReply("deadline", "constructor")).toBeUndefined()
+    expect(serviceGuide(4).delivery).toContain("premier montage")
   })
 })
 

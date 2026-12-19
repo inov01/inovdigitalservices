@@ -16,15 +16,13 @@ export function hasQuickQuote(service: PricingService): boolean {
   return !service.quoteOnly && Object.values(SLUG_TO_SERVICE).includes(service.id)
 }
 
-export function quickQuoteDetails(service: PricingService, input: { tier: string; deadline: string; description: string; email: string }) {
+export function quickQuoteDetails(service: PricingService, input: { deadline: string; description: string; email: string }) {
   const deadline = DEADLINE_CHOICES.find((choice) => choice.id === input.deadline)
-  const tier = input.tier
   const description = input.description.trim()
   const email = input.email.trim()
-  if (!hasQuickQuote(service) || !deadline || (tier !== "essentiel" && tier !== "standard" && tier !== "premium")
+  if (!hasQuickQuote(service) || !deadline
     || description.length < 10 || description.length > 1000 || email.length > 200 || !EMAIL.test(email)) return null
-  const formula: TierKey = tier
-  return { tier: formula, deadline, description, email, price: estimate(service, { tier }) }
+  return { deadline, description, email }
 }
 
 const asList = (a: Answer | undefined): string[] => (Array.isArray(a) ? a : a ? [a] : [])
@@ -80,7 +78,6 @@ export const isHttps = (v: string) => { try { return new URL(v).protocol === "ht
 export function validate(q: Question, answers: Answers): string {
   const value = answers[q.id]
   const list = asList(value)
-  if (q.type === "tier") return "" // The estimate already uses the displayed default formula.
   if (q.type === "contact") {
     if (!String(answers["contact.name"] ?? "").trim()) return "Indiquez votre nom."
     if (!EMAIL.test(String(answers["contact.email"] ?? "").trim())) return "Indiquez une adresse e-mail valide."
@@ -101,11 +98,10 @@ export function validate(q: Question, answers: Answers): string {
 export function summarize(service: PricingService, answers: Answers): { title: string; value: string }[] {
   const out: { title: string; value: string }[] = []
   for (const q of buildSteps(service, answers)) {
-    if (q.type === "recap" || q.type === "files") continue
+    if (q.type === "recap" || q.type === "files" || q.type === "intro") continue
     let value = ""
     if (q.type === "contact") continue
-    else if (q.type === "tier") value = { essentiel: "Essentiel", standard: "Standard", premium: "Premium" }[tierOf(answers)]
-    else if (q.type === "optionGroup") {
+    if (q.type === "optionGroup") {
       const g = groupById(service, q.groupId!)
       if (g) value = g.options.filter((o) => groupSelection(g, answers).includes(o.id)).map((o) => o.label).join(", ")
     } else if (q.choices) {
