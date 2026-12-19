@@ -49,19 +49,24 @@ export default function OrderFormEngine({ service, param }: { service: PricingSe
     try {
       const saved = JSON.parse(localStorage.getItem(draftKey) ?? "null")
       if (saved?.answers && typeof saved.answers === "object") {
-        setAnswers(saved.answers); setIndex(Number(saved.index) || 0); setRestored(true)
+        const restoredSteps = buildSteps(service, saved.answers)
+        const savedStep = restoredSteps.findIndex((step) => step.id === saved.stepId)
+        const firstMissing = restoredSteps.findIndex((step) => validate(step, saved.answers))
+        setAnswers(saved.answers)
+        setIndex(savedStep >= 0 ? savedStep : firstMissing >= 0 ? firstMissing : restoredSteps.length - 1)
+        setRestored(true)
       }
     } catch { /* ignore a corrupt draft */ }
     loaded.current = true
-  }, [draftKey])
+  }, [draftKey, service])
 
   useEffect(() => {
     if (!loaded.current || done) return
     const timer = setTimeout(() => {
-      try { localStorage.setItem(draftKey, JSON.stringify({ answers, index: at })) } catch { /* storage full or blocked */ }
+      try { localStorage.setItem(draftKey, JSON.stringify({ answers, stepId: q.id })) } catch { /* storage full or blocked */ }
     }, 400)
     return () => clearTimeout(timer)
-  }, [answers, at, draftKey, done])
+  }, [answers, q.id, draftKey, done])
 
   useEffect(() => { heading.current?.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); setError(""); setHelpOpen(false); setIdeasOpen(false); setLinkDraft("") }, [at])
 
@@ -108,6 +113,8 @@ export default function OrderFormEngine({ service, param }: { service: PricingSe
 
   async function submit() {
     if (busy) return
+    const incomplete = steps.findIndex((step) => validate(step, answers))
+    if (incomplete >= 0) { setIndex(incomplete); return }
     if (String(answers["contact.website"] ?? "")) { setDone(true); return } // honeypot: bots fill hidden fields
     setError("")
     try {

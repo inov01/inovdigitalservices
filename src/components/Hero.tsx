@@ -1,15 +1,45 @@
-import { useState, useEffect, useRef, type CSSProperties } from "react"
+import { useState, useEffect, type CSSProperties } from "react"
 import { Link } from "react-router"
-import { ArrowRight, Sparkles } from "lucide-react"
+import { ArrowRight, Pause, Play, Sparkles } from "lucide-react"
 import { track } from "../lib/analytics"
 import useIsMobile from "../hooks/useIsMobile"
 import useReducedMotion from "../hooks/useReducedMotion"
 import { useSettings } from "../context/AppSettings"
 import { renderRich } from "../i18n/renderRich"
 
-import { servicePreviews as SHOWCASE } from "../data/servicePreviews"
+import rosie from "../imports/Cocktail_Rosie.webp"
+import physio from "../imports/Physio_Haiti__1_.webp"
+import sdi from "../imports/4-1.webp"
+import parrots from "../imports/2_jpg.webp"
 
-const INTERVAL = 5000
+const SHOWCASE = [
+  { id: "rosie", client: "Rosie Cocktail", image: rosie },
+  { id: "physio", client: "Physio Haïti", image: physio },
+  { id: "sdi", client: "SDI", image: sdi },
+  { id: "parrots", client: "Parrots", image: parrots },
+] as const
+
+const COPY = {
+  fr: ["Logos, flyers et vidéos pour **Haïti et sa diaspora**.", "Votre marque, votre produit ou votre événement : découvrez nos réalisations et obtenez une estimation pour votre projet.", "Estimer mon projet"],
+  en: ["Logos, flyers and videos for **Haiti and its diaspora**.", "Explore our work and get an estimate for your brand, product or event.", "Get an estimate"],
+  es: ["Logos, folletos y videos para **Haití y su diáspora**.", "Descubre nuestros proyectos y obtén un presupuesto para tu marca, producto o evento.", "Estimar mi proyecto"],
+  ht: ["Logo, flyer ak videyo pou **Ayiti ak dyaspora a**.", "Gade sa nou deja reyalize epi jwenn yon estimasyon pou mak, pwodwi oswa evènman w.", "Estime pwojè mwen"],
+  pt: ["Logotipos, flyers e vídeos para **o Haiti e sua diáspora**.", "Veja nossos trabalhos e obtenha uma estimativa para sua marca, produto ou evento.", "Estimar meu projeto"],
+  it: ["Loghi, volantini e video per **Haiti e la sua diaspora**.", "Scopri i nostri lavori e ottieni una stima per il tuo marchio, prodotto o evento.", "Stima il mio progetto"],
+  de: ["Logos, Flyer und Videos für **Haiti und seine Diaspora**.", "Entdecke unsere Arbeiten und erhalte eine Kostenschätzung für deine Marke, dein Produkt oder deine Veranstaltung.", "Projektkosten schätzen"],
+  ar: ["شعارات ومنشورات وفيديوهات **لهايتي وأبنائها في المهجر**.", "اطّلع على أعمالنا واحصل على تقدير لتكلفة مشروع علامتك التجارية أو منتجك أو فعاليتك.", "قدّر تكلفة مشروعي"],
+} as const
+
+const CAPTIONS = {
+  fr: ["Une étiquette pour lancer une saveur de cocktail.", "Une affiche pour annoncer un séminaire professionnel.", "Une identité visuelle mise en situation sur une enseigne.", "Un visuel pour faire connaître des cours de langue."],
+  en: ["A label for a new cocktail flavour.", "A poster announcing a professional seminar.", "A visual identity applied to signage.", "A visual promoting language classes."],
+  es: ["Una etiqueta para un nuevo sabor de cóctel.", "Un cartel para anunciar un seminario profesional.", "Una identidad visual aplicada a un letrero.", "Una pieza para promocionar cursos de idiomas."],
+  ht: ["Yon etikèt pou yon nouvo gou koktèl.", "Yon afich pou anonse yon seminè pwofesyonèl.", "Yon idantite vizyèl sou yon ansèy.", "Yon vizyèl pou fè moun konnen kou lang yo."],
+  pt: ["Um rótulo para um novo sabor de coquetel.", "Um cartaz para divulgar um seminário profissional.", "Uma identidade visual aplicada à sinalização.", "Uma peça para divulgar aulas de idiomas."],
+  it: ["Un’etichetta per un nuovo gusto di cocktail.", "Una locandina per annunciare un seminario professionale.", "Un’identità visiva applicata a un’insegna.", "Una grafica per promuovere corsi di lingua."],
+  de: ["Ein Etikett für eine neue Cocktailsorte.", "Ein Plakat für ein Fachseminar.", "Ein visuelles Erscheinungsbild auf einem Firmenschild.", "Ein Motiv zur Bewerbung von Sprachkursen."],
+  ar: ["ملصق لنكهة كوكتيل جديدة.", "ملصق للإعلان عن ندوة مهنية.", "هوية بصرية مطبقة على لافتة.", "تصميم للترويج لدورات اللغة."],
+} as const
 
 // Animated count-up for the hero stat numbers. Eases from 0 to `end` on mount;
 // jumps straight to the value when the user prefers reduced motion.
@@ -31,24 +61,23 @@ function CountUp({ end, duration = 1300, reduced }: { end: number; duration?: nu
   return <>{n}</>
 }
 
-// The full pool of service visuals (same images as the "Nos services" section)
-// that rotate through the circular coverflow so the animating trio keeps varying.
-// Three are visible at a time, left, principal (center, largest), right, while
-// the rest wait hidden behind the stack ("celui du bas n'apparaît plus").
-const SHOWCASE_MS = 3000
+const SHOWCASE_MS = 5000
 
 function HeroShowcase({ isMobile, reduced }: { isMobile: boolean; reduced: boolean }) {
+  const { t, lang } = useSettings()
   const [principal, setPrincipal] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [interacting, setInteracting] = useState(false)
 
   useEffect(() => {
-    if (reduced) return
+    if (reduced || paused || interacting) return
     const timer = setInterval(() => setPrincipal((p) => (p + 1) % SHOWCASE.length), SHOWCASE_MS)
     return () => clearInterval(timer)
-  }, [reduced])
+  }, [reduced, paused, interacting])
 
   const cardW = isMobile ? 188 : 256
   const sideX = isMobile ? 110 : 152
-  const height = isMobile ? 320 : 500
+  const height = isMobile ? 280 : 410
 
   const total = SHOWCASE.length
 
@@ -89,25 +118,45 @@ function HeroShowcase({ isMobile, reduced }: { isMobile: boolean; reduced: boole
   }
 
   return (
-    <div style={{ position: "relative", height, width: "100%" }} aria-hidden="true">
+    <div className="min-w-0" onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)}>
+      <div style={{ position: "relative", height, width: "100%" }} aria-hidden="true">
       {/* Warm glow anchoring the stack */}
       <div style={{
         position: "absolute", top: "8%", left: "10%", width: "80%", height: "82%",
         background: "radial-gradient(circle at 50% 45%, rgba(var(--ds-accent-rgb),0.24), transparent 64%)",
         filter: "blur(12px)", pointerEvents: "none",
       }} />
-      {SHOWCASE.map((src, i) => {
+      {SHOWCASE.map(({ id, image }, i) => {
         const offset = (i - principal + total) % total
         const visible = offset <= 1 || offset === total - 1
         // Keep the outgoing left card until its transition finishes. Don't request
         // the rest of the visual pool until a card joins the visible stack.
-        const shouldRender = visible || (!reduced && principal > 0 && offset === total - 2)
+        const shouldRender = visible || (!reduced && offset === total - 2)
         return (
-          <figure key={i} style={figStyle(offset)}>
-            {shouldRender && <img src={src} alt="" fetchPriority={i === 0 ? "high" : "low"} decoding="async" style={{ width: "100%", height: "auto", display: "block" }} />}
+          <figure key={id} style={figStyle(offset)}>
+            {shouldRender && <img src={image} alt="" fetchPriority={i === 0 ? "high" : "low"} decoding="async" className="block aspect-[4/5] w-full bg-white object-contain" />}
           </figure>
         )
       })}
+      </div>
+      <div className="mx-auto grid min-h-20 max-w-sm gap-1 px-3 text-center">
+        <Link to={`/portfolio/${SHOWCASE[principal].id}`} onFocus={() => setPaused(true)} className="justify-self-center font-bold text-[var(--ds-text)] underline decoration-[var(--ds-accent)] underline-offset-4">
+          {SHOWCASE[principal].client}
+        </Link>
+        <p className="m-0 min-h-10 text-sm text-[var(--ds-text-sec)]">{CAPTIONS[lang][principal]}</p>
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-1" dir="ltr">
+        {SHOWCASE.map(({ id, client }, i) => (
+          <button key={id} type="button" aria-label={`${t.a11y.goToSlide} ${i + 1} · ${client}`} aria-current={i === principal ? "true" : undefined}
+            onFocus={() => setPaused(true)} onClick={() => { setPaused(true); setPrincipal(i) }} className="grid min-h-11 min-w-11 cursor-pointer place-items-center rounded-full">
+            <span className={`h-1 rounded-full ${i === principal ? "w-8 bg-[var(--ds-accent)]" : "w-4 bg-[var(--ds-border-strong)]"}`} />
+          </button>
+        ))}
+        {!reduced && <button type="button" aria-label={paused ? t.a11y.play : t.a11y.pause} onClick={() => setPaused(!paused)}
+          className="grid min-h-11 min-w-11 cursor-pointer place-items-center rounded-full text-[var(--ds-text-sec)]">
+          {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+        </button>}
+      </div>
     </div>
   )
 }
@@ -115,32 +164,8 @@ function HeroShowcase({ isMobile, reduced }: { isMobile: boolean; reduced: boole
 export default function Hero() {
   const isMobile = useIsMobile()
   const reduced = useReducedMotion()
-  const { t } = useSettings()
-  const slides = t.hero.slides
-  const [active, setActive] = useState(0)
-  const [animKey, setAnimKey] = useState(0)
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
-
-  function goTo(i: number) {
-    setActive(i)
-    setAnimKey((k) => k + 1)
-    if (timerRef.current) clearInterval(timerRef.current)
-    if (!reduced) timerRef.current = setInterval(advance, INTERVAL)
-  }
-
-  function advance() {
-    setActive((a) => (a + 1) % slides.length)
-    setAnimKey((k) => k + 1)
-  }
-
-  useEffect(() => {
-    if (reduced) return
-    timerRef.current = setInterval(advance, INTERVAL)
-    return () => { if (timerRef.current) clearInterval(timerRef.current) }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduced, slides.length])
-
-  const s = slides[active]
+  const { t, lang } = useSettings()
+  const [title, subtitle, estimateLabel] = COPY[lang]
   const anim = (cls: string) => (reduced ? undefined : cls)
 
   return (
@@ -155,12 +180,10 @@ export default function Hero() {
       }}
     >
       <style>{`
-        @keyframes pf-progress { from { transform: scaleX(0) } to { transform: scaleX(1) } }
         @keyframes hero-fade-up {
           from { opacity: 0; transform: translateY(24px); }
           to   { opacity: 1; transform: translateY(0); }
         }
-        @keyframes hero-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
         @keyframes glow-pulse { 0%,100% { opacity: 0.55 } 50% { opacity: 0.85 } }
         .hero-slide-in { animation: hero-fade-up 0.35s cubic-bezier(0.22,1,0.36,1) both; }
         .hero-slide-in-delay { animation: hero-fade-up 0.35s cubic-bezier(0.22,1,0.36,1) 0.06s both; }
@@ -233,19 +256,18 @@ export default function Hero() {
           zIndex: 1,
         }}
       >
-        {/* ── Left: slide content */}
+        {/* The promise stays visible while the projects move. */}
         <div>
           {/* Tag */}
-          <div key={`tag-${animKey}`} className={anim("hero-slide-in")} style={{ marginBottom: isMobile ? 22 : 30 }}>
+          <div className={anim("hero-slide-in")} style={{ marginBottom: isMobile ? 22 : 30 }}>
             <span className="hero-tag">
               <Sparkles size={12} aria-hidden="true" />
-              {s.tag}
+              {t.hero.slides[0].tag}
             </span>
           </div>
 
           {/* Title */}
           <h1
-            key={`title-${animKey}`}
             className={`hero-title ${anim("hero-slide-in-delay") ?? ""}`.trim()}
             style={{
               maxWidth: 780,
@@ -254,12 +276,11 @@ export default function Hero() {
               fontSize: isMobile ? "clamp(2rem, 8vw, 3rem)" : "clamp(2.2rem, 5vw, 4rem)",
             }}
           >
-            {renderRich(s.title)}
+            {renderRich(title)}
           </h1>
 
           {/* Subtitle */}
           <p
-            key={`sub-${animKey}`}
             className={anim("hero-slide-in-delay2")}
             style={{
               fontFamily: "var(--font-outfit)",
@@ -271,44 +292,29 @@ export default function Hero() {
               marginBottom: isMobile ? 30 : 40,
             }}
           >
-            {s.sub}
+            {subtitle}
           </p>
-
-          {/* Mobile showcase, circular coverflow of the service visuals */}
-          {isMobile && (
-            <div style={{ marginBottom: 36 }}>
-              <HeroShowcase isMobile reduced={reduced} />
-              <div style={{ display: "flex", justifyContent: "center", marginTop: 8 }}>
-                <div className="glass-dark" style={{ color: "#fff", borderRadius: "var(--r-md)", padding: "10px 18px", display: "flex", alignItems: "center", gap: 10 }}>
-                  <span style={{ fontFamily: "var(--font-outfit)", fontSize: 26, fontWeight: 900, color: "var(--ds-accent)", lineHeight: 1 }}>80+</span>
-                  <span style={{ fontFamily: "var(--font-outfit)", fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.7)", lineHeight: 1.3 }}>{t.hero.statVisuals}</span>
-                </div>
-              </div>
-            </div>
-          )}
 
           {/* Actions */}
           <div
-            key={`cta-${animKey}`}
             className={anim("hero-slide-in-delay2")}
             style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: isMobile ? 40 : 52 }}
           >
-            <Link
-              to="/devis"
+            <a
+              href="#briefs"
               className="hero-btn-primary"
               onClick={() => track("quote_cta_click", { source: "hero" })}
               style={isMobile ? { flex: "1 1 100%", justifyContent: "center" } : undefined}
             >
-              {t.hero.ctaQuote} <ArrowRight size={17} />
-            </Link>
-            <a href="#pricing" className="hero-btn-ghost" style={isMobile ? { flex: "1 1 100%", justifyContent: "center" } : undefined}>
-              {t.hero.ctaPricing}
+              {estimateLabel} <ArrowRight size={17} aria-hidden="true" />
+            </a>
+            <a href="#portfolio" className="hero-btn-ghost" style={isMobile ? { flex: "1 1 100%", justifyContent: "center" } : undefined}>
+              {t.hero.ctaPortfolio}
             </a>
           </div>
 
           {/* Stats */}
           <div
-            key={`stats-${animKey}`}
             className={anim("hero-slide-in-delay3")}
             style={{
               borderTop: "1px solid var(--ds-border)",
@@ -336,76 +342,9 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Slide indicators */}
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: isMobile ? 32 : 44 }}>
-            {slides.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => goTo(i)}
-                aria-label={`Slide ${i + 1}`}
-                style={{
-                  position: "relative",
-                  height: 3,
-                  width: i === active ? (isMobile ? 44 : 56) : 16,
-                  borderRadius: "var(--r-full)",
-                  border: "none",
-                  background: i === active ? "var(--ds-border-strong)" : "var(--ds-border)",
-                  padding: 0,
-                  cursor: "pointer",
-                  overflow: "hidden",
-                  transition: "width 0.35s cubic-bezier(0.4,0,0.2,1)",
-                  flexShrink: 0,
-                }}
-              >
-                {i === active && !reduced && (
-                  <span
-                    key={animKey}
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      background: "var(--ds-accent)",
-                      borderRadius: "var(--r-full)",
-                      transformOrigin: "left center",
-                      animation: `pf-progress ${INTERVAL}ms linear forwards`,
-                    }}
-                  />
-                )}
-                {i === active && reduced && (
-                  <span style={{ position: "absolute", inset: 0, background: "var(--ds-accent)", borderRadius: "var(--r-full)" }} />
-                )}
-              </button>
-            ))}
-            <span style={{ fontFamily: "var(--font-outfit)", fontSize: 12, fontWeight: 600, color: "var(--ds-text-faint)", marginLeft: 6 }}>
-              {active + 1} / {slides.length}
-            </span>
-          </div>
         </div>
 
-        {/* ── Right: circular coverflow of the service visuals */}
-        {!isMobile && (
-          <div style={{ position: "relative", height: 530 }}>
-            <HeroShowcase isMobile={false} reduced={reduced} />
-
-            {/* Floating badge */}
-            <div className="glass-dark" style={{
-              position: "absolute", bottom: 8, left: 20, zIndex: 6,
-              color: "#fff", borderRadius: "var(--r-lg)", padding: "14px 20px",
-              display: "flex", alignItems: "center", gap: 14,
-            }}>
-              <div style={{ width: 44, height: 44, borderRadius: "var(--r-md)", background: "var(--ds-accent-a18)", border: "1px solid var(--ds-accent-a30)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                <span style={{ fontFamily: "var(--font-outfit)", fontSize: 22, fontWeight: 900, color: "var(--ds-accent)", lineHeight: 1 }}>80</span>
-              </div>
-              <div>
-                <div style={{ fontFamily: "var(--font-outfit)", fontSize: 13.5, fontWeight: 700, color: "#fff", lineHeight: 1.2 }}>
-                  {t.hero.statVisuals}
-                </div>
-                <div style={{ fontFamily: "var(--font-outfit)", fontSize: 11, fontWeight: 500, color: "rgba(255,255,255,0.45)", marginTop: 3 }}>
-                  visuels livrés
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+        <HeroShowcase isMobile={isMobile} reduced={reduced} />
       </div>
     </section>
   )

@@ -16,10 +16,12 @@ const OPENING: Question[] = [
     example: "Standard convient à la plupart des projets ; Essentiel si le budget est serré ; Premium pour plus de retouches.",
   },
   {
-    id: "contact", type: "contact", required: true,
-    title: "Comment pouvons-nous vous joindre ?",
-    why: "Pour vous envoyer votre brief et vous répondre rapidement.",
-    example: "Un numéro WhatsApp nous permet de valider un détail en quelques minutes.",
+    id: "deadline", type: "single", required: true,
+    title: "Pour quand en avez-vous besoin ?",
+    why: "Le délai décide de la priorité de votre projet dans notre planning.",
+    example: "Un événement dans 10 jours demande un traitement prioritaire.",
+    help: "Si c'est urgent, choisissez aussi l'option Express à l'étape des options : elle réduit le délai de moitié.",
+    choices: opts([["urgent", "Urgent (moins d'une semaine)"], ["twoWeeks", "Dans 2 semaines"], ["month", "Dans le mois"], ["flexible", "Flexible"]]),
   },
   {
     id: "projectName", type: "text", required: true, placeholder: "Nom de votre entreprise ou projet",
@@ -109,18 +111,16 @@ const CLOSING: Question[] = [
     help: "Formats acceptés : images, PDF, documents, archives ZIP et fichiers de design. 20 Mo par fichier, 10 fichiers maximum. Pour des fichiers plus lourds, utilisez un lien (Drive, WeTransfer) dans la question des références.",
   },
   {
-    id: "deadline", type: "single", required: true,
-    title: "Pour quand en avez-vous besoin ?",
-    why: "Le délai décide de la priorité de votre projet dans notre planning.",
-    example: "Un événement dans 10 jours demande un traitement prioritaire.",
-    help: "Si c'est urgent, choisissez aussi l'option Express à l'étape des options : elle réduit le délai de moitié.",
-    choices: opts([["urgent", "Urgent (moins d'une semaine)"], ["twoWeeks", "Dans 2 semaines"], ["month", "Dans le mois"], ["flexible", "Flexible"]]),
-  },
-  {
     id: "extra", type: "textarea", placeholder: "Une précision, une contrainte, une idée…",
     title: "Autre chose à nous dire ?",
     why: "Tout ce qui n'entrait pas dans les questions précédentes.",
     example: "« Le logo doit rester lisible sur un fond sombre ».",
+  },
+  {
+    id: "contact", type: "contact", required: true,
+    title: "Comment pouvons-nous vous joindre ?",
+    why: "Pour vous envoyer votre brief et vous répondre rapidement.",
+    example: "Un numéro WhatsApp nous permet de valider un détail en quelques minutes.",
   },
   { id: "recap", type: "recap", title: "Vérifiez votre demande" },
 ]

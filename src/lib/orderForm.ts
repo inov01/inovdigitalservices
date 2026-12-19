@@ -65,6 +65,7 @@ export const isHttps = (v: string) => { try { return new URL(v).protocol === "ht
 export function validate(q: Question, answers: Answers): string {
   const value = answers[q.id]
   const list = asList(value)
+  if (q.type === "tier") return "" // The estimate already uses the displayed default formula.
   if (q.type === "contact") {
     if (!String(answers["contact.name"] ?? "").trim()) return "Indiquez votre nom."
     if (!EMAIL.test(String(answers["contact.email"] ?? "").trim())) return "Indiquez une adresse e-mail valide."
