@@ -111,7 +111,7 @@ function HeroShowcase({ isMobile, reduced }: { isMobile: boolean; reduced: boole
         : "transform 0.95s cubic-bezier(0.22,1,0.36,1), opacity 0.95s ease, filter 0.95s ease",
       borderRadius: "var(--r-xl)",
       overflow: "hidden",
-      background: "#fff",
+      background: "var(--ds-bg-sec)",
       boxShadow: "0 30px 68px rgba(0,0,0,0.34), 0 0 0 1px rgba(0,0,0,0.06)",
       willChange: "transform, opacity",
     }
@@ -134,7 +134,21 @@ function HeroShowcase({ isMobile, reduced }: { isMobile: boolean; reduced: boole
         const shouldRender = visible || (!reduced && offset === total - 2)
         return (
           <figure key={id} style={figStyle(offset)}>
-            {shouldRender && <img src={image} alt="" fetchPriority={i === 0 ? "high" : "low"} decoding="async" className="block aspect-[4/5] w-full bg-white object-contain" />}
+            {shouldRender && (
+              <div className="relative isolate aspect-[4/5] w-full overflow-hidden">
+                <span
+                  className="pointer-events-none absolute inset-0 scale-125 bg-cover bg-center blur-xl brightness-65 saturate-125"
+                  style={{ backgroundImage: `url("${image}")` }}
+                />
+                <img
+                  src={image}
+                  alt=""
+                  fetchPriority={i === 0 ? "high" : "low"}
+                  decoding="async"
+                  className="relative block h-full w-full object-contain"
+                />
+              </div>
+            )}
           </figure>
         )
       })}
