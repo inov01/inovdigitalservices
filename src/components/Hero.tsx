@@ -10,16 +10,16 @@ import { renderRich } from "../i18n/renderRich"
 import rosie from "../imports/Rosie_Cocktail.webp"
 import missMister from "../imports/1-1_jpg.webp"
 import sdi from "../imports/4-1.webp"
-import candle from "../imports/2-3.webp"
+import oxeBeerWings from "../imports/2-2_jpg.webp"
 import tchyca from "../imports/5-4.webp"
 import parrots from "../imports/2_jpg.webp"
 
-// Chosen for visual impact and variety: product, event, identity, workshop, packaging, education.
+// Chosen for visual impact and variety: product, event, identity, food, packaging, education.
 const SHOWCASE = [
   { id: "rosie", client: "Rosie Cocktail", image: rosie },
   { id: "miss-mister-renaissance", client: "Miss & Mister Renaissance", image: missMister },
   { id: "sdi", client: "SDI", image: sdi },
-  { id: "ralines-cosmetics", client: "Raline's Cosmetics", image: candle },
+  { id: "oxe-food", client: "OXÉ Food", image: oxeBeerWings },
   { id: "tchyca", client: "TCHYCA", image: tchyca },
   { id: "parrots", client: "Parrots", image: parrots },
 ] as const
@@ -36,14 +36,14 @@ const COPY = {
 } as const
 
 const CAPTIONS = {
-  fr: ["Un visuel produit qui met une boisson en scène.", "Une affiche d’événement élégante pour un concours.", "Une identité visuelle mise en situation sur une enseigne.", "Un flyer d’atelier qui donne envie de s’inscrire.", "Une étiquette gourmande pour un produit artisanal.", "Un visuel pour faire connaître des cours de langue."],
-  en: ["A product visual that stages a drink.", "An elegant event poster for a pageant.", "A visual identity applied to signage.", "A workshop flyer that makes people want to sign up.", "An appetising label for a handmade product.", "A visual promoting language classes."],
-  es: ["Un visual de producto que pone en escena una bebida.", "Un cartel de evento elegante para un concurso.", "Una identidad visual aplicada a un letrero.", "Un flyer de taller que invita a inscribirse.", "Una etiqueta apetecible para un producto artesanal.", "Una pieza para promocionar cursos de idiomas."],
-  ht: ["Yon vizyèl pwodwi ki mete yon bwason an valè.", "Yon afich evènman elegan pou yon konkou.", "Yon idantite vizyèl sou yon ansèy.", "Yon flyer atelye ki bay moun anvi enskri.", "Yon etikèt ki fè bouch dlo pou yon pwodwi atizanal.", "Yon vizyèl pou fè moun konnen kou lang yo."],
-  pt: ["Um visual de produto que valoriza uma bebida.", "Um cartaz de evento elegante para um concurso.", "Uma identidade visual aplicada à sinalização.", "Um flyer de oficina que dá vontade de se inscrever.", "Um rótulo apetitoso para um produto artesanal.", "Uma peça para divulgar aulas de idiomas."],
-  it: ["Un visual di prodotto che valorizza una bevanda.", "Una locandina elegante per un concorso.", "Un’identità visiva applicata a un’insegna.", "Un flyer per laboratori che invita a iscriversi.", "Un’etichetta golosa per un prodotto artigianale.", "Una grafica per promuovere corsi di lingua."],
-  de: ["Ein Produktvisual, das ein Getränk in Szene setzt.", "Ein elegantes Veranstaltungsplakat für einen Wettbewerb.", "Ein visuelles Erscheinungsbild auf einem Firmenschild.", "Ein Workshop-Flyer, der zur Anmeldung motiviert.", "Ein appetitliches Etikett für ein handgemachtes Produkt.", "Ein Motiv zur Bewerbung von Sprachkursen."],
-  ar: ["تصميم منتج يُبرز مشروباً.", "ملصق فعالية أنيق لمسابقة.", "هوية بصرية مطبقة على لافتة.", "فلاير لورشة عمل يشجع على التسجيل.", "ملصق شهي لمنتج حرفي.", "تصميم للترويج لدورات اللغة."],
+  fr: ["Un visuel produit qui met une boisson en scène.", "Une affiche d’événement élégante pour un concours.", "Une identité visuelle mise en situation sur une enseigne.", "Un flyer gourmand pour le « Spécial Bière & Wings ».", "Une étiquette gourmande pour un produit artisanal.", "Un visuel pour faire connaître des cours de langue."],
+  en: ["A product visual that stages a drink.", "An elegant event poster for a pageant.", "A visual identity applied to signage.", "A mouthwatering flyer for a beer and wings special.", "An appetising label for a handmade product.", "A visual promoting language classes."],
+  es: ["Un visual de producto que pone en escena una bebida.", "Un cartel de evento elegante para un concurso.", "Una identidad visual aplicada a un letrero.", "Un folleto apetecible para una promoción de cerveza y alitas.", "Una etiqueta apetecible para un producto artesanal.", "Una pieza para promocionar cursos de idiomas."],
+  ht: ["Yon vizyèl pwodwi ki mete yon bwason an valè.", "Yon afich evènman elegan pou yon konkou.", "Yon idantite vizyèl sou yon ansèy.", "Yon afich ki fè bouch dlo pou yon pwomosyon byè ak zèl poul.", "Yon etikèt ki fè bouch dlo pou yon pwodwi atizanal.", "Yon vizyèl pou fè moun konnen kou lang yo."],
+  pt: ["Um visual de produto que valoriza uma bebida.", "Um cartaz de evento elegante para um concurso.", "Uma identidade visual aplicada à sinalização.", "Um flyer apetitoso para uma promoção de cerveja e asas de frango.", "Um rótulo apetitoso para um produto artesanal.", "Uma peça para divulgar aulas de idiomas."],
+  it: ["Un visual di prodotto che valorizza una bevanda.", "Una locandina elegante per un concorso.", "Un’identità visiva applicata a un’insegna.", "Un volantino invitante per una promozione di birra e alette di pollo.", "Un’etichetta golosa per un prodotto artigianale.", "Una grafica per promuovere corsi di lingua."],
+  de: ["Ein Produktvisual, das ein Getränk in Szene setzt.", "Ein elegantes Veranstaltungsplakat für einen Wettbewerb.", "Ein visuelles Erscheinungsbild auf einem Firmenschild.", "Ein appetitlicher Flyer für ein Bier-und-Chicken-Wings-Angebot.", "Ein appetitliches Etikett für ein handgemachtes Produkt.", "Ein Motiv zur Bewerbung von Sprachkursen."],
+  ar: ["تصميم منتج يُبرز مشروباً.", "ملصق فعالية أنيق لمسابقة.", "هوية بصرية مطبقة على لافتة.", "منشور ترويجي شهي لعرض البيرة وأجنحة الدجاج.", "ملصق شهي لمنتج حرفي.", "تصميم للترويج لدورات اللغة."],
 } as const
 
 // Animated count-up for the hero stat numbers. Eases from 0 to `end` on mount;
