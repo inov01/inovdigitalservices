@@ -1,19 +1,5 @@
-import { useState, type ReactNode } from "react"
+import type { ReactNode } from "react"
 import type { PricingService } from "../data/services"
-import socialPost from "../imports/7.webp"
-import businessCard from "../imports/carte_de_visite_face_jpg.webp"
-import eventPoster from "../imports/1-1_jpg.webp"
-import productMockup from "../imports/12-2.webp"
-import menu from "../imports/2_1_-1.webp"
-import stationery from "../imports/5-1_jpg.webp"
-import signage from "../imports/4-1.webp"
-
-const PORTFOLIO: Partial<Record<number, string>> = {
-  10: socialPost, 15: businessCard, 18: eventPoster, 25: productMockup,
-  26: menu, 35: stationery, 38: signage,
-}
-// These four services already have an example image in the pricing catalogue.
-const CATALOGUE_IMAGES = new Set([2, 6, 7, 9])
 
 function Sheet({ x = 66, y = 19, w = 58, h = 80, paper = "#f4e6d0", children }: {
   x?: number; y?: number; w?: number; h?: number; paper?: string; children: ReactNode
@@ -57,6 +43,7 @@ const MAQUETTES: Partial<Record<number, ReturnType<typeof maquette>>> = {
       <path d="M11 39h21v3H11Zm0 6h12v2H11Z" fill="#432b36" />
     </Sheet>
   </>),
+  2: maquette("#efe6d8", <><circle cx="96" cy="60" r="38" fill="#294d4c" /><g transform="translate(76 39) scale(1.5)" color="#ffd8a4">{BRAND_MARK}</g></>),
   3: maquette("#302942", <>
     <path d="M24 49h45m-32 9h27m58 14h46m-37 9h20" stroke="#a994bd" strokeWidth="3" strokeLinecap="round" />
     <circle cx="96" cy="60" r="32" fill="none" stroke="#e68c62" strokeWidth="2" strokeDasharray="5 5" />
@@ -76,6 +63,10 @@ const MAQUETTES: Partial<Record<number, ReturnType<typeof maquette>>> = {
     <path d="M34 72c0-18 25-28 54-31 37-4 70 5 70 23s-33 34-72 35" fill="none" stroke="#ffd08a" strokeWidth="2" />
     <circle cx="149" cy="78" r="6" fill="#ffd08a" />
   </>),
+  6: maquette("#49665b", <><path d="M54 47q0-8 10-8h43q10 0 10 8v47H54Z" fill="#c4804e" /><rect x="57" y="30" width="57" height="11" rx="3" fill="#f0d59c" /><path d="M54 54h63v28H54Z" fill="#f8e5bf" /><circle cx="86" cy="67" r="10" fill="#bb6349" /><path d="m125 44 23 8v44l-23-8Z" fill="#d9aa65" /></>),
+  7: maquette("#714757", <><path d="M33 35h126v51H33Z" fill="#f5dec2" /><circle cx="69" cy="60" r="16" fill="#da896c" /><path d="M97 46h44m-44 9h32m-32 9h37m-30 8v7m4-7v7m5-7v7m4-7v7m5-7v7m4-7v7m3-7v7" stroke="#714757" strokeWidth="2" /></>),
+  9: maquette("#544468", <Sheet x={61} y={16} w={70} h={86} paper="#f3d5aa"><circle cx="46" cy="29" r="17" fill="#dc765c" /><path d="M0 53 70 23v40L0 82Z" fill="#6f5590" /><path d="M12 63h45m-45 8h29m-29 8h19" stroke="#fee8bf" strokeWidth="3" /></Sheet>),
+  10: maquette("#554067", <><Sheet x={71} y={25} w={67} h={67} paper="#dd8caa"><circle cx="36" cy="30" r="18" fill="#77569b" /><path d="M13 54h41" stroke="#3c2f5a" strokeWidth="4" /></Sheet><Sheet x={47} y={40} w={33} h={58} paper="#f0d9ee"><circle cx="16" cy="24" r="10" fill="#aa6faf" /><path d="M8 44h18" stroke="#77569b" strokeWidth="3" /></Sheet></>),
   12: maquette("#5c4842", <>
     <Sheet x={46} y={33} w={87} h={43} paper="#e8bc88">
       <path d="M0 36 47 9h40v34H0Z" fill="#784938" />
@@ -100,6 +91,7 @@ const MAQUETTES: Partial<Record<number, ReturnType<typeof maquette>>> = {
       <circle cx="19" cy="30" r="10" fill="#d7a6bc" />
     </Sheet>
   </>),
+  15: maquette("#b88f75", <><g transform="rotate(-12 90 53)"><Sheet x={38} y={24} w={92} h={49} paper="#5c4350"><g transform="translate(15 11)" color="#ffd4a9">{BRAND_MARK}</g></Sheet></g><Sheet x={62} y={58} w={90} h={43}><g transform="translate(15 12)">{rules(52, "#8d604d")}</g></Sheet></>),
   16: maquette("#586d68", <Screen>
     <path d="M9 8h106v34H9Z" fill="#315f58" /><path d="M18 17h34m-34 7h24" stroke="#f0e0bf" strokeWidth="3" />
     <circle cx="91" cy="25" r="13" fill="#afcc9e" /><path d="M10 51h30m8 0h30m8 0h28" stroke="#719c8c" strokeWidth="5" />
@@ -108,6 +100,7 @@ const MAQUETTES: Partial<Record<number, ReturnType<typeof maquette>>> = {
     <path d="M8 7h24v47H8Z" fill="#6575a2" /><path d="M41 8h33v17H41Zm39 0h34v17H80Zm-39 23h73v23H41Z" fill="#c0cbe2" />
     <path d="m47 47 16-9 15 5 14-8 16 3" fill="none" stroke="#5c70a1" strokeWidth="2" />
   </Screen>),
+  18: maquette("#30264b", <><Sheet x={57} y={14} w={74} h={90} paper="#743e76"><path d="M0 0h74L0 59Z" fill="#cd656f" /><circle cx="50" cy="31" r="16" fill="#efae73" /><path d="M12 56h48m-48 10h36m-36 11h23" stroke="#ffe4ba" strokeWidth="4" /></Sheet><path d="m107 80 52-12 5 21-52 12Z" fill="#f1cb8d" /><path d="m142 74 4 19" stroke="#743e76" strokeWidth="2" strokeDasharray="2 2" /></>),
   19: maquette("#75604c", <>
     <path d="m69 23 14-5q13 13 26 0l14 5 23 20-16 16-12-10v50H74V49L62 59 46 43Z" fill="#e7d0aa" />
     <g transform="translate(83 49)" color="#775144">{MARK}</g>
@@ -146,6 +139,8 @@ const MAQUETTES: Partial<Record<number, ReturnType<typeof maquette>>> = {
     <circle cx="26" cy="24" r="10" fill="#6c568e" stroke="#f0e5f3" strokeWidth="2" />
     <path d="M15 39h28v16H15Zm33 0h28v16H48Zm33 0h28v16H81Z" fill="#8a79aa" />
   </Screen>),
+  25: maquette("#7c6656", <><ellipse cx="96" cy="99" rx="57" ry="9" fill="#534438" /><path d="M54 66h84v31H54Z" fill="#c4a47d" /><ellipse cx="96" cy="66" rx="42" ry="10" fill="#eed1a4" /><rect x="79" y="32" width="33" height="38" rx="7" fill="#596f60" /><path d="M85 23h21v11H85Z" fill="#384f46" /><path d="M79 45h33v15H79Z" fill="#e8d4a9" /></>),
+  26: maquette("#654539", <><path d="M34 26q32-8 62 1 30-9 62-1v68q-32-7-62 1-30-8-62-1Z" fill="#f4ddad" /><path d="M96 27v67M47 40h36m-36 13h36m-36 13h36m-36 13h36m26-39h36m-36 13h36m-36 13h36m-36 13h36" stroke="#95684f" strokeWidth="2" /></>),
   27: maquette("#4d656b", <Sheet x={66} y={17} w={60} h={86} paper="#e9eeea">
     <path d="M0 0h60v20H0Z" fill="#8eb0b3" />
     <circle cx="13" cy="11" r="6" fill="#49676c" /><path d="M23 9h24m-24 5h16" stroke="#3b585d" strokeWidth="2" />
@@ -197,6 +192,7 @@ const MAQUETTES: Partial<Record<number, ReturnType<typeof maquette>>> = {
     <g transform="translate(47 69)">{rules(36, "#668579")}</g>
     <g transform="translate(106 60)">{rules(35, "#668579")}</g>
   </>),
+  35: maquette("#8b7767", <><Sheet x={50} y={15} w={66} h={83}><g transform="translate(10 10) scale(.65)" color="#805449">{BRAND_MARK}</g><g transform="translate(10 42)">{rules(43, "#ab8870")}</g></Sheet><path d="M96 67h51v33H96Z" fill="#b27767" /><path d="m96 67 25 19 26-19" fill="none" stroke="#edd3bb" strokeWidth="2" /></>),
   36: maquette("#3c405c", <Sheet x={62} y={16} w={67} h={88} paper="#bcb6d8">
     <path d="M0 0h7v88H0Z" fill="#756b9d" /><circle cx="44" cy="46" r="13" fill="#f1cb99" />
     <path d="M7 71 26 49l9 12 13-13 19 20v20H7Z" fill="#6c6192" />
@@ -207,6 +203,7 @@ const MAQUETTES: Partial<Record<number, ReturnType<typeof maquette>>> = {
     <path d="M27 18h52m-43 9h34m-41 10h49m-58 13h25m22 0h17" stroke="#87634d" strokeWidth="2" />
     <circle cx="53" cy="47" r="7" fill="#bd955c" />
   </Sheet>),
+  38: maquette("#555c69", <><path d="M33 39h126v67H33Z" fill="#bea58c" /><path d="M27 32h138v29H27Z" fill="#314742" /><g transform="translate(52 38) scale(.61)" color="#f2d2a4">{BRAND_MARK}</g><path d="M78 44h57v5H78Z" fill="#f2d2a4" /><path d="M45 68h38v29H45Zm47 0h25v38H92Zm34 0h21v29h-21Z" fill="#678289" /></>),
   39: maquette("#cc9a6f", <>
     <path d="m62 34 26 12 16-3 27-9-5 39c-5 14-17 24-30 29-13-5-25-15-30-29Z" fill="#854833" />
     <path d="m73 55 18 12 5 17 5-17 18-12-6 20-17 13-17-13Z" fill="#f1d0a1" />
@@ -222,7 +219,7 @@ const MAQUETTES: Partial<Record<number, ReturnType<typeof maquette>>> = {
 }
 
 export function hasDedicatedPricingVisual(id: number) {
-  return CATALOGUE_IMAGES.has(id) || Boolean(PORTFOLIO[id] || MAQUETTES[id])
+  return Boolean(MAQUETTES[id])
 }
 
 function PricingMaquette({ service }: { service: PricingService }) {
@@ -233,21 +230,15 @@ function PricingMaquette({ service }: { service: PricingService }) {
   </svg>
 }
 
-export default function PricingVisual({ service, exampleLabel, maquetteLabel, enlarged = false }: {
-  service: PricingService; exampleLabel: string; maquetteLabel: string; enlarged?: boolean
+export default function PricingVisual({ service, maquetteLabel }: {
+  service: PricingService; maquetteLabel: string
 }) {
-  const [failedSrc, setFailedSrc] = useState<string>()
-  const src = enlarged ? service.exampleImg : PORTFOLIO[service.id] ?? service.exampleImg
-  const showImage = Boolean(src && src !== failedSrc)
   return (
-    <figure className={`m-0 min-w-0 ${enlarged ? "w-full max-w-70" : "w-20 min-[769px]:w-28"}`}>
-      <div className={`grid overflow-hidden rounded-[var(--r-md)] border border-[var(--ds-border)] bg-[var(--ds-bg-card)] ${enlarged && showImage ? "" : "aspect-[8/5] place-items-center"}`}>
-        {showImage ? <img src={src} alt="" loading="lazy" decoding="async" onError={() => setFailedSrc(src)} className={`block w-full object-contain ${enlarged ? "h-auto" : "h-full min-h-0"}`} />
-          : <PricingMaquette service={service} />}
+    <figure className="m-0 w-20 min-w-0 min-[769px]:w-28">
+      <div className="grid aspect-[8/5] place-items-center overflow-hidden rounded-[var(--r-md)] border border-[var(--ds-border)]">
+        <PricingMaquette service={service} />
       </div>
-      {!enlarged && <figcaption className="mt-1 text-center text-xs leading-tight [overflow-wrap:anywhere] text-[var(--ds-text-sec)]">
-        {showImage ? exampleLabel : maquetteLabel}
-      </figcaption>}
+      <figcaption className="mt-1 text-center text-xs leading-tight [overflow-wrap:anywhere] text-[var(--ds-text-sec)]">{maquetteLabel}</figcaption>
     </figure>
   )
 }

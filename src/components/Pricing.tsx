@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react"
 import { createPortal } from "react-dom"
-import { ShoppingCart, FileText, X, Mail, Download, CheckCircle, ChevronDown, Clock, RefreshCw, Package, PlayCircle, Eye, Coins, Check, ShieldCheck, Share2, SlidersHorizontal, Info } from "lucide-react"
+import { Link } from "react-router"
+import { ShoppingCart, FileText, X, Mail, Download, CheckCircle, ChevronDown, Clock, RefreshCw, Package, PlayCircle, Images, Coins, Check, ShieldCheck, Share2, SlidersHorizontal, Info } from "lucide-react"
 import { SiWhatsapp } from "./SocialIcons"
 import { smoothScrollToId } from "../lib/smoothScroll"
 import { pricingServices, tierValues, TIER_KEYS, type PricingService, type TierKey } from "../data/services"
@@ -15,17 +16,18 @@ import { watchPortfolioServices } from "../lib/portfolioQuote"
 import { buildProformaSheet, escHtml } from "../lib/proformaSheet"
 import ServiceConfigurator from "./ServiceConfigurator"
 import PricingVisual from "./PricingVisual"
+import { hasGalleryWorks } from "../data/pricingGallery"
 import logo from "../imports/logo.webp"
 
 const VISUAL_LABELS: Record<Lang, [string, string]> = {
-  fr: ["Exemple", "Maquette"],
-  en: ["Example", "Mockup"],
-  es: ["Ejemplo", "Maqueta"],
-  ht: ["Egzanp", "Modèl"],
-  pt: ["Exemplo", "Maquete"],
-  it: ["Esempio", "Mockup"],
-  de: ["Beispiel", "Entwurf"],
-  ar: ["مثال", "نموذج"],
+  fr: ["Voir les réalisations", "Illustration"],
+  en: ["View projects", "Illustration"],
+  es: ["Ver proyectos", "Ilustración"],
+  ht: ["Gade pwojè yo", "Ilistrasyon"],
+  pt: ["Ver projetos", "Ilustração"],
+  it: ["Vedi i progetti", "Illustrazione"],
+  de: ["Projekte ansehen", "Illustration"],
+  ar: ["عرض الأعمال", "رسم توضيحي"],
 }
 
 // Tier labels live here (local, like CookieConsent) so the same service can be
@@ -1324,15 +1326,15 @@ function ServiceRow({ s, name, desc, idx, updateQty, fmt, tier, onTier, tl, onCo
   const videoId = s.projectUrl ? youTubeId(s.projectUrl) : null
   const isShort = !!s.projectUrl && s.projectUrl.includes("/shorts/")
   const [playing, setPlaying] = useState(false)
-  const [showImg, setShowImg] = useState(false)
-  const [exampleLabel, maquetteLabel] = VISUAL_LABELS[lang]
+  const showGallery = hasGalleryWorks(s.id)
+  const [galleryLabel, maquetteLabel] = VISUAL_LABELS[lang]
   return (
     <div
       className={`tarifs-row ${s.qty > 0 ? "selected" : ""}`}
       style={{ marginBottom: 6 }}
     >
       <div className="flex min-w-0 flex-col items-center gap-3 self-start">
-        <PricingVisual service={s} exampleLabel={exampleLabel} maquetteLabel={maquetteLabel} />
+        <PricingVisual service={s} maquetteLabel={maquetteLabel} />
         {!s.quoteOnly && (
           <div className="qty-stepper" onClick={(e) => e.stopPropagation()}>
             <button className="qty-btn" aria-label={`− ${name}`} onClick={(e) => updateQty(idx, -1, e)}>−</button>
@@ -1359,7 +1361,7 @@ function ServiceRow({ s, name, desc, idx, updateQty, fmt, tier, onTier, tl, onCo
         <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 13, color: "var(--ds-text-muted)", marginTop: 2 }}>{desc}</div>
 
         {/* Video example, plays inline for YouTube links, external link otherwise */}
-        {s.projectUrl && videoId && (
+        {!showGallery && s.projectUrl && videoId && (
           <div onClick={(e) => e.stopPropagation()}>
             {!playing ? (
               <button
@@ -1410,7 +1412,7 @@ function ServiceRow({ s, name, desc, idx, updateQty, fmt, tier, onTier, tl, onCo
             )}
           </div>
         )}
-        {s.projectUrl && !videoId && (
+        {!showGallery && s.projectUrl && !videoId && (
           <a
             href={s.projectUrl}
             target="_blank"
@@ -1428,30 +1430,11 @@ function ServiceRow({ s, name, desc, idx, updateQty, fmt, tier, onTier, tl, onCo
           </a>
         )}
 
-        {/* Image example, collapsible preview so clients can see what they're buying */}
-        {s.exampleImg && (
-          <div onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              onClick={() => setShowImg(v => !v)}
-              aria-expanded={showImg}
-              style={{
-                display: "inline-flex", alignItems: "center", gap: 5, marginTop: 8,
-                fontFamily: "'Outfit', sans-serif", fontSize: 12.5, fontWeight: 700,
-                color: "var(--ds-accent-text)", background: "none", border: "none", padding: 0, cursor: "pointer",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.textDecoration = "underline")}
-              onMouseLeave={(e) => (e.currentTarget.style.textDecoration = "none")}
-            >
-              <Eye size={15} aria-hidden="true" /> {showImg ? t.services.hideExample : t.services.seeExample}
-              <ChevronDown size={14} aria-hidden="true" style={{ transform: showImg ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.25s" }} />
-            </button>
-            <div style={{ display: "grid", gridTemplateRows: showImg ? "1fr" : "0fr", transition: "grid-template-rows 0.35s ease" }}>
-              <div style={{ overflow: "hidden" }}>
-                {showImg && <div className="mt-2.5"><PricingVisual service={s} exampleLabel={exampleLabel} maquetteLabel={maquetteLabel} enlarged /></div>}
-              </div>
-            </div>
-          </div>
+        {showGallery && (
+          <Link to={`/portfolio?service=${s.id}`} aria-label={`${galleryLabel} : ${name}`}
+            className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-bold text-[var(--ds-accent-text)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-accent-text)]">
+            <Images size={16} className="shrink-0" aria-hidden="true" /> {galleryLabel}
+          </Link>
         )}
 
         {/* Delivery + revisions policy */}

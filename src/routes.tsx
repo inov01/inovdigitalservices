@@ -21,6 +21,7 @@ const Formation = lazy(() => import("./pages/Formation"))
 const FormationDetail = lazy(() => import("./pages/FormationDetail"))
 const Apropos = lazy(() => import("./pages/Apropos"))
 const PortfolioShare = lazy(() => import("./pages/PortfolioShare"))
+const PricingGallery = lazy(() => import("./pages/PricingGallery"))
 const Designer = lazy(() => import("./pages/Designer"))
 const Collaborateur = lazy(() => import("./pages/Collaborateur"))
 
@@ -45,6 +46,7 @@ export const router = createBrowserRouter([
       { path: "brief/:service", element: <Suspense fallback={<BriefLoading />}><Brief /></Suspense> },
       { path: "formation", element: L(<Formation />) },
       { path: "formation/:slug", element: L(<FormationDetail />) },
+      { path: "portfolio", element: L(<PricingGallery />) },
       { path: "portfolio/:id", element: L(<PortfolioShare />) },
       { path: "collaborateur", element: L(<Collaborateur />) },
       { path: "a-propos", element: L(<Apropos />) },
