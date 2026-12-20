@@ -1,18 +1,16 @@
 import { useState, type ReactNode } from "react"
 import type { PricingService } from "../data/services"
-import branding from "../imports/1-3_jpg.webp"
 import socialPost from "../imports/7.webp"
 import businessCard from "../imports/carte_de_visite_face_jpg.webp"
 import eventPoster from "../imports/1-1_jpg.webp"
 import productMockup from "../imports/12-2.webp"
 import menu from "../imports/2_1_-1.webp"
-import guidelines from "../imports/4-4.webp"
 import stationery from "../imports/5-1_jpg.webp"
 import signage from "../imports/4-1.webp"
 
 const PORTFOLIO: Partial<Record<number, string>> = {
-  1: branding, 10: socialPost, 15: businessCard, 18: eventPoster, 25: productMockup,
-  26: menu, 33: guidelines, 35: stationery, 38: signage,
+  10: socialPost, 15: businessCard, 18: eventPoster, 25: productMockup,
+  26: menu, 35: stationery, 38: signage,
 }
 // These four services already have an example image in the pricing catalogue.
 const CATALOGUE_IMAGES = new Set([2, 6, 7, 9])
@@ -40,10 +38,25 @@ function Screen({ children }: { children: ReactNode }) {
 const PLAY = <path d="m92 43 16 10-16 10Z" fill="#ffe4ac" />
 const WAVE = <path d="M0 56 39 24l20 16 29-27 40 38v15H0Z" fill="#56747a" />
 const MARK = <path d="m0 22 14-22 14 22-14-5Z" fill="currentColor" />
+const BRAND_MARK = <path d="M0 15C0 7 7 0 15 0h13v13c0 8-7 15-15 15H0Zm7 6h6c4 0 8-4 8-8V7h-6c-4 0-8 4-8 8Z" fill="currentColor" fillRule="evenodd" />
 const rules = (w: number, color: string) => <path d={`M0 0h${w} M0 7h${w - 8} M0 14h${w - 4}`} stroke={color} strokeWidth="2.5" strokeLinecap="round" />
 const maquette = (background: string, scene: ReactNode) => ({ background, scene })
 
 const MAQUETTES: Partial<Record<number, ReturnType<typeof maquette>>> = {
+  1: maquette("#edd3bb", <>
+    <g transform="rotate(-9 77 63)">
+      <Sheet x={26} y={37} w={101} h={57} paper="#432b36">
+        <g transform="translate(13 14)" color="#ffb47d">{BRAND_MARK}</g>
+        <path d="M50 22h35v5H50Zm0 10h24v3H50Z" fill="#fbe5cd" />
+      </Sheet>
+    </g>
+    <Sheet x={123} y={18} w={43} h={80} paper="#432b36">
+      <rect x="4" y="5" width="35" height="67" rx="2" fill="#faf0dd" />
+      <path d="M4 54c14-14 25-8 35-18v34H4Z" fill="#e9a071" />
+      <g transform="translate(14 15) scale(.55)" color="#432b36">{BRAND_MARK}</g>
+      <path d="M11 39h21v3H11Zm0 6h12v2H11Z" fill="#432b36" />
+    </Sheet>
+  </>),
   3: maquette("#302942", <>
     <path d="M24 49h45m-32 9h27m58 14h46m-37 9h20" stroke="#a994bd" strokeWidth="3" strokeLinecap="round" />
     <circle cx="96" cy="60" r="32" fill="none" stroke="#e68c62" strokeWidth="2" strokeDasharray="5 5" />
@@ -164,6 +177,18 @@ const MAQUETTES: Partial<Record<number, ReturnType<typeof maquette>>> = {
     <g transform="translate(46 48)" color="#8d5d4c">{MARK}</g>
     <g transform="translate(110 40) scale(1.65)" color="#f3c692">{MARK}</g>
     <path d="M92 60h14m-5-5 5 5-5 5" fill="none" stroke="#f2dfc6" strokeWidth="2" />
+  </>),
+  33: maquette("#432b36", <>
+    <path d="M24 32q39-12 72 0 33-12 72 0v66q-39-9-72 1-33-10-72-1Z" fill="#251a23" />
+    <path d="M24 25q39-12 72 0 33-12 72 0v66q-39-9-72 1-33-10-72-1Z" fill="#faf0dd" />
+    <path d="M96 25v67" stroke="#c6a88e" strokeWidth="2" />
+    <rect x="42" y="35" width="37" height="34" rx="2" fill="none" stroke="#aa826d" strokeWidth="2" strokeDasharray="3 2" />
+    <g transform="translate(50 41) scale(.76)" color="#432b36">{BRAND_MARK}</g>
+    <path d="M41 76h39v2H41Z" fill="#aa826d" />
+    <rect x="107" y="34" width="15" height="13" rx="2" fill="#432b36" />
+    <rect x="125" y="34" width="15" height="13" rx="2" fill="#c36b52" />
+    <rect x="143" y="34" width="15" height="13" rx="2" fill="#e9a071" />
+    <text x="108" y="73" fill="#432b36" fontFamily="Georgia, serif" fontSize="25" fontWeight="700">Aa</text>
   </>),
   34: maquette("#526963", <>
     <path d="M37 30q35-12 59 0 24-12 59 0v62q-35-9-59 1-24-10-59-1Z" fill="#ebead3" />
