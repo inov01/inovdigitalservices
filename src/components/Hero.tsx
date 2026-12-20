@@ -11,16 +11,16 @@ import rosie from "../imports/Rosie_Cocktail.webp"
 import missMister from "../imports/1-1_jpg.webp"
 import sdi from "../imports/4-1.webp"
 import oxeBeerWings from "../imports/2-2_jpg.webp"
-import tchyca from "../imports/5-4.webp"
+import sdiBrandBoard from "../imports/1-3_jpg.webp"
 import parrots from "../imports/2_jpg.webp"
 
-// Chosen for visual impact and variety: product, event, identity, food, packaging, education.
+// Chosen for visual impact and variety: product, event, signage, food, branding, education.
 const SHOWCASE = [
   { id: "rosie", client: "Rosie Cocktail", image: rosie },
   { id: "miss-mister-renaissance", client: "Miss & Mister Renaissance", image: missMister },
   { id: "sdi", client: "SDI", image: sdi },
   { id: "oxe-food", client: "OXÉ Food", image: oxeBeerWings },
-  { id: "tchyca", client: "TCHYCA", image: tchyca },
+  { id: "sdi", client: "SDI", image: sdiBrandBoard },
   { id: "parrots", client: "Parrots", image: parrots },
 ] as const
 
@@ -36,14 +36,14 @@ const COPY = {
 } as const
 
 const CAPTIONS = {
-  fr: ["Un visuel produit qui met une boisson en scène.", "Une affiche d’événement élégante pour un concours.", "Une identité visuelle mise en situation sur une enseigne.", "Un flyer gourmand pour le « Spécial Bière & Wings ».", "Une étiquette gourmande pour un produit artisanal.", "Un visuel pour faire connaître des cours de langue."],
-  en: ["A product visual that stages a drink.", "An elegant event poster for a pageant.", "A visual identity applied to signage.", "A mouthwatering flyer for a beer and wings special.", "An appetising label for a handmade product.", "A visual promoting language classes."],
-  es: ["Un visual de producto que pone en escena una bebida.", "Un cartel de evento elegante para un concurso.", "Una identidad visual aplicada a un letrero.", "Un folleto apetecible para una promoción de cerveza y alitas.", "Una etiqueta apetecible para un producto artesanal.", "Una pieza para promocionar cursos de idiomas."],
-  ht: ["Yon vizyèl pwodwi ki mete yon bwason an valè.", "Yon afich evènman elegan pou yon konkou.", "Yon idantite vizyèl sou yon ansèy.", "Yon afich ki fè bouch dlo pou yon pwomosyon byè ak zèl poul.", "Yon etikèt ki fè bouch dlo pou yon pwodwi atizanal.", "Yon vizyèl pou fè moun konnen kou lang yo."],
-  pt: ["Um visual de produto que valoriza uma bebida.", "Um cartaz de evento elegante para um concurso.", "Uma identidade visual aplicada à sinalização.", "Um flyer apetitoso para uma promoção de cerveja e asas de frango.", "Um rótulo apetitoso para um produto artesanal.", "Uma peça para divulgar aulas de idiomas."],
-  it: ["Un visual di prodotto che valorizza una bevanda.", "Una locandina elegante per un concorso.", "Un’identità visiva applicata a un’insegna.", "Un volantino invitante per una promozione di birra e alette di pollo.", "Un’etichetta golosa per un prodotto artigianale.", "Una grafica per promuovere corsi di lingua."],
-  de: ["Ein Produktvisual, das ein Getränk in Szene setzt.", "Ein elegantes Veranstaltungsplakat für einen Wettbewerb.", "Ein visuelles Erscheinungsbild auf einem Firmenschild.", "Ein appetitlicher Flyer für ein Bier-und-Chicken-Wings-Angebot.", "Ein appetitliches Etikett für ein handgemachtes Produkt.", "Ein Motiv zur Bewerbung von Sprachkursen."],
-  ar: ["تصميم منتج يُبرز مشروباً.", "ملصق فعالية أنيق لمسابقة.", "هوية بصرية مطبقة على لافتة.", "منشور ترويجي شهي لعرض البيرة وأجنحة الدجاج.", "ملصق شهي لمنتج حرفي.", "تصميم للترويج لدورات اللغة."],
+  fr: ["Un visuel produit qui met une boisson en scène.", "Une affiche d’événement élégante pour un concours.", "Une identité visuelle mise en situation sur une enseigne.", "Un flyer gourmand pour le « Spécial Bière & Wings ».", "Logo, couleurs et typographies réunis sur une planche de marque.", "Un visuel pour faire connaître des cours de langue."],
+  en: ["A product visual that stages a drink.", "An elegant event poster for a pageant.", "A visual identity applied to signage.", "A mouthwatering flyer for a beer and wings special.", "A brand board bringing together the logo, colours and typography.", "A visual promoting language classes."],
+  es: ["Un visual de producto que pone en escena una bebida.", "Un cartel de evento elegante para un concurso.", "Una identidad visual aplicada a un letrero.", "Un folleto apetecible para una promoción de cerveza y alitas.", "Una lámina de marca que reúne el logotipo, los colores y las tipografías.", "Una pieza para promocionar cursos de idiomas."],
+  ht: ["Yon vizyèl pwodwi ki mete yon bwason an valè.", "Yon afich evènman elegan pou yon konkou.", "Yon idantite vizyèl sou yon ansèy.", "Yon afich ki fè bouch dlo pou yon pwomosyon byè ak zèl poul.", "Yon planch ki rasanble logo, koulè ak polis mak la.", "Yon vizyèl pou fè moun konnen kou lang yo."],
+  pt: ["Um visual de produto que valoriza uma bebida.", "Um cartaz de evento elegante para um concurso.", "Uma identidade visual aplicada à sinalização.", "Um flyer apetitoso para uma promoção de cerveja e asas de frango.", "Um painel de marca que reúne logotipo, cores e tipografia.", "Uma peça para divulgar aulas de idiomas."],
+  it: ["Un visual di prodotto che valorizza una bevanda.", "Una locandina elegante per un concorso.", "Un’identità visiva applicata a un’insegna.", "Un volantino invitante per una promozione di birra e alette di pollo.", "Una tavola di marca che riunisce logo, colori e tipografia.", "Una grafica per promuovere corsi di lingua."],
+  de: ["Ein Produktvisual, das ein Getränk in Szene setzt.", "Ein elegantes Veranstaltungsplakat für einen Wettbewerb.", "Ein visuelles Erscheinungsbild auf einem Firmenschild.", "Ein appetitlicher Flyer für ein Bier-und-Chicken-Wings-Angebot.", "Eine Markenübersicht mit Logo, Farben und Typografie.", "Ein Motiv zur Bewerbung von Sprachkursen."],
+  ar: ["تصميم منتج يُبرز مشروباً.", "ملصق فعالية أنيق لمسابقة.", "هوية بصرية مطبقة على لافتة.", "منشور ترويجي شهي لعرض البيرة وأجنحة الدجاج.", "لوحة هوية بصرية تجمع الشعار والألوان والخطوط.", "تصميم للترويج لدورات اللغة."],
 } as const
 
 // Animated count-up for the hero stat numbers. Eases from 0 to `end` on mount;
@@ -131,14 +131,14 @@ function HeroShowcase({ isMobile, reduced }: { isMobile: boolean; reduced: boole
         background: "radial-gradient(circle at 50% 45%, rgba(var(--ds-accent-rgb),0.24), transparent 64%)",
         filter: "blur(12px)", pointerEvents: "none",
       }} />
-      {SHOWCASE.map(({ id, image }, i) => {
+      {SHOWCASE.map(({ image }, i) => {
         const offset = (i - principal + total) % total
         const visible = offset <= 1 || offset === total - 1
         // Keep the outgoing left card until its transition finishes. Don't request
         // the rest of the visual pool until a card joins the visible stack.
         const shouldRender = visible || (!reduced && offset === total - 2)
         return (
-          <figure key={id} style={figStyle(offset)}>
+          <figure key={image} style={figStyle(offset)}>
             {shouldRender && (
               <div className="relative isolate aspect-[4/5] w-full overflow-hidden">
                 <span
@@ -165,8 +165,8 @@ function HeroShowcase({ isMobile, reduced }: { isMobile: boolean; reduced: boole
         <p className="m-0 min-h-10 text-sm text-[var(--ds-text-sec)]">{CAPTIONS[lang][principal]}</p>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-1" dir="ltr">
-        {SHOWCASE.map(({ id, client }, i) => (
-          <button key={id} type="button" aria-label={`${t.a11y.goToSlide} ${i + 1} · ${client}`} aria-current={i === principal ? "true" : undefined}
+        {SHOWCASE.map(({ image, client }, i) => (
+          <button key={image} type="button" aria-label={`${t.a11y.goToSlide} ${i + 1} · ${client}`} aria-current={i === principal ? "true" : undefined}
             onFocus={() => setPaused(true)} onClick={() => { setPaused(true); setPrincipal(i) }} className="grid min-h-11 min-w-11 cursor-pointer place-items-center rounded-full">
             <span className={`h-1 rounded-full ${i === principal ? "w-8 bg-[var(--ds-accent)]" : "w-4 bg-[var(--ds-border-strong)]"}`} />
           </button>
