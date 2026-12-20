@@ -436,13 +436,14 @@ function Choice({ on, onClick, label, hint, role }: { on: boolean; onClick: () =
 
 function VisualCard({ choice, on, rank, onClick }: { choice: import("../../data/orderForms/types").Choice; on: boolean; rank: number; onClick: () => void; family: number }) {
   const uploaded = useContentImage(choice.imageKey)
+  const [failedSrc, setFailedSrc] = useState<string>()
   return (
-    <button type="button" aria-pressed={on} onClick={onClick} style={{ ...choiceStyle(on), padding: 0, overflow: "hidden", position: "relative", display: "grid" }}>
+    <button type="button" aria-pressed={on} onClick={onClick} className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-accent-text)]" style={{ ...choiceStyle(on), padding: 0, overflow: "hidden", position: "relative", display: "grid" }}>
       <span style={{ aspectRatio: "3 / 2", display: "block", background: "var(--ds-bg-sec)" }}>
         {choice.swatch ? (
           <span style={{ display: "flex", height: "100%" }}>{choice.swatch.map((c) => <span key={c} style={{ flex: 1, background: c }} />)}</span>
-        ) : uploaded ? (
-          <img src={uploaded} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        ) : uploaded && uploaded !== failedSrc ? (
+          <img src={uploaded} alt="" loading="lazy" onError={() => setFailedSrc(uploaded)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         ) : <StyleArt seed={choice.imageKey ?? choice.id} />}
       </span>
       <span style={{ padding: "10px 12px", fontSize: 14 }}>{choice.label}</span>
