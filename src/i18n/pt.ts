@@ -7,10 +7,10 @@ const pt: Dict = {
   loader: { loading: "Carregando…" },
   hero: {
     slides: [
-      { tag: "Estúdio de Comunicação Visual, Haiti", title: "Sua marca merece mais,\numa imagem que **atrai clientes**.", sub: "A INOV Digital Services cria logos, identidades visuais e materiais de comunicação que dão à sua empresa uma imagem profissional, e que faz a diferença." },
+      { tag: "Estúdio de Comunicação Visual", title: "Sua marca merece mais,\numa imagem que **atrai clientes**.", sub: "A INOV Digital Services cria logos, identidades visuais e materiais de comunicação que dão à sua empresa uma imagem profissional, e que faz a diferença." },
       { tag: "Design · Motion · Branding", title: "Um logotipo não basta,\nvocê precisa de uma **identidade** completa.", sub: "Logotipo, embalagem, motion design, redes sociais… Um universo visual coerente que torna sua marca reconhecível em todo lugar, num piscar de olhos." },
       { tag: "Entrega em 48h – 1 mês", title: "Visuais entregues **rápido**,\nsem sacrificar a qualidade.", sub: "Flyer em 48h, logotipo em 1 semana, branding completo em 1 mês. Prazos claros e cumpridos, com 3 rodadas de revisões incluídas." },
-      { tag: "20+ marcas · 80+ visuais", title: "Já **20+ marcas**\nconfiam em nós.", sub: "No Haiti e além, mais de 20 empresas construíram sua imagem conosco. Designs que funcionam na prática, não apenas na tela." },
+      { tag: "20+ marcas · 80+ visuais", title: "Já **20+ marcas**\nconfiam em nós.", sub: "Mais de 20 empresas construíram sua imagem conosco. Designs que funcionam na prática, não apenas na tela." },
     ],
     ctaPricing: "Ver nossos preços",
     ctaQuote: "Peça um orçamento grátis",
@@ -44,7 +44,7 @@ const pt: Dict = {
     subtitle: "Não apenas criamos, entendemos o seu mercado e construímos visuais que convertem.",
     reasons: [
       { title: "Rapidez de execução", desc: "48h para um flyer ou edição simples. 1 semana para um logotipo ou motion design. 1 mês para um branding completo. Respeitamos seus prazos." },
-      { title: "Preços adaptados ao mercado", desc: "Tarifas pensadas para as empresas haitianas e caribenhas, sem abrir mão da qualidade profissional." },
+      { title: "Preços adaptados ao mercado", desc: "Tarifas públicas e claras, adaptadas ao tamanho do seu projeto, sem abrir mão da qualidade profissional." },
       { title: "Qualidade profissional", desc: "Arquivos-fonte entregues em alta resolução, em formatos adaptados a todos os seus materiais digitais e impressos." },
       { title: "Suporte direto por WhatsApp", desc: "Seu projeto acompanhado em tempo real pelo WhatsApp. Respondemos rápido e mantemos você informado a cada etapa." },
       { title: "Experiência internacional", desc: "Dominamos os códigos visuais que funcionam no Caribe e no cenário internacional." },
@@ -131,7 +131,7 @@ const pt: Dict = {
   portfolio: {
     tag: "Portfólio",
     title: "Nossos trabalhos por cliente",
-    subtitle: "Criações entregues a marcas haitianas reais, clique em um álbum para ver tudo.",
+    subtitle: "Criações entregues a marcas reais, clique em um álbum para ver tudo.",
     trust: [
       { n: "20+", l: "marcas atendidas" },
       { n: "80+", l: "visuais entregues" },
@@ -271,7 +271,7 @@ const pt: Dict = {
       { q: "Como funciona o pagamento?", a: "Solicitamos um sinal de 70% para iniciar o projeto, com o saldo de 30% devido na entrega final. O pagamento é feito via MonCash, Bank Transfer ou Western Union, conforme sua preferência." },
       { q: "Quantas revisões estão incluídas?", a: "Os serviços de 28 a 69 US$ incluem 4 revisões a serem solicitadas em até 3 dias após a entrega; os de 77 a 120 US$ (e a landing page) incluem 6 revisões em até 7 dias; o pacote Branding & Identidade oferece 1 revisão em até 1 mês. Além disso, as revisões são cobradas com um preço preferencial." },
       { q: "O que é a \"janela de revisão\"?", a: "A janela de revisão é o prazo que você tem após a entrega para nos enviar seus pedidos de correções incluídas. Por exemplo, com uma janela de 7 dias, você pode solicitar suas revisões a qualquer momento durante os 7 dias seguintes à entrega; após esse prazo, o projeto é considerado aprovado e os ajustes posteriores são cobrados com preço preferencial. Essa janela se ajusta conforme a sua região: um preço adaptado ao poder de compra local vem acompanhado de uma janela proporcional." },
-      { q: "Vocês trabalham com clientes fora do Haiti?", a: "Sim! Já entregamos projetos para clientes nos Estados Unidos, no Canadá, na França e no Caribe. Já atendemos mais de 20 marcas e entregamos mais de 80 visuais, tanto no Haiti quanto à distância." },
+      { q: "Vocês trabalham com clientes internacionais?", a: "Sim! Já entregamos projetos para clientes nos Estados Unidos, no Canadá, na França e no Caribe. Já atendemos mais de 20 marcas e entregamos mais de 80 visuais, tanto no Haiti quanto à distância." },
       { q: "Posso pedir o mesmo serviço mais de uma vez?", a: "Com certeza. Nossa seção de Preços permite escolher a quantidade desejada de cada serviço. Precisa de 3 logotipos para marcas diferentes? Basta adicionar a quantidade 3 e aproveitar os descontos por faixa." },
       { q: "Há descontos para pedidos grandes?", a: "Sim, oferecemos 10% de desconto a partir de 5 unidades de serviços pedidas, e 30% de desconto a partir de 10 unidades. Esses descontos são calculados automaticamente no carrinho." },
       { q: "Que formato de arquivos vocês entregam?", a: "Entregamos todos os arquivos-fonte (AI, PSD, Figma) mais as versões finais em alta resolução (PNG, SVG, PDF) e os formatos web otimizados. Para os vídeos: MP4 H.264 em 1080p no mínimo." },
@@ -334,7 +334,7 @@ const pt: Dict = {
     contact: "Contato",
     location: "Pétion-Ville, Haiti\nClientes no Haiti, no Canadá e no cenário internacional",
     rights: "Todos os direitos reservados.",
-    tagline: "Haiti · Caribe · Internacional",
+    tagline: "Branding · Design · Motion",
   },
 }
 

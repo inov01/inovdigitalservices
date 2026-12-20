@@ -7,10 +7,10 @@ const es: Dict = {
   loader: { loading: "Cargando…" },
   hero: {
     slides: [
-      { tag: "Estudio de Comunicación Visual, Haití", title: "Tu marca merece más,\nuna imagen que **atrae clientes**.", sub: "INOV Digital Services diseña logos, identidades visuales y materiales de comunicación que dan a tu empresa una imagen profesional, y que marca la diferencia." },
+      { tag: "Estudio de Comunicación Visual", title: "Tu marca merece más,\nuna imagen que **atrae clientes**.", sub: "INOV Digital Services diseña logos, identidades visuales y materiales de comunicación que dan a tu empresa una imagen profesional, y que marca la diferencia." },
       { tag: "Diseño · Motion · Branding", title: "Un logo no basta,\nnecesitas una **identidad** completa.", sub: "Logo, packaging, motion design, redes sociales… Un universo visual coherente que hace tu marca reconocible en todas partes, de un vistazo." },
       { tag: "Entrega en 48h – 1 mes", title: "Visuales entregados **rápido**,\nsin sacrificar la calidad.", sub: "Flyer en 48h, logo en 1 semana, branding completo en 1 mes. Plazos claros y cumplidos, con 3 rondas de revisiones incluidas." },
-      { tag: "20+ marcas · 80+ visuales", title: "Ya **20+ marcas**\nconfían en nosotros.", sub: "En Haití y más allá, más de 20 empresas han construido su imagen con nosotros. Diseños que funcionan en el terreno, no solo en pantalla." },
+      { tag: "20+ marcas · 80+ visuales", title: "Ya **20+ marcas**\nconfían en nosotros.", sub: "Más de 20 empresas han construido su imagen con nosotros. Diseños que funcionan en el terreno, no solo en pantalla." },
     ],
     ctaPricing: "Ver nuestros precios",
     ctaQuote: "Solicita un presupuesto gratis",
@@ -44,7 +44,7 @@ const es: Dict = {
     subtitle: "No solo creamos, entendemos tu mercado y construimos visuales que convierten.",
     reasons: [
       { title: "Rapidez de ejecución", desc: "48h para un flyer o edición simple. 1 semana para un logo o motion design. 1 mes para un branding completo. Respetamos tus plazos." },
-      { title: "Precios adaptados al mercado", desc: "Tarifas pensadas para empresas haitianas y caribeñas, sin comprometer la calidad profesional." },
+      { title: "Precios adaptados al mercado", desc: "Tarifas públicas y claras, adaptadas al tamaño de tu proyecto, sin comprometer la calidad profesional." },
       { title: "Calidad profesional", desc: "Archivos fuente entregados en alta resolución, en formatos adaptados a todos tus soportes digitales e impresos." },
       { title: "Soporte directo por WhatsApp", desc: "Tu proyecto seguido en tiempo real por WhatsApp. Respondemos rápido y te mantenemos informado en cada paso." },
       { title: "Experiencia internacional", desc: "Dominamos los códigos visuales que funcionan en el Caribe y a nivel internacional." },
@@ -131,7 +131,7 @@ const es: Dict = {
   portfolio: {
     tag: "Portafolio",
     title: "Nuestro trabajo, por cliente",
-    subtitle: "Creaciones entregadas a marcas haitianas reales, haz clic en un álbum para verlo todo.",
+    subtitle: "Creaciones entregadas a marcas reales, haz clic en un álbum para verlo todo.",
     trust: [
       { n: "20+", l: "marcas acompañadas" },
       { n: "80+", l: "visuales entregados" },
@@ -334,7 +334,7 @@ const es: Dict = {
     contact: "Contacto",
     location: "Pétion-Ville, Haití\nClientes en Haití, Canadá y en todo el mundo",
     rights: "Todos los derechos reservados.",
-    tagline: "Haití · Caribe · Internacional",
+    tagline: "Branding · Design · Motion",
   },
 }
 

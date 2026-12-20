@@ -351,7 +351,7 @@ const en: Dict = {
     contact: "Contact",
     location: "Pétion-Ville, Haiti\nClients in Haiti, Canada and worldwide",
     rights: "All rights reserved.",
-    tagline: "Haiti · Caribbean · International",
+    tagline: "Branding · Design · Motion",
   },
 }
 

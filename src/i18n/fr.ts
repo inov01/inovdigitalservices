@@ -7,10 +7,10 @@ const fr = {
   loader: { loading: "Chargement en cours…" },
   hero: {
     slides: [
-      { tag: "Studio de Communication Visuelle, Haïti", title: "Votre marque mérite mieux,\nune image qui **attire vos clients**.", sub: "INOV Digital Services conçoit logos, identités visuelles et supports de communication qui donnent à votre entreprise une image professionnelle, et qui fait la différence." },
+      { tag: "Studio de Communication Visuelle", title: "Votre marque mérite mieux,\nune image qui **attire vos clients**.", sub: "INOV Digital Services conçoit logos, identités visuelles et supports de communication qui donnent à votre entreprise une image professionnelle, et qui fait la différence." },
       { tag: "Design · Motion · Branding", title: "Un logo ne suffit pas,\nil vous faut une **identité** complète.", sub: "Logo, packaging, motion design, réseaux sociaux… Un univers visuel cohérent qui rend votre marque reconnaissable partout, en un coup d'œil." },
       { tag: "Livraison 48h – 1 mois", title: "Des visuels livrés **vite**,\nsans sacrifier la qualité.", sub: "Flyer en 48h, logo en 1 semaine, branding complet en 1 mois. Des délais clairs et tenus, avec 3 rounds de révisions inclus." },
-      { tag: "20+ marques · 80+ visuels", title: "Déjà **20+ marques**\nnous font confiance.", sub: "En Haïti et au-delà, plus de 20 entreprises ont bâti leur image avec nous. Des designs qui fonctionnent sur le terrain, pas juste à l'écran." },
+      { tag: "20+ marques · 80+ visuels", title: "Déjà **20+ marques**\nnous font confiance.", sub: "Plus de 20 entreprises ont bâti leur image avec nous. Des designs qui fonctionnent sur le terrain, pas juste à l'écran." },
     ],
     ctaPricing: "Voir nos tarifs",
     ctaQuote: "Demander un devis gratuit",
@@ -44,7 +44,7 @@ const fr = {
     subtitle: "Nous ne faisons pas que créer, nous comprenons votre marché et construisons des visuels qui convertissent.",
     reasons: [
       { title: "Délais annoncés à l’avance", desc: "Le délai indicatif est affiché pour chaque service. La date de livraison est confirmée dans le devis selon votre projet." },
-      { title: "Prix adaptés au marché", desc: "Des tarifs pensés pour les entreprises haïtiennes et caribéennes, sans compromis sur la qualité professionnelle." },
+      { title: "Prix adaptés au marché", desc: "Des tarifs publics et lisibles, adaptés à la taille de votre projet, sans compromis sur la qualité professionnelle." },
       { title: "Formats adaptés à vos supports", desc: "Les formats livrés sont précisés dans le devis. Un fichier source modifiable est inclus uniquement si la formule ou l’option choisie le prévoit." },
       { title: "Support WhatsApp direct", desc: "Votre projet suivi en temps réel via WhatsApp. On répond vite, on vous tient informé à chaque étape." },
       { title: "Expérience internationale", desc: "Nous maîtrisons les codes visuels qui fonctionnent dans la Caraïbe et à l'international." },
@@ -131,7 +131,7 @@ const fr = {
   portfolio: {
     tag: "Portfolio",
     title: "Nos réalisations par client",
-    subtitle: "Des créations livrées à de vraies marques haïtiennes, cliquez sur un album pour tout voir.",
+    subtitle: "Des créations livrées à de vraies marques, cliquez sur un album pour tout voir.",
     trust: [
       { n: "20+", l: "marques accompagnées" },
       { n: "80+", l: "visuels livrés" },
@@ -271,7 +271,7 @@ const fr = {
       { q: "Comment se passe le paiement ?", a: "Nous demandons un acompte de 70% pour démarrer le projet, le solde de 30% étant dû à la livraison finale. Le paiement se fait via MonCash, Bank Transfer ou Western Union selon votre préférence." },
       { q: "Combien de révisions sont incluses ?", a: "Le nombre de révisions et la période pour les demander sont affichés dans les tarifs pour chaque formule, puis confirmés dans le devis. Les demandes en dehors du périmètre convenu font l’objet d’un accord séparé." },
       { q: "Qu'est-ce que la « fenêtre de révision » ?", a: "La fenêtre de révision, c'est le délai dont vous disposez après la livraison pour nous envoyer vos demandes de corrections incluses. Par exemple, avec une fenêtre de 7 jours, vous pouvez demander vos révisions à tout moment pendant les 7 jours qui suivent la livraison ; passé ce délai, le projet est considéré comme validé et les retouches ultérieures sont facturées à un tarif préférentiel. Cette fenêtre s'ajuste selon votre région : un tarif adapté au pouvoir d'achat local s'accompagne d'une fenêtre proportionnelle." },
-      { q: "Travaillez-vous avec des clients hors d'Haïti ?", a: "Oui ! Nous avons déjà livré des projets pour des clients aux États-Unis, au Canada, en France et dans la Caraïbe. Nous avons déjà accompagné plus de 20 marques et livré plus de 80 visuels, en Haïti comme à distance." },
+      { q: "Travaillez-vous avec des clients à l'international ?", a: "Oui ! Nous avons déjà livré des projets pour des clients aux États-Unis, au Canada, en France et dans la Caraïbe. Nous avons déjà accompagné plus de 20 marques et livré plus de 80 visuels, en Haïti comme à distance." },
       { q: "Puis-je commander plusieurs fois le même service ?", a: "Absolument. Notre section Tarifs vous permet de choisir la quantité souhaitée pour chaque service. Besoin de 3 logos pour différentes marques ? Ajoutez simplement la quantité 3 et bénéficiez des réductions par palier." },
       { q: "Y a-t-il des réductions pour les grandes commandes ?", a: "Oui, nous offrons 10% de réduction à partir de 5 unités de services commandées, et 30% de réduction à partir de 10 unités. Ces réductions sont calculées automatiquement dans le panier." },
       { q: "Quel format de fichiers livrez-vous ?", a: "Nous livrons tous les fichiers sources (AI, PSD, Figma) plus les versions finales en haute résolution (PNG, SVG, PDF) et les formats web optimisés. Pour les vidéos : MP4 H.264 en 1080p minimum." },
@@ -334,7 +334,7 @@ const fr = {
     contact: "Contact",
     location: "Pétion-Ville, Haïti\nClients en Haïti, au Canada et à l'international",
     rights: "Tous droits réservés.",
-    tagline: "Haïti · Caraïbe · International",
+    tagline: "Branding · Design · Motion",
   },
 }
 

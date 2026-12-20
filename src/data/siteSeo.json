@@ -1,0 +1,99 @@
+{
+  "/": {
+    "title": "INOV Digital Services, Branding, Logos & Design",
+    "description": "Studio de branding et design : logos, packaging, affiches, motion design et design web & UI/UX.",
+    "image": "/og-image.png",
+    "imageAlt": "Deux bracelets noir et blanc portant le logo INOV"
+  },
+  "/designer": {
+    "title": "Ben-vino Samson Bruny | Designer graphique",
+    "description": "Découvrez le portfolio du fondateur d’INOV : identité visuelle, logos, packaging, affiches et motion design.",
+    "image": "/images/og/designer.jpg",
+    "imageAlt": "Portfolio de Ben-vino Samson Bruny, designer graphique et directeur artistique"
+  },
+  "/formation": {
+    "title": "Formations en design | INOV Digital Services",
+    "description": "Découvrez les cours, ateliers et conférences d’INOV pour apprendre le design graphique et les métiers du numérique.",
+    "image": "/images/og/formation.jpg",
+    "imageAlt": "Formations INOV, illustration d’un lecteur vidéo et de leçons"
+  },
+  "/directions": {
+    "title": "Directions créatives | INOV Digital Services",
+    "description": "Explorez trois pistes visuelles pour INOV : Zafè Kreyòl, Studio Bold et Nocturne.",
+    "image": "/images/og/directions.jpg",
+    "imageAlt": "Trois cartes illustrant les pistes créatives d’INOV"
+  },
+  "/devis": {
+    "title": "Devis design sur mesure | INOV Digital Services",
+    "description": "Composez votre projet de logo, branding ou site web, estimez son prix et demandez votre devis en ligne.",
+    "image": "/images/og/devis.jpg",
+    "imageAlt": "Devis INOV, illustration d’une liste de prestations"
+  },
+  "/a-propos": {
+    "title": "Le studio INOV Digital Services | À propos",
+    "description": "Découvrez le studio de design derrière INOV, sa démarche et son travail en branding, graphisme et web.",
+    "image": "/images/og/studio.jpg",
+    "imageAlt": "Studio INOV, illustration de formes qui composent une identité visuelle"
+  },
+  "/collaborateur": {
+    "title": "Collaborer avec INOV Digital Services",
+    "description": "Découvrez le réseau de talents d’INOV et proposez votre candidature pour collaborer sur des projets créatifs.",
+    "image": "/images/og/collaborateur.jpg",
+    "imageAlt": "Collaboration avec INOV, illustration d’un réseau créatif"
+  },
+  "/compte": {
+    "title": "Mon espace | INOV Digital Services",
+    "description": "Connectez-vous pour retrouver vos demandes, vos formations et votre programme de parrainage.",
+    "noindex": true
+  },
+  "/admin": {
+    "title": "Administration | INOV Digital Services",
+    "description": "Espace d’administration réservé à l’équipe d’INOV Digital Services.",
+    "noindex": true
+  },
+  "/paiement": {
+    "title": "Paiement | INOV Digital Services",
+    "description": "Retrouvez les options de règlement pour votre commande auprès d’INOV Digital Services.",
+    "noindex": true
+  },
+  "/mentions-legales": {
+    "title": "Mentions légales | INOV Digital Services",
+    "description": "Consultez les informations légales et les conditions d’utilisation des services d’INOV Digital Services."
+  },
+  "/confidentialite": {
+    "title": "Confidentialité | INOV Digital Services",
+    "description": "Découvrez comment INOV Digital Services traite et protège vos données personnelles."
+  },
+  "/brief/logo": {
+    "title": "Brief de création de logo | INOV Digital Services",
+    "description": "Décrivez votre marque, vos inspirations et vos besoins pour créer un logo à votre image."
+  },
+  "/brief/branding": {
+    "title": "Brief identité visuelle | INOV Digital Services",
+    "description": "Présentez votre marque et donnez à INOV les éléments nécessaires pour construire son identité visuelle."
+  },
+  "/brief/site": {
+    "title": "Brief de création de site web | INOV Digital Services",
+    "description": "Précisez vos objectifs et les fonctionnalités attendues pour votre site web."
+  },
+  "/brief/video": {
+    "title": "Brief montage vidéo | INOV Digital Services",
+    "description": "Présentez votre projet de montage, les fichiers disponibles et le format souhaité."
+  },
+  "/brief/retouche": {
+    "title": "Brief retouche photo | INOV Digital Services",
+    "description": "Décrivez les retouches souhaitées et partagez les références de votre projet photo."
+  },
+  "/brief/motion": {
+    "title": "Brief motion design | INOV Digital Services",
+    "description": "Précisez le message, le style et le format de votre projet d’animation."
+  },
+  "/brief/powerpoint": {
+    "title": "Brief présentation PowerPoint | INOV Digital Services",
+    "description": "Présentez le public, les objectifs et le contenu de votre présentation."
+  },
+  "/brief/other": {
+    "title": "Brief de projet sur mesure | INOV Digital Services",
+    "description": "Décrivez votre projet créatif et vos besoins à l’équipe d’INOV Digital Services."
+  }
+}

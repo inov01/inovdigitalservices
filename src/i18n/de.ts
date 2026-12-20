@@ -7,10 +7,10 @@ const de: Dict = {
   loader: { loading: "Wird geladen…" },
   hero: {
     slides: [
-      { tag: "Studio für visuelle Kommunikation, Haiti", title: "Ihre Marke verdient mehr,\nein Image, das **Kunden gewinnt**.", sub: "INOV Digital Services gestaltet Logos, visuelle Identitäten und Kommunikationsmittel, die Ihrem Unternehmen ein professionelles Image verleihen, und den Unterschied machen." },
+      { tag: "Studio für visuelle Kommunikation", title: "Ihre Marke verdient mehr,\nein Image, das **Kunden gewinnt**.", sub: "INOV Digital Services gestaltet Logos, visuelle Identitäten und Kommunikationsmittel, die Ihrem Unternehmen ein professionelles Image verleihen, und den Unterschied machen." },
       { tag: "Design · Motion · Branding", title: "Ein Logo reicht nicht,\nSie brauchen eine vollständige **Identität**.", sub: "Logo, Verpackung, Motion Design, soziale Netzwerke… Eine stimmige visuelle Welt, die Ihre Marke überall auf einen Blick erkennbar macht." },
       { tag: "Lieferung 48 Std. – 1 Monat", title: "Visuals **schnell** geliefert,\nohne Kompromisse bei der Qualität.", sub: "Flyer in 48 Std., Logo in 1 Woche, komplettes Branding in 1 Monat. Klare, eingehaltene Fristen, mit 3 inbegriffenen Korrekturrunden." },
-      { tag: "20+ Marken · 80+ Visuals", title: "Bereits **20+ Marken**\nvertrauen uns.", sub: "In Haiti und darüber hinaus haben über 20 Unternehmen ihr Image mit uns aufgebaut. Designs, die im echten Leben funktionieren, nicht nur auf dem Bildschirm." },
+      { tag: "20+ Marken · 80+ Visuals", title: "Bereits **20+ Marken**\nvertrauen uns.", sub: "Über 20 Unternehmen haben ihr Image mit uns aufgebaut. Designs, die im echten Leben funktionieren, nicht nur auf dem Bildschirm." },
     ],
     ctaPricing: "Unsere Preise ansehen",
     ctaQuote: "Kostenloses Angebot anfordern",
@@ -44,7 +44,7 @@ const de: Dict = {
     subtitle: "Wir gestalten nicht nur, wir verstehen Ihren Markt und schaffen Visuals, die konvertieren.",
     reasons: [
       { title: "Schnelle Umsetzung", desc: "48 Std. für einen Flyer oder einfachen Schnitt. 1 Woche für ein Logo oder Motion Design. 1 Monat für komplettes Branding. Wir halten Ihre Deadlines ein." },
-      { title: "Marktgerechte Preise", desc: "Preise, die auf haitianische und karibische Unternehmen zugeschnitten sind, ohne Kompromisse bei der professionellen Qualität." },
+      { title: "Marktgerechte Preise", desc: "Öffentliche, klare Preise, passend zur Größe Ihres Projekts, ohne Kompromisse bei der professionellen Qualität." },
       { title: "Professionelle Qualität", desc: "Quelldateien in hoher Auflösung geliefert, in Formaten, die zu all Ihren digitalen und Printmedien passen." },
       { title: "Direkter WhatsApp-Support", desc: "Ihr Projekt wird in Echtzeit über WhatsApp begleitet. Wir antworten schnell und halten Sie bei jedem Schritt auf dem Laufenden." },
       { title: "Internationale Erfahrung", desc: "Wir beherrschen die visuellen Codes, die in der Karibik und international funktionieren." },
@@ -131,7 +131,7 @@ const de: Dict = {
   portfolio: {
     tag: "Portfolio",
     title: "Unsere Arbeiten nach Kunde",
-    subtitle: "Kreationen, die für echte haitianische Marken geliefert wurden, klicken Sie auf ein Album, um alles zu sehen.",
+    subtitle: "Kreationen, die für echte Marken geliefert wurden, klicken Sie auf ein Album, um alles zu sehen.",
     trust: [
       { n: "20+", l: "betreute Marken" },
       { n: "80+", l: "gelieferte Visuals" },
@@ -271,7 +271,7 @@ const de: Dict = {
       { q: "Wie läuft die Bezahlung ab?", a: "Wir verlangen eine Anzahlung von 70 %, um das Projekt zu starten; die restlichen 30 % sind bei der Endlieferung fällig. Die Zahlung erfolgt je nach Ihrer Präferenz über MonCash, Banküberweisung oder Western Union." },
       { q: "Wie viele Korrekturen sind inbegriffen?", a: "Leistungen von 28 bis 69 US$ beinhalten 4 Korrekturen, die innerhalb von 3 Tagen nach der Lieferung anzufordern sind; Leistungen von 77 bis 120 US$ (und die Landingpage) beinhalten 6 Korrekturen innerhalb von 7 Tagen; das Paket Branding & Identität bietet 1 Korrektur innerhalb von 1 Monat. Darüber hinaus werden Korrekturen zu einem Vorzugspreis berechnet." },
       { q: "Was ist das „Korrekturfenster\"?", a: "Das Korrekturfenster ist der Zeitraum, den Sie nach der Lieferung haben, um uns Ihre inbegriffenen Korrekturwünsche zu senden. Bei einem Fenster von 7 Tagen können Sie Ihre Korrekturen zum Beispiel jederzeit innerhalb der 7 Tage nach der Lieferung anfordern; danach gilt das Projekt als abgenommen, und spätere Anpassungen werden zu einem Vorzugspreis berechnet. Dieses Fenster richtet sich nach Ihrer Region: Ein an die lokale Kaufkraft angepasster Preis geht mit einem entsprechend angepassten Fenster einher." },
-      { q: "Arbeiten Sie mit Kunden außerhalb Haitis?", a: "Ja! Wir haben bereits Projekte für Kunden in den USA, Kanada, Frankreich und der Karibik geliefert. Wir haben bereits über 20 Marken betreut und mehr als 80 Visuals geliefert, in Haiti wie aus der Ferne." },
+      { q: "Arbeiten Sie mit internationalen Kunden?", a: "Ja! Wir haben bereits Projekte für Kunden in den USA, Kanada, Frankreich und der Karibik geliefert. Wir haben bereits über 20 Marken betreut und mehr als 80 Visuals geliefert, in Haiti wie aus der Ferne." },
       { q: "Kann ich dieselbe Leistung mehrfach bestellen?", a: "Absolut. In unserem Preisbereich können Sie für jede Leistung die gewünschte Menge wählen. Brauchen Sie 3 Logos für verschiedene Marken? Fügen Sie einfach die Menge 3 hinzu und profitieren Sie von den Staffelrabatten." },
       { q: "Gibt es Rabatte für große Bestellungen?", a: "Ja, wir gewähren 10 % Rabatt ab 5 bestellten Leistungseinheiten und 30 % Rabatt ab 10 Einheiten. Diese Rabatte werden automatisch im Warenkorb berechnet." },
       { q: "In welchem Dateiformat liefern Sie?", a: "Wir liefern alle Quelldateien (AI, PSD, Figma) plus die finalen Versionen in hoher Auflösung (PNG, SVG, PDF) und die optimierten Webformate. Für Videos: MP4 H.264 in mindestens 1080p." },
@@ -334,7 +334,7 @@ const de: Dict = {
     contact: "Kontakt",
     location: "Pétion-Ville, Haiti\nKunden in Haiti, Kanada und international",
     rights: "Alle Rechte vorbehalten.",
-    tagline: "Haiti · Karibik · International",
+    tagline: "Branding · Design · Motion",
   },
 }
 

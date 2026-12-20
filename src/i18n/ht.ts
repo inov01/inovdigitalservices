@@ -7,10 +7,10 @@ const ht: Dict = {
   loader: { loading: "N ap chaje…" },
   hero: {
     slides: [
-      { tag: "Estidyo Kominikasyon Vizyèl, Ayiti", title: "Mak ou merite plis,\nyon imaj ki **atire kliyan**.", sub: "INOV Digital Services konsevwa logo, idantite vizyèl ak sipò kominikasyon ki bay antrepriz ou yon imaj pwofesyonèl, epi ki fè diferans lan." },
+      { tag: "Estidyo Kominikasyon Vizyèl", title: "Mak ou merite plis,\nyon imaj ki **atire kliyan**.", sub: "INOV Digital Services konsevwa logo, idantite vizyèl ak sipò kominikasyon ki bay antrepriz ou yon imaj pwofesyonèl, epi ki fè diferans lan." },
       { tag: "Design · Motion · Branding", title: "Yon logo pa ase,\nou bezwen yon **idantite** konplè.", sub: "Logo, anbalaj, motion design, rezo sosyal… Yon inivè vizyèl koyeran ki fè mak ou rekonèt tout kote, nan yon sèl kout je." },
       { tag: "Livrezon 48è – 1 mwa", title: "Vizyèl livre **vit**,\nsan sakrifye kalite a.", sub: "Flyer nan 48è, logo nan 1 semèn, branding konplè nan 1 mwa. Delè klè, respekte, ak 3 wonn revizyon ki enkli." },
-      { tag: "20+ mak · 80+ vizyèl", title: "Deja **20+ mak**\nfè nou konfyans.", sub: "Ann Ayiti ak pi lwen, plis pase 20 antrepriz bati imaj yo avèk nou. Design ki mache sou teren an, pa sèlman sou ekran." },
+      { tag: "20+ mak · 80+ vizyèl", title: "Deja **20+ mak**\nfè nou konfyans.", sub: "Plis pase 20 antrepriz bati imaj yo avèk nou. Design ki mache sou teren an, pa sèlman sou ekran." },
     ],
     ctaPricing: "Gade tarif nou yo",
     ctaQuote: "Mande yon devi gratis",
@@ -44,7 +44,7 @@ const ht: Dict = {
     subtitle: "Nou pa senpleman kreye, nou konprann mache w epi nou konstwi vizyèl ki konvèti.",
     reasons: [
       { title: "Rapidite ekzekisyon", desc: "48è pou yon flyer oswa yon ti montaj. 1 semèn pou yon logo oswa motion design. 1 mwa pou yon branding konplè. Nou respekte delè w yo." },
-      { title: "Pri adapte ak mache a", desc: "Tarif panse pou antrepriz ayisyen ak karayibeyen, san konpwomi sou kalite pwofesyonèl la." },
+      { title: "Pri adapte ak mache a", desc: "Tarif piblik ki klè, adapte ak gwosè pwojè w la, san konpwomi sou kalite pwofesyonèl la." },
       { title: "Kalite pwofesyonèl", desc: "Fichye sous livre an wo rezolisyon, nan fòma ki adapte ak tout sipò dijital ou ak enprime yo." },
       { title: "Sipò WhatsApp dirèk", desc: "Pwojè w swiv an tan reyèl atravè WhatsApp. Nou reponn vit, nou kenbe w enfòme nan chak etap." },
       { title: "Eksperyans entènasyonal", desc: "Nou metrize kòd vizyèl ki mache nan Karayib la ak sou plan entènasyonal." },
@@ -131,7 +131,7 @@ const ht: Dict = {
   portfolio: {
     tag: "Pòtfolyo",
     title: "Reyalizasyon nou yo pa kliyan",
-    subtitle: "Kreyasyon livre bay vrè mak ayisyen, klike sou yon album pou wè tout bagay.",
+    subtitle: "Kreyasyon livre bay vrè mak, klike sou yon album pou wè tout bagay.",
     trust: [
       { n: "20+", l: "mak nou akonpaye" },
       { n: "80+", l: "vizyèl nou livre" },
@@ -271,7 +271,7 @@ const ht: Dict = {
       { q: "Kijan peman an mache?", a: "Nou mande yon akont 70% pou kòmanse pwojè a, rès 30% la peye nan livrezon final la. Peman fèt atravè MonCash, transfè bankè oswa Western Union selon preferans ou." },
       { q: "Konbyen revizyon ki enkli?", a: "Sèvis 28 a 69 $US yo enkli 4 revizyon pou mande nan 3 jou apre livrezon; sa ki 77 a 120 $US yo (ak landing page la) enkli 6 revizyon nan 7 jou; pakè Branding & Idantite a bay 1 revizyon nan 1 mwa. Pi lwen pase sa, revizyon yo faktire nan yon tarif preferansyèl." },
       { q: "Kisa «fenèt revizyon» an ye?", a: "Fenèt revizyon an se delè ou genyen apre livrezon pou voye demann koreksyon ki enkli yo ban nou. Pa egzanp, ak yon fenèt 7 jou, ou ka mande revizyon ou yo nenpòt lè pandan 7 jou ki apre livrezon an; apre delè sa a, pwojè a konsidere kòm apwouve epi tout ti chanjman ki fèt apre yo faktire nan yon tarif preferansyèl. Fenèt sa a ajiste selon rejyon ou: yon tarif ki adapte ak pouvwa acha lokal la vini ak yon fenèt pwopòsyonèl." },
-      { q: "Èske w travay ak kliyan andeyò Ayiti?", a: "Wi! Nou deja livre pwojè pou kliyan Ozetazini, Kanada, Frans ak nan Karayib la. Nou deja akonpaye plis pase 20 mak epi livre plis pase 80 vizyèl, ann Ayiti kou adistans." },
+      { q: "Èske w travay ak kliyan nan peyi etranje?", a: "Wi! Nou deja livre pwojè pou kliyan Ozetazini, Kanada, Frans ak nan Karayib la. Nou deja akonpaye plis pase 20 mak epi livre plis pase 80 vizyèl, ann Ayiti kou adistans." },
       { q: "Èske m ka kòmande menm sèvis la plizyè fwa?", a: "Absoliman. Seksyon Tarif nou an pèmèt ou chwazi kantite ou vle pou chak sèvis. Ou bezwen 3 logo pou diferan mak? Senpleman ajoute kantite 3 epi pwofite rediksyon pa palye yo." },
       { q: "Èske gen rediksyon pou gwo kòmand?", a: "Wi, nou ofri 10% rediksyon apati 5 inite sèvis kòmande, ak 30% rediksyon apati 10 inite. Rediksyon sa yo kalkile otomatikman nan panye a." },
       { q: "Ki fòma fichye w livre?", a: "Nou livre tout fichye sous (AI, PSD, Figma) plis vèsyon final yo an wo rezolisyon (PNG, SVG, PDF) ak fòma web optimize. Pou videyo: MP4 H.264 an 1080p minimòm." },
@@ -334,7 +334,7 @@ const ht: Dict = {
     contact: "Kontak",
     location: "Pétion-Ville, Ayiti\nKliyan ann Ayiti, nan Kanada ak nan lemond antye",
     rights: "Tout dwa rezève.",
-    tagline: "Ayiti · Karayib · Entènasyonal",
+    tagline: "Branding · Design · Motion",
   },
 }
 

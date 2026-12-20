@@ -7,10 +7,10 @@ const it: Dict = {
   loader: { loading: "Caricamento in corso…" },
   hero: {
     slides: [
-      { tag: "Studio di Comunicazione Visiva, Haiti", title: "Il tuo brand merita di più,\nun'immagine che **attira clienti**.", sub: "INOV Digital Services crea logo, identità visive e materiali di comunicazione che danno alla tua azienda un'immagine professionale, e che fa la differenza." },
+      { tag: "Studio di Comunicazione Visiva", title: "Il tuo brand merita di più,\nun'immagine che **attira clienti**.", sub: "INOV Digital Services crea logo, identità visive e materiali di comunicazione che danno alla tua azienda un'immagine professionale, e che fa la differenza." },
       { tag: "Design · Motion · Branding", title: "Un logo non basta,\nti serve un'**identità** completa.", sub: "Logo, packaging, motion design, social… Un universo visivo coerente che rende il tuo brand riconoscibile ovunque, in un colpo d'occhio." },
       { tag: "Consegna 48h – 1 mese", title: "Visual consegnati **in fretta**,\nsenza sacrificare la qualità.", sub: "Flyer in 48h, logo in 1 settimana, branding completo in 1 mese. Tempi chiari e rispettati, con 3 round di revisioni inclusi." },
-      { tag: "20+ brand · 80+ visual", title: "Già **20+ brand**\nsi affidano a noi.", sub: "Ad Haiti e oltre, oltre 20 aziende hanno costruito la loro immagine con noi. Design che funzionano sul campo, non solo sullo schermo." },
+      { tag: "20+ brand · 80+ visual", title: "Già **20+ brand**\nsi affidano a noi.", sub: "Oltre 20 aziende hanno costruito la loro immagine con noi. Design che funzionano sul campo, non solo sullo schermo." },
     ],
     ctaPricing: "Scopri le nostre tariffe",
     ctaQuote: "Richiedi un preventivo gratuito",
@@ -44,7 +44,7 @@ const it: Dict = {
     subtitle: "Non ci limitiamo a creare, comprendiamo il tuo mercato e costruiamo visual che convertono.",
     reasons: [
       { title: "Rapidità di esecuzione", desc: "48h per un flyer o un montaggio semplice. 1 settimana per un logo o un motion design. 1 mese per un branding completo. Rispettiamo le tue scadenze." },
-      { title: "Prezzi adatti al mercato", desc: "Tariffe pensate per le aziende haitiane e caraibiche, senza compromessi sulla qualità professionale." },
+      { title: "Prezzi adatti al mercato", desc: "Tariffe pubbliche e chiare, adatte alle dimensioni del tuo progetto, senza compromessi sulla qualità professionale." },
       { title: "Qualità professionale", desc: "File sorgente consegnati in alta risoluzione, formati adatti a tutti i tuoi supporti digitali e stampa." },
       { title: "Supporto WhatsApp diretto", desc: "Il tuo progetto seguito in tempo reale via WhatsApp. Rispondiamo in fretta e ti teniamo aggiornato a ogni fase." },
       { title: "Esperienza internazionale", desc: "Padroneggiamo i codici visivi che funzionano nei Caraibi e a livello internazionale." },
@@ -131,7 +131,7 @@ const it: Dict = {
   portfolio: {
     tag: "Portfolio",
     title: "Le nostre realizzazioni per cliente",
-    subtitle: "Creazioni consegnate a veri brand haitiani, clicca su un album per vedere tutto.",
+    subtitle: "Creazioni consegnate a veri brand, clicca su un album per vedere tutto.",
     trust: [
       { n: "20+", l: "brand supportati" },
       { n: "80+", l: "visual consegnati" },
@@ -271,7 +271,7 @@ const it: Dict = {
       { q: "Come funziona il pagamento?", a: "Chiediamo un acconto del 70% per avviare il progetto, il saldo del 30% è dovuto alla consegna finale. Il pagamento avviene tramite MonCash, Bank Transfer o Western Union a tua preferenza." },
       { q: "Quante revisioni sono incluse?", a: "I servizi da 28 a 69 $US includono 4 revisioni da richiedere entro 3 giorni dalla consegna; quelli da 77 a 120 $US (e la landing page) includono 6 revisioni entro 7 giorni; il pacchetto Branding & Identità offre 1 revisione entro 1 mese. Oltre, le revisioni sono fatturate a una tariffa preferenziale." },
       { q: "Cos'è la «finestra di revisione»?", a: "La finestra di revisione è il tempo a tua disposizione dopo la consegna per inviarci le richieste di correzioni incluse. Ad esempio, con una finestra di 7 giorni, puoi richiedere le tue revisioni in qualsiasi momento nei 7 giorni successivi alla consegna; trascorso questo termine, il progetto è considerato approvato e le modifiche successive sono fatturate a una tariffa preferenziale. Questa finestra si adatta alla tua regione: una tariffa adeguata al potere d'acquisto locale è accompagnata da una finestra proporzionale." },
-      { q: "Lavorate con clienti fuori da Haiti?", a: "Sì! Abbiamo già consegnato progetti per clienti negli Stati Uniti, in Canada, in Francia e nei Caraibi. Abbiamo già supportato oltre 20 brand e consegnato oltre 80 visual, ad Haiti come a distanza." },
+      { q: "Lavorate con clienti internazionali?", a: "Sì! Abbiamo già consegnato progetti per clienti negli Stati Uniti, in Canada, in Francia e nei Caraibi. Abbiamo già supportato oltre 20 brand e consegnato oltre 80 visual, ad Haiti come a distanza." },
       { q: "Posso ordinare più volte lo stesso servizio?", a: "Assolutamente. La nostra sezione Tariffe ti permette di scegliere la quantità desiderata per ogni servizio. Ti servono 3 loghi per brand diversi? Aggiungi semplicemente la quantità 3 e approfitta degli sconti a scaglioni." },
       { q: "Ci sono sconti per grandi ordini?", a: "Sì, offriamo il 10% di sconto a partire da 5 unità di servizi ordinate, e il 30% di sconto a partire da 10 unità. Questi sconti sono calcolati automaticamente nel carrello." },
       { q: "Quale formato di file consegnate?", a: "Consegniamo tutti i file sorgente (AI, PSD, Figma) più le versioni finali in alta risoluzione (PNG, SVG, PDF) e i formati web ottimizzati. Per i video: MP4 H.264 in 1080p minimo." },
@@ -334,7 +334,7 @@ const it: Dict = {
     contact: "Contatti",
     location: "Pétion-Ville, Haiti\nClienti ad Haiti, in Canada e a livello internazionale",
     rights: "Tutti i diritti riservati.",
-    tagline: "Haiti · Caraibi · Internazionale",
+    tagline: "Branding · Design · Motion",
   },
 }
 

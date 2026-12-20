@@ -7,38 +7,43 @@ import useReducedMotion from "../hooks/useReducedMotion"
 import { useSettings } from "../context/AppSettings"
 import { renderRich } from "../i18n/renderRich"
 
-import rosie from "../imports/Cocktail_Rosie.webp"
-import physio from "../imports/Physio_Haiti__1_.webp"
+import rosie from "../imports/Rosie_Cocktail.webp"
+import missMister from "../imports/1-1_jpg.webp"
 import sdi from "../imports/4-1.webp"
+import candle from "../imports/2-3.webp"
+import tchyca from "../imports/5-4.webp"
 import parrots from "../imports/2_jpg.webp"
 
+// Chosen for visual impact and variety: product, event, identity, workshop, packaging, education.
 const SHOWCASE = [
   { id: "rosie", client: "Rosie Cocktail", image: rosie },
-  { id: "physio", client: "Physio Haïti", image: physio },
+  { id: "miss-mister-renaissance", client: "Miss & Mister Renaissance", image: missMister },
   { id: "sdi", client: "SDI", image: sdi },
+  { id: "ralines-cosmetics", client: "Raline's Cosmetics", image: candle },
+  { id: "tchyca", client: "TCHYCA", image: tchyca },
   { id: "parrots", client: "Parrots", image: parrots },
 ] as const
 
 const COPY = {
-  fr: ["Logos, flyers et vidéos pour **Haïti et sa diaspora**.", "Découvrez nos réalisations et racontez-nous ce que vous voulez créer pour votre marque, votre produit ou votre événement.", "Parler de mon projet"],
-  en: ["Logos, flyers and videos for **Haiti and its diaspora**.", "Explore our work and tell us what you’d like to create for your brand, product or event.", "Tell us about your project"],
-  es: ["Logos, folletos y videos para **Haití y su diáspora**.", "Descubre nuestros proyectos y cuéntanos qué te gustaría crear para tu marca, producto o evento.", "Hablar de mi proyecto"],
-  ht: ["Logo, flyer ak videyo pou **Ayiti ak dyaspora a**.", "Gade sa nou deja reyalize epi di nou sa w ta renmen kreye pou mak, pwodwi oswa evènman w.", "Pale de pwojè mwen"],
-  pt: ["Logotipos, flyers e vídeos para **o Haiti e sua diáspora**.", "Veja nossos trabalhos e conte o que você quer criar para sua marca, produto ou evento.", "Falar sobre meu projeto"],
-  it: ["Loghi, volantini e video per **Haiti e la sua diaspora**.", "Scopri i nostri lavori e raccontaci cosa vuoi creare per il tuo marchio, prodotto o evento.", "Parlare del mio progetto"],
-  de: ["Logos, Flyer und Videos für **Haiti und seine Diaspora**.", "Entdecke unsere Arbeiten und erzähl uns, was du für deine Marke, dein Produkt oder deine Veranstaltung gestalten möchtest.", "Über mein Projekt sprechen"],
-  ar: ["شعارات ومنشورات وفيديوهات **لهايتي وأبنائها في المهجر**.", "اطّلع على أعمالنا وأخبرنا بما ترغب في تصميمه لعلامتك التجارية أو منتجك أو فعاليتك.", "لنتحدث عن مشروعي"],
+  fr: ["Une image de marque qui **inspire confiance** dès le premier regard.", "Logos, flyers, vidéos et motion design. Racontez-nous votre projet simplement : on vous guide de l’idée à la livraison, sans jargon.", "Parler de mon projet"],
+  en: ["A brand image that **earns trust** at first glance.", "Logos, flyers, videos and motion design. Tell us about your project in simple words: we guide you from idea to delivery, no jargon.", "Tell us about your project"],
+  es: ["Una imagen de marca que **inspira confianza** desde el primer vistazo.", "Logos, folletos, videos y motion design. Cuéntanos tu proyecto con palabras sencillas: te guiamos de la idea a la entrega, sin jerga.", "Hablar de mi proyecto"],
+  ht: ["Yon imaj mak ki **bay konfyans** depi premye gade a.", "Logo, flyer, videyo ak motion design. Di nou pwojè w la ak mo senp: nou gide w depi lide a jiska livrezon, san jagon.", "Pale de pwojè mwen"],
+  pt: ["Uma imagem de marca que **inspira confiança** à primeira vista.", "Logotipos, flyers, vídeos e motion design. Conte seu projeto com palavras simples: guiamos você da ideia à entrega, sem jargão.", "Falar sobre meu projeto"],
+  it: ["Un’immagine di marca che **ispira fiducia** al primo sguardo.", "Loghi, volantini, video e motion design. Raccontaci il tuo progetto con parole semplici: ti guidiamo dall’idea alla consegna, senza gergo.", "Parlare del mio progetto"],
+  de: ["Ein Markenauftritt, der **Vertrauen weckt**, schon auf den ersten Blick.", "Logos, Flyer, Videos und Motion Design. Erzähl uns einfach von deinem Projekt: Wir begleiten dich von der Idee bis zur Lieferung, ohne Fachjargon.", "Über mein Projekt sprechen"],
+  ar: ["صورة علامة تجارية **تبني الثقة** من النظرة الأولى.", "شعارات ومنشورات وفيديوهات وموشن ديزاين. احكِ لنا عن مشروعك بكلمات بسيطة: نرافقك من الفكرة إلى التسليم، دون مصطلحات معقدة.", "لنتحدث عن مشروعي"],
 } as const
 
 const CAPTIONS = {
-  fr: ["Une étiquette pour lancer une saveur de cocktail.", "Une affiche pour annoncer un séminaire professionnel.", "Une identité visuelle mise en situation sur une enseigne.", "Un visuel pour faire connaître des cours de langue."],
-  en: ["A label for a new cocktail flavour.", "A poster announcing a professional seminar.", "A visual identity applied to signage.", "A visual promoting language classes."],
-  es: ["Una etiqueta para un nuevo sabor de cóctel.", "Un cartel para anunciar un seminario profesional.", "Una identidad visual aplicada a un letrero.", "Una pieza para promocionar cursos de idiomas."],
-  ht: ["Yon etikèt pou yon nouvo gou koktèl.", "Yon afich pou anonse yon seminè pwofesyonèl.", "Yon idantite vizyèl sou yon ansèy.", "Yon vizyèl pou fè moun konnen kou lang yo."],
-  pt: ["Um rótulo para um novo sabor de coquetel.", "Um cartaz para divulgar um seminário profissional.", "Uma identidade visual aplicada à sinalização.", "Uma peça para divulgar aulas de idiomas."],
-  it: ["Un’etichetta per un nuovo gusto di cocktail.", "Una locandina per annunciare un seminario professionale.", "Un’identità visiva applicata a un’insegna.", "Una grafica per promuovere corsi di lingua."],
-  de: ["Ein Etikett für eine neue Cocktailsorte.", "Ein Plakat für ein Fachseminar.", "Ein visuelles Erscheinungsbild auf einem Firmenschild.", "Ein Motiv zur Bewerbung von Sprachkursen."],
-  ar: ["ملصق لنكهة كوكتيل جديدة.", "ملصق للإعلان عن ندوة مهنية.", "هوية بصرية مطبقة على لافتة.", "تصميم للترويج لدورات اللغة."],
+  fr: ["Un visuel produit qui met une boisson en scène.", "Une affiche d’événement élégante pour un concours.", "Une identité visuelle mise en situation sur une enseigne.", "Un flyer d’atelier qui donne envie de s’inscrire.", "Une étiquette gourmande pour un produit artisanal.", "Un visuel pour faire connaître des cours de langue."],
+  en: ["A product visual that stages a drink.", "An elegant event poster for a pageant.", "A visual identity applied to signage.", "A workshop flyer that makes people want to sign up.", "An appetising label for a handmade product.", "A visual promoting language classes."],
+  es: ["Un visual de producto que pone en escena una bebida.", "Un cartel de evento elegante para un concurso.", "Una identidad visual aplicada a un letrero.", "Un flyer de taller que invita a inscribirse.", "Una etiqueta apetecible para un producto artesanal.", "Una pieza para promocionar cursos de idiomas."],
+  ht: ["Yon vizyèl pwodwi ki mete yon bwason an valè.", "Yon afich evènman elegan pou yon konkou.", "Yon idantite vizyèl sou yon ansèy.", "Yon flyer atelye ki bay moun anvi enskri.", "Yon etikèt ki fè bouch dlo pou yon pwodwi atizanal.", "Yon vizyèl pou fè moun konnen kou lang yo."],
+  pt: ["Um visual de produto que valoriza uma bebida.", "Um cartaz de evento elegante para um concurso.", "Uma identidade visual aplicada à sinalização.", "Um flyer de oficina que dá vontade de se inscrever.", "Um rótulo apetitoso para um produto artesanal.", "Uma peça para divulgar aulas de idiomas."],
+  it: ["Un visual di prodotto che valorizza una bevanda.", "Una locandina elegante per un concorso.", "Un’identità visiva applicata a un’insegna.", "Un flyer per laboratori che invita a iscriversi.", "Un’etichetta golosa per un prodotto artigianale.", "Una grafica per promuovere corsi di lingua."],
+  de: ["Ein Produktvisual, das ein Getränk in Szene setzt.", "Ein elegantes Veranstaltungsplakat für einen Wettbewerb.", "Ein visuelles Erscheinungsbild auf einem Firmenschild.", "Ein Workshop-Flyer, der zur Anmeldung motiviert.", "Ein appetitliches Etikett für ein handgemachtes Produkt.", "Ein Motiv zur Bewerbung von Sprachkursen."],
+  ar: ["تصميم منتج يُبرز مشروباً.", "ملصق فعالية أنيق لمسابقة.", "هوية بصرية مطبقة على لافتة.", "فلاير لورشة عمل يشجع على التسجيل.", "ملصق شهي لمنتج حرفي.", "تصميم للترويج لدورات اللغة."],
 } as const
 
 // Animated count-up for the hero stat numbers. Eases from 0 to `end` on mount;
