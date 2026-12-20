@@ -13,8 +13,9 @@ import sdi from "../imports/4-1.webp"
 import oxeBeerWings from "../imports/2-2_jpg.webp"
 import sdiBrandBoard from "../imports/1-3_jpg.webp"
 import parrots from "../imports/2_jpg.webp"
+import physioBirthdayMassage from "../imports/10_png.webp"
 
-// Chosen for visual impact and variety: product, event, signage, food, branding, education.
+// Chosen for visual impact and variety: product, event, signage, food, branding, education, wellness.
 const SHOWCASE = [
   { id: "rosie", client: "Rosie Cocktail", image: rosie },
   { id: "miss-mister-renaissance", client: "Miss & Mister Renaissance", image: missMister },
@@ -22,6 +23,7 @@ const SHOWCASE = [
   { id: "oxe-food", client: "OXÉ Food", image: oxeBeerWings },
   { id: "sdi", client: "SDI", image: sdiBrandBoard },
   { id: "parrots", client: "Parrots", image: parrots },
+  { id: "physio", client: "PhysioHaiti", image: physioBirthdayMassage },
 ] as const
 
 const COPY = {
@@ -36,14 +38,14 @@ const COPY = {
 } as const
 
 const CAPTIONS = {
-  fr: ["Un visuel produit qui met une boisson en scène.", "Une affiche d’événement élégante pour un concours.", "Une identité visuelle mise en situation sur une enseigne.", "Un flyer gourmand pour le « Spécial Bière & Wings ».", "Logo, couleurs et typographies réunis sur une planche de marque.", "Un visuel pour faire connaître des cours de langue."],
-  en: ["A product visual that stages a drink.", "An elegant event poster for a pageant.", "A visual identity applied to signage.", "A mouthwatering flyer for a beer and wings special.", "A brand board bringing together the logo, colours and typography.", "A visual promoting language classes."],
-  es: ["Un visual de producto que pone en escena una bebida.", "Un cartel de evento elegante para un concurso.", "Una identidad visual aplicada a un letrero.", "Un folleto apetecible para una promoción de cerveza y alitas.", "Una lámina de marca que reúne el logotipo, los colores y las tipografías.", "Una pieza para promocionar cursos de idiomas."],
-  ht: ["Yon vizyèl pwodwi ki mete yon bwason an valè.", "Yon afich evènman elegan pou yon konkou.", "Yon idantite vizyèl sou yon ansèy.", "Yon afich ki fè bouch dlo pou yon pwomosyon byè ak zèl poul.", "Yon planch ki rasanble logo, koulè ak polis mak la.", "Yon vizyèl pou fè moun konnen kou lang yo."],
-  pt: ["Um visual de produto que valoriza uma bebida.", "Um cartaz de evento elegante para um concurso.", "Uma identidade visual aplicada à sinalização.", "Um flyer apetitoso para uma promoção de cerveja e asas de frango.", "Um painel de marca que reúne logotipo, cores e tipografia.", "Uma peça para divulgar aulas de idiomas."],
-  it: ["Un visual di prodotto che valorizza una bevanda.", "Una locandina elegante per un concorso.", "Un’identità visiva applicata a un’insegna.", "Un volantino invitante per una promozione di birra e alette di pollo.", "Una tavola di marca che riunisce logo, colori e tipografia.", "Una grafica per promuovere corsi di lingua."],
-  de: ["Ein Produktvisual, das ein Getränk in Szene setzt.", "Ein elegantes Veranstaltungsplakat für einen Wettbewerb.", "Ein visuelles Erscheinungsbild auf einem Firmenschild.", "Ein appetitlicher Flyer für ein Bier-und-Chicken-Wings-Angebot.", "Eine Markenübersicht mit Logo, Farben und Typografie.", "Ein Motiv zur Bewerbung von Sprachkursen."],
-  ar: ["تصميم منتج يُبرز مشروباً.", "ملصق فعالية أنيق لمسابقة.", "هوية بصرية مطبقة على لافتة.", "منشور ترويجي شهي لعرض البيرة وأجنحة الدجاج.", "لوحة هوية بصرية تجمع الشعار والألوان والخطوط.", "تصميم للترويج لدورات اللغة."],
+  fr: ["Un visuel produit qui met une boisson en scène.", "Une affiche d’événement élégante pour un concours.", "Une identité visuelle mise en situation sur une enseigne.", "Un flyer gourmand pour le « Spécial Bière & Wings ».", "Logo, couleurs et typographies réunis sur une planche de marque.", "Un visuel pour faire connaître des cours de langue.", "Un flyer festif qui présente quatre forfaits de massage d’anniversaire."],
+  en: ["A product visual that stages a drink.", "An elegant event poster for a pageant.", "A visual identity applied to signage.", "A mouthwatering flyer for a beer and wings special.", "A brand board bringing together the logo, colours and typography.", "A visual promoting language classes.", "A festive flyer showcasing four birthday massage packages."],
+  es: ["Un visual de producto que pone en escena una bebida.", "Un cartel de evento elegante para un concurso.", "Una identidad visual aplicada a un letrero.", "Un folleto apetecible para una promoción de cerveza y alitas.", "Una lámina de marca que reúne el logotipo, los colores y las tipografías.", "Una pieza para promocionar cursos de idiomas.", "Un folleto festivo que presenta cuatro paquetes de masaje para cumpleaños."],
+  ht: ["Yon vizyèl pwodwi ki mete yon bwason an valè.", "Yon afich evènman elegan pou yon konkou.", "Yon idantite vizyèl sou yon ansèy.", "Yon afich ki fè bouch dlo pou yon pwomosyon byè ak zèl poul.", "Yon planch ki rasanble logo, koulè ak polis mak la.", "Yon vizyèl pou fè moun konnen kou lang yo.", "Yon afich fèt ki prezante kat pakè masaj pou anivèsè."],
+  pt: ["Um visual de produto que valoriza uma bebida.", "Um cartaz de evento elegante para um concurso.", "Uma identidade visual aplicada à sinalização.", "Um flyer apetitoso para uma promoção de cerveja e asas de frango.", "Um painel de marca que reúne logotipo, cores e tipografia.", "Uma peça para divulgar aulas de idiomas.", "Um flyer festivo que apresenta quatro pacotes de massagem para aniversários."],
+  it: ["Un visual di prodotto che valorizza una bevanda.", "Una locandina elegante per un concorso.", "Un’identità visiva applicata a un’insegna.", "Un volantino invitante per una promozione di birra e alette di pollo.", "Una tavola di marca che riunisce logo, colori e tipografia.", "Una grafica per promuovere corsi di lingua.", "Un volantino festoso che presenta quattro pacchetti di massaggi per il compleanno."],
+  de: ["Ein Produktvisual, das ein Getränk in Szene setzt.", "Ein elegantes Veranstaltungsplakat für einen Wettbewerb.", "Ein visuelles Erscheinungsbild auf einem Firmenschild.", "Ein appetitlicher Flyer für ein Bier-und-Chicken-Wings-Angebot.", "Eine Markenübersicht mit Logo, Farben und Typografie.", "Ein Motiv zur Bewerbung von Sprachkursen.", "Ein festlicher Flyer mit vier Massagepaketen zum Geburtstag."],
+  ar: ["تصميم منتج يُبرز مشروباً.", "ملصق فعالية أنيق لمسابقة.", "هوية بصرية مطبقة على لافتة.", "منشور ترويجي شهي لعرض البيرة وأجنحة الدجاج.", "لوحة هوية بصرية تجمع الشعار والألوان والخطوط.", "تصميم للترويج لدورات اللغة.", "منشور احتفالي يعرض أربع باقات تدليك لأعياد الميلاد."],
 } as const
 
 // Animated count-up for the hero stat numbers. Eases from 0 to `end` on mount;
