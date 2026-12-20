@@ -3,7 +3,7 @@ import { lazy, Suspense, type ReactNode } from "react"
 import RootLayout from "./layout/RootLayout"
 import Home from "./pages/Home"
 import RouteError from "./components/RouteError"
-import BriefLoading from "./components/orderform/BriefLoading"
+import Loader from "./components/Loader"
 
 // Home stays eager (it's the landing page / LCP). Everything else is code-split
 // so transactional & back-office routes don't ship in the initial bundle.
@@ -25,8 +25,7 @@ const PricingGallery = lazy(() => import("./pages/PricingGallery"))
 const Designer = lazy(() => import("./pages/Designer"))
 const Collaborateur = lazy(() => import("./pages/Collaborateur"))
 
-// Minimal fallback, keeps layout height stable while a route chunk loads.
-const L = (node: ReactNode) => <Suspense fallback={<div style={{ minHeight: "60vh" }} />}>{node}</Suspense>
+const L = (node: ReactNode) => <Suspense fallback={<Loader />}>{node}</Suspense>
 
 export const router = createBrowserRouter([
   { path: "/admin", element: L(<Admin />), errorElement: <RouteError /> },
@@ -43,7 +42,7 @@ export const router = createBrowserRouter([
       { path: "blog/:slug", element: L(<BlogArticle />) },
       { path: "paiement", element: L(<Payer />) },
       { path: "compte", element: L(<Compte />) },
-      { path: "brief/:service", element: <Suspense fallback={<BriefLoading />}><Brief /></Suspense> },
+      { path: "brief/:service", element: <Suspense fallback={<Loader brief />}><Brief /></Suspense> },
       { path: "formation", element: L(<Formation />) },
       { path: "formation/:slug", element: L(<FormationDetail />) },
       { path: "portfolio", element: L(<PricingGallery />) },

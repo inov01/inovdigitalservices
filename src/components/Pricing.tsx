@@ -16,6 +16,7 @@ import { watchPortfolioServices } from "../lib/portfolioQuote"
 import { buildProformaSheet, escHtml } from "../lib/proformaSheet"
 import ServiceConfigurator from "./ServiceConfigurator"
 import PricingVisual from "./PricingVisual"
+import { LoadingLogo } from "./Loader"
 import { hasGalleryWorks } from "../data/pricingGallery"
 import logo from "../imports/logo.webp"
 
@@ -1209,8 +1210,9 @@ export default function Pricing() {
                     opacity: sending ? 0.7 : 1,
                   }}
                 >
-                  {sending ? t.pricing.sendingProforma : <><Mail size={15} />{t.pricing.requestProforma}</>}
+                  {sending ? <><LoadingLogo compact /> {t.pricing.sendingProforma}</> : <><Mail size={15} />{t.pricing.requestProforma}</>}
                 </button>
+                <span role="status" className="sr-only">{sending ? t.pricing.sendingProforma : ""}</span>
 
                 {/* ── Fermer ── */}
                 <button

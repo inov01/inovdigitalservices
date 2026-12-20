@@ -8,6 +8,7 @@ import { conversationReply, serviceGuide } from "../../data/orderForms/conversat
 import { track } from "../../lib/analytics"
 import { api } from "../../lib/api"
 import { quickQuoteDetails } from "../../lib/orderForm"
+import { LoadingLogo } from "../Loader"
 
 const FIELD = "w-full min-w-0 rounded-xl border border-[var(--ds-border)] bg-[var(--ds-bg)] px-3 py-2.5 text-base"
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ds-accent-text)]"
@@ -119,8 +120,9 @@ export default function QuickQuote({ service, param }: { service: PricingService
                 {error && <p role="alert" className="text-sm font-semibold text-[var(--ds-danger)]">{error}</p>}
                 <div className="flex flex-wrap items-center gap-3">
                   <button type="submit" className={`btn-orange inline-flex min-h-11 items-center gap-2 ${FOCUS}`} disabled={status === "sending"}>
-                    <Send size={16} aria-hidden="true" /> {status === "sending" ? "Envoi en cours…" : "Envoyer ma demande"}
+                    {status === "sending" ? <><LoadingLogo compact /> Envoi en cours…</> : <><Send size={16} aria-hidden="true" /> Envoyer ma demande</>}
                   </button>
+                  <span role="status" className="sr-only">{status === "sending" ? "Envoi en cours…" : ""}</span>
                   <Link to={`/brief/${param}`} className={`inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--ds-accent-text)] underline ${FOCUS}`}>
                     Ouvrir le brief détaillé <ArrowRight size={16} aria-hidden="true" />
                   </Link>

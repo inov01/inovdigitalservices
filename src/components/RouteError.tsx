@@ -1,7 +1,8 @@
-import { useEffect } from "react"
-import { useRouteError, isRouteErrorResponse, useNavigate, Link } from "react-router"
+import { useEffect, useState } from "react"
+import { useRouteError, isRouteErrorResponse, Link } from "react-router"
 import { AlertTriangle, RotateCcw, Home } from "lucide-react"
 import { useSettings } from "../context/AppSettings"
+import { LoadingLogo } from "./Loader"
 
 // Route-level error UI for react-router's `errorElement`. The class ErrorBoundary
 // in main.tsx only catches errors ABOVE the router; the data router intercepts
@@ -20,8 +21,8 @@ const COPY: Record<string, { label: string; title: string; sub: string; retry: s
 
 export default function RouteError() {
   const error = useRouteError()
-  const navigate = useNavigate()
-  const { lang } = useSettings()
+  const [retrying, setRetrying] = useState(false)
+  const { lang, t } = useSettings()
   const c = COPY[lang] ?? COPY.fr
   const isRtl = lang === "ar"
 
@@ -33,6 +34,16 @@ export default function RouteError() {
     // In production, wire this to your logging/monitoring service (e.g. Sentry).
     if (import.meta.env?.DEV) console.error("Route error:", error)
   }, [c.title, error])
+
+  useEffect(() => {
+    if (!retrying) return
+    // Paint the pending state before the browser starts the actual reload.
+    let reload = 0
+    const paint = requestAnimationFrame(() => {
+      reload = requestAnimationFrame(() => window.location.reload())
+    })
+    return () => { cancelAnimationFrame(paint); cancelAnimationFrame(reload) }
+  }, [retrying])
 
   return (
     <section
@@ -96,21 +107,23 @@ export default function RouteError() {
 
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
           <button
-            onClick={() => navigate(0)}
+            type="button"
+            disabled={retrying}
+            onClick={() => setRetrying(true)}
             style={{
               display: "inline-flex", alignItems: "center", gap: 8,
               padding: "13px 28px", borderRadius: "var(--r-full)",
               background: "#fff", color: "var(--ds-ink)",
               fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 700,
-              border: "none", cursor: "pointer",
+              border: "none", cursor: retrying ? "wait" : "pointer",
               boxShadow: "0 4px 20px rgba(0,0,0,0.3)",
               transition: "transform 0.2s, box-shadow 0.2s",
             }}
             onMouseEnter={(e) => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 8px 28px rgba(0,0,0,0.4)" }}
             onMouseLeave={(e) => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "0 4px 20px rgba(0,0,0,0.3)" }}
           >
-            <RotateCcw size={16} aria-hidden="true" />
-            {c.retry}
+            {retrying ? <LoadingLogo compact /> : <RotateCcw size={16} aria-hidden="true" />}
+            {retrying ? t.loader.loading : c.retry}
           </button>
 
           <Link
@@ -131,6 +144,7 @@ export default function RouteError() {
             {c.home}
           </Link>
         </div>
+        <span role="status" className="sr-only">{retrying ? t.loader.loading : ""}</span>
       </div>
     </section>
   )

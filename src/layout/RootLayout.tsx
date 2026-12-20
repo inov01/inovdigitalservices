@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react"
 import { Outlet, useLocation, useNavigate } from "react-router"
 import { SiWhatsapp } from "../components/SocialIcons"
-import Loader from "../components/Loader"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
 import AnnouncementBar from "../components/AnnouncementBar"
@@ -26,7 +25,6 @@ const SKIP_TO_CONTENT: Record<string, string> = {
 }
 
 export default function RootLayout() {
-  const [loading, setLoading] = useState(true)
   const location = useLocation()
   const navigate = useNavigate()
   const { lang } = useSettings()
@@ -36,12 +34,6 @@ export default function RootLayout() {
   useEffect(() => {
     if (location.pathname === "/") applySeo(lang)
   }, [location.pathname, lang])
-
-  useEffect(() => {
-    // Hide the loader after the first paint, don't wait on fonts.ready which can hang.
-    const raf = requestAnimationFrame(() => setLoading(false))
-    return () => cancelAnimationFrame(raf)
-  }, [])
 
   // Reading-progress bar
   const [scrollPct, setScrollPct] = useState(0)
@@ -132,8 +124,6 @@ export default function RootLayout() {
         role="presentation"
         style={{ width: `${scrollPct}%`, background: "linear-gradient(90deg, var(--ds-accent), var(--ds-accent-hover))" }}
       />
-
-      <Loader visible={loading} />
 
       <Header />
       <AnnouncementBanner />

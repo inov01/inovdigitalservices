@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react"
 import { useParams } from "react-router"
 import { resolveService } from "../lib/orderForm"
-import BriefLoading from "../components/orderform/BriefLoading"
+import Loader from "../components/Loader"
 
 const Brief = lazy(() => import("./Brief"))
 const OrderForm = lazy(() => import("./OrderForm"))
@@ -11,5 +11,5 @@ const OrderForm = lazy(() => import("./OrderForm"))
 export default function BriefRouter() {
   const { service = "" } = useParams()
   const target = resolveService(service)
-  return <Suspense fallback={target ? <BriefLoading /> : null}>{target ? <OrderForm service={target} param={service} /> : <Brief />}</Suspense>
+  return <Suspense fallback={<Loader brief />}>{target ? <OrderForm service={target} param={service} /> : <Brief />}</Suspense>
 }

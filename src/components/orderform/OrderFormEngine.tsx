@@ -14,6 +14,7 @@ import {
 } from "../../lib/orderForm"
 import { useContentImage } from "../SiteContentProvider"
 import StyleArt from "./StyleArt"
+import { LoadingLogo } from "../Loader"
 
 const ALLOWED = /\.(png|jpe?g|webp|gif|svg|pdf|docx?|xlsx?|pptx?|txt|zip|ai|psd|eps|mp4|mov|mp3|wav)$/i
 const font: CSSProperties = { fontFamily: "'Outfit', sans-serif" }
@@ -34,6 +35,7 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
   const [linkDraft, setLinkDraft] = useState("")
   const [restored, setRestored] = useState(false)
   const [busy, setBusy] = useState<"" | "uploading" | "sending">("")
+  const sendingLabel = busy === "uploading" ? "Envoi des fichiers…" : "Envoi en cours…"
   const [done, setDone] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
   const fileInput = useRef<HTMLInputElement>(null)
@@ -335,12 +337,13 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
           <button type="button" disabled={at === 0 || !!busy} onClick={() => { setPreviousAnswer(null); setIndex(at - 1) }} style={{ ...pillBtn, opacity: at === 0 ? 0.4 : 1 }}><ArrowLeft size={16} aria-hidden="true" /> Retour</button>
           {isRecap ? (
             <button type="button" className="btn-orange" disabled={!!busy} onClick={() => void submit()} style={{ flex: 1, display: "inline-flex", justifyContent: "center", alignItems: "center", gap: 8 }}>
-              <Send size={16} aria-hidden="true" /> {busy === "uploading" ? "Envoi des fichiers…" : busy ? "Envoi…" : "Envoyer ma demande"}
+              {busy ? <LoadingLogo compact /> : <Send size={16} aria-hidden="true" />} {busy ? sendingLabel : "Envoyer ma demande"}
             </button>
           ) : (
             <button type="button" className="btn-orange" onClick={next} style={{ flex: 1, display: "inline-flex", justifyContent: "center", alignItems: "center", gap: 8 }}>{q.type === "intro" ? "Commençons" : q.type === "refine" ? "Ajouter des détails" : "Continuer"} <ArrowRight size={16} aria-hidden="true" /></button>
           )}
         </div>
+        <span role="status" className="sr-only">{busy ? sendingLabel : ""}</span>
         {optionalPhase && !isRecap && (
           <button type="button" onClick={() => { setPreviousAnswer(null); setIndex(recapAt) }} className="mt-2 w-full cursor-pointer border-0 bg-transparent p-2 text-sm font-bold text-[var(--ds-accent-text)] underline">
             {q.type === "refine" ? "Envoyer ma demande maintenant" : "Passer au récapitulatif"}

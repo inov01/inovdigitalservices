@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from "react"
+import { LoadingLogo } from "./Loader"
 import { useForm, ValidationError } from "@formspree/react"
 import { CheckCircle2, ArrowRight, Mail, ChevronDown, X, FileText } from "lucide-react"
 import { SiWhatsapp, SiInstagram } from "./SocialIcons"
@@ -378,8 +379,9 @@ export default function Contact() {
                 )}
 
                 <button type="submit" className="btn-orange" disabled={fsState.submitting} style={{ opacity: fsState.submitting ? 0.7 : 1 }}>
-                  {fsState.submitting ? t.contact.sending : <>{t.contact.send} <ArrowRight size={17} /></>}
+                  {fsState.submitting ? <><LoadingLogo compact /> {t.contact.sending}</> : <>{t.contact.send} <ArrowRight size={17} /></>}
                 </button>
+                <span role="status" className="sr-only">{fsState.submitting ? t.contact.sending : ""}</span>
               </form>
             )}
           </div>

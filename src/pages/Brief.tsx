@@ -6,6 +6,7 @@ import { applyPageMeta } from "../lib/seo"
 import { track } from "../lib/analytics"
 import { api, type BriefAttachment } from "../lib/api"
 import { supabase } from "../lib/supabaseClient"
+import { LoadingLogo } from "../components/Loader"
 import {
   serviceBySlug, fieldsFor, briefStr, type BriefField,
 } from "../data/briefs"
@@ -255,8 +256,9 @@ export default function Brief() {
           {error && <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 600, color: "#dc2626", margin: 0 }}>{error}</p>}
 
           <button type="submit" disabled={busy} className="btn-orange" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, opacity: busy ? 0.7 : 1, cursor: busy ? "wait" : "pointer" }}>
-            <Send size={16} /> {phase === "uploading" ? t("ui.uploading") : busy ? t("ui.submitting") : t("ui.submit")}
+            {busy ? <LoadingLogo compact /> : <Send size={16} aria-hidden="true" />} {phase === "uploading" ? t("ui.uploading") : busy ? t("ui.submitting") : t("ui.submit")}
           </button>
+          <span role="status" className="sr-only">{busy ? t(phase === "uploading" ? "ui.uploading" : "ui.submitting") : ""}</span>
         </form>
       </div>
     </section>
