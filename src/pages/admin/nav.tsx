@@ -11,7 +11,7 @@ export type Tab =
   | "home"
   | "leads" | "payments" | "reviews" | "documents"
   | "content" | "pricing" | "services" | "portfolio" | "blog" | "formation" | "collaborateurs"
-  | "newsletter" | "campaigns" | "reminder-emails" | "links" | "social"
+  | "newsletter" | "campaigns" | "reminder-emails" | "email-previews" | "links" | "social"
   | "assistant" | "reminders" | "procedures" | "eventualites" | "scripts"
   | "settings" | "cv"
 
@@ -60,6 +60,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { key: "newsletter", label: "Newsletter", icon: <Mail {...ic} />, hint: "abonnés" },
       { key: "campaigns", label: "Campagnes e-mail", icon: <Send {...ic} /> },
       { key: "reminder-emails", label: "Relances e-mail", icon: <Bell {...ic} />, hint: "devis paiement formation client inactif" },
+      { key: "email-previews", label: "Aperçus e-mail", icon: <Mail {...ic} />, hint: "modèles client notifications internes sans envoi" },
       { key: "links", label: "Liens à partager", icon: <Link2 {...ic} /> },
       { key: "social", label: "Réponses sociales", icon: <MessagesSquare {...ic} />, hint: "instagram facebook commentaires dm faq réponses vidéo" },
     ],
@@ -120,6 +121,7 @@ export const DESCRIPTIONS: Record<Tab, string> = {
   newsletter: "Consultez et gérez les abonnés à la newsletter.",
   campaigns: "Composez et envoyez des campagnes e-mail.",
   "reminder-emails": "Relances automatiques par e-mail : devis, paiement, formation, clients inactifs.",
+  "email-previews": "Comparez les messages clients et internes sur ordinateur et mobile, sans les envoyer.",
   links: "Liens prêts à partager avec vos clients et sur les réseaux.",
   social: "Réponses types pour commentaires et messages sur les réseaux sociaux.",
   assistant: "Votre assistant IA pour rédiger, reformuler et brainstormer.",

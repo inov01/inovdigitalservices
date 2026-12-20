@@ -1,5 +1,6 @@
 import type { Context, Hono } from "npm:hono";
 import type { SupabaseClient, User } from "jsr:@supabase/supabase-js@2.49.8";
+import { renderEmail, type EmailBrand } from "./emailTemplates.ts";
 
 const LABELS = {
   approved: "Votre candidature est approuvée. Votre statut est visible dans votre compte INOV.",
@@ -16,6 +17,7 @@ type Dependencies = {
   db: SupabaseClient;
   requireAdmin: (c: Context) => Promise<User | Response>;
   sendMail: (message: { to: string; subject: string; html: string; text: string }) => Promise<void>;
+  emailBrand: EmailBrand;
 };
 
 // The token is read here only after Supabase Auth has validated it in requireAdmin.
@@ -26,7 +28,7 @@ function isAal2(header: string | undefined) {
   } catch { return false; }
 }
 
-export function registerFreelanceRoutes(app: Hono, prefix: string, { db, requireAdmin, sendMail }: Dependencies) {
+export function registerFreelanceRoutes(app: Hono, prefix: string, { db, requireAdmin, sendMail, emailBrand }: Dependencies) {
   const path = `${prefix}/freelance-admin`;
 
   app.use(`${path}/*`, async (c, next) => {
@@ -115,7 +117,7 @@ export function registerFreelanceRoutes(app: Hono, prefix: string, { db, require
       const recipient = data?.user;
       const text = LABELS[event.status as keyof typeof LABELS];
       if (error || !recipient?.email || !recipient.email_confirmed_at || !text) throw new Error("notification unavailable");
-      await sendMail({ to: recipient.email, subject: "INOV Digital Services — Statut de votre candidature freelance", text, html: `<p>${text}</p>` });
+      await sendMail({ to: recipient.email, subject: "INOV Digital Services — Statut de votre candidature freelance", text, html: renderEmail(emailBrand, { title: "Statut de votre candidature", label: "Collaboration", paragraphs: [text] }) });
       state = "sent";
     } catch { /* Keep the decision and let the admin retry the notification. */ }
     const { error } = await db.from("freelance_reviews").update({ email_state: state }).eq("id", id).eq("email_state", "sending");

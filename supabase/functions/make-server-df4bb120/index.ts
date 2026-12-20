@@ -6,6 +6,7 @@ import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 import * as kv from "./kv_store.tsx";
 import { registerFreelanceRoutes } from "./freelance.ts";
 import { registerSiteContentRoutes } from "./siteContent.ts";
+import { addDocumentEmailHeader, buildFollowUpHtml, buildProformaEmailHtml, renderEmail, type EmailMessage } from "./emailTemplates.ts";
 
 // Primary site server for INOV Digital Services.
 // Public routes (site → server) are authenticated only with the anon key at the
@@ -122,6 +123,8 @@ const SITE_URL = (Deno.env.get("SITE_URL") ?? "https://inov-digital-services.ver
 // PNG (not WebP): Outlook desktop, Yahoo, AOL and several mobile clients do not
 // render WebP, which left the logo as a broken-image box in many inboxes.
 const EMAIL_LOGO = `${SITE_URL}/email-logo.png`;
+const EMAIL_BRAND = { siteUrl: SITE_URL, name: Deno.env.get("BUSINESS_NAME") ?? "INOV Digital Services" };
+const notificationEmail = (message: EmailMessage) => renderEmail(EMAIL_BRAND, { label: "Notification interne", ...message });
 
 // Shared secret guarding the scheduled-newsletter dispatch endpoint (called by a
 // cron job, not an admin session). No secret set ⇒ dispatch is disabled.
@@ -859,55 +862,8 @@ async function sendReceiptEmail(lead: any, subjectOverride?: string): Promise<vo
     to: lead.email,
     subject,
     text: textLines.join("\n"),
-    html: buildReceiptHtml(lead),
+    html: addDocumentEmailHeader(EMAIL_BRAND, buildReceiptHtml(lead)),
   });
-}
-
-// Branded e-mail wrapper for the proforma: a personal message, the proforma
-// PNG shown inline (same design as on the site), and a short "your preferences"
-// call to action. Falls back to the server-rendered sheet when no PNG was sent.
-function buildProformaEmailHtml(p: any, hasPng: boolean, first: string, no: string, totalStr: string): string {
-  const logoUrl = Deno.env.get("LOGO_URL") || EMAIL_LOGO;
-  const waText = encodeURIComponent(`Bonjour INOV, je souhaite confirmer ma proforma${no ? ` n° ${no}` : ""}.`);
-  const body = hasPng
-    ? `<img src="cid:proforma-png" alt="Facture proforma${no ? ` n° ${escH(no)}` : ""}" width="640" style="display:block;width:100%;max-width:640px;height:auto;border:1px solid #e5e5e5;border-radius:6px;">`
-    : buildProformaHtml(p).replace(/^[\s\S]*?<body[^>]*>/i, "").replace(/<\/body>[\s\S]*$/i, "");
-  const pref = (t: string) => `<li style="margin:0 0 6px;">${t}</li>`;
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Votre facture proforma${no ? ` ${escH(no)}` : ""}</title></head>
-<body style="margin:0;padding:24px 12px;background:#f4f4f4;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
-  <table role="presentation" width="680" cellpadding="0" cellspacing="0" style="background:#fff;max-width:680px;width:100%;border-radius:10px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.10);">
-    <tr><td style="height:5px;background:#F7931E;line-height:5px;font-size:0;">&nbsp;</td></tr>
-    <tr><td style="padding:32px 36px 8px;">
-      ${logoUrl ? `<img src="${escH(logoUrl)}" alt="INOV Digital Services" height="48" style="height:48px;width:auto;max-width:200px;border:0;display:block;">` : `<div style="font-size:22px;font-weight:900;">INOV <span style="color:#F7931E;">Digital Services</span></div>`}
-    </td></tr>
-    <tr><td style="padding:16px 36px 4px;font-size:15px;line-height:1.7;">
-      <p style="margin:0 0 12px;font-size:20px;font-weight:800;">${first ? `Bonjour ${escH(first)},` : "Bonjour,"}</p>
-      <p style="margin:0 0 12px;">Merci pour votre intérêt pour nos services. Voici votre <strong>facture proforma${no ? ` n° ${escH(no)}` : ""}</strong>${totalStr ? `, d'un montant de <strong>${escH(totalStr)}</strong>` : ""}. Elle est jointe à cet e-mail en <strong>image PNG</strong>, à conserver ou à partager facilement.</p>
-    </td></tr>
-    <tr><td style="padding:8px 36px 20px;">${body}</td></tr>
-    <tr><td style="padding:0 36px 8px;font-size:14.5px;line-height:1.7;">
-      <p style="margin:0 0 8px;font-weight:800;">Dites-nous vos préférences</p>
-      <p style="margin:0 0 8px;color:#444;">Pour finaliser votre projet exactement comme vous le souhaitez, répondez simplement à cet e-mail en nous indiquant :</p>
-      <ul style="margin:0 0 14px;padding-left:20px;color:#444;">
-        ${pref("la formule choisie (Essentiel, Standard ou Premium) ou les ajustements souhaités ;")}
-        ${pref("vos délais idéaux et toute contrainte particulière ;")}
-        ${pref("votre moyen de paiement préféré pour l'acompte de 70 %.")}
-      </ul>
-      <p style="margin:0 0 6px;color:#666;font-size:13px;">Cette proforma est valable 15 jours et ne constitue pas un reçu de paiement.</p>
-    </td></tr>
-    <tr><td align="center" style="padding:12px 36px 8px;">
-      <a href="https://wa.me/50936255920?text=${waText}" style="display:inline-block;background:#111;color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:13px 28px;border-radius:999px;">Confirmer sur WhatsApp</a>
-    </td></tr>
-    <tr><td style="padding:20px 36px 32px;font-size:13.5px;line-height:1.7;color:#444;">
-      À très vite,<br><strong style="color:#111;">L'équipe INOV Digital Services</strong><br>
-      @inov_digital_services &nbsp;·&nbsp; (+509) 3625-5920
-    </td></tr>
-  </table>
-  </td></tr></table>
-</body></html>`;
 }
 
 // Emails the client the proforma they requested (PNG rendered on the site, sent
@@ -943,7 +899,7 @@ async function sendProformaEmail(p: any): Promise<void> {
   const pngAttachments = png
     ? [{ filename: fileName, contentType: "image/png", encoding: "base64" as const, content: png }]
     : undefined;
-  const html = buildProformaEmailHtml(p, !!png, first, no, totalStr);
+  const html = buildProformaEmailHtml(EMAIL_BRAND, { hasPng: !!png, first, no, totalStr, documentHtml: png ? undefined : buildProformaHtml(p) });
   const subject = String(p.subject ?? "").trim() || `Votre facture proforma${no ? ` n° ${no}` : ""}, ${displayName}`;
   await sendMail({
     to: p.email,
@@ -962,7 +918,7 @@ async function sendProformaEmail(p: any): Promise<void> {
         to: notifyTo,
         subject: `Nouvelle demande de proforma, ${p.name || p.email}${totalStr ? ` (${totalStr})` : ""}`,
         text: `Client : ${p.name || "-"}\nE-mail : ${p.email}\nWhatsApp : ${p.phone || "-"}\nProforma : ${no || "-"}\nTotal : ${totalStr || "-"}\nLangue : ${p.lang || "-"}\nRégion : ${p.region || "-"}`,
-        html: buildProformaHtml(p),
+        html: addDocumentEmailHeader(EMAIL_BRAND, buildProformaHtml(p)),
         attachments: pngAttachments,
       });
     } catch (_) { /* team copy is best-effort */ }
@@ -994,7 +950,7 @@ async function sendDeliveryEmail(p: any): Promise<void> {
     to: p.email,
     subject,
     text: textLines.join("\n"),
-    html: p.html,
+    html: addDocumentEmailHeader(EMAIL_BRAND, p.html),
   });
   const notifyTo = ADMIN_EMAILS[0];
   if (notifyTo) {
@@ -1003,7 +959,7 @@ async function sendDeliveryEmail(p: any): Promise<void> {
         to: notifyTo,
         subject: `Bon de livraison envoyé, ${p.name || p.email}`,
         text: `Bon de livraison${no ? ` n° ${no}` : ""} envoyé à ${p.email}.`,
-        html: p.html,
+        html: addDocumentEmailHeader(EMAIL_BRAND, p.html),
       });
     } catch (_) { /* team copy is best-effort */ }
   }
@@ -1095,13 +1051,18 @@ app.post(`${P}/leads`, async (c) => {
     ].filter(Boolean);
     sendMail({
       to: notifyTo,
-      subject: `🎯 Nouveau lead, ${lead.name || lead.email || "sans nom"} (${lead.source})`,
+      subject: `Nouvelle demande · ${str(lead.meta?.brief?.serviceName, 100).replace(/[\r\n]/g, " ") || lead.source} · ${lead.name || lead.email || "Sans nom"}`.replace(/[\r\n]/g, " "),
       text: `${lines.join("\n")}${waLink ? `\n\nRépondre sur WhatsApp : ${waLink}` : ""}`,
-      html:
-        `<p><strong>Nouveau lead reçu</strong></p>` +
-        `<ul>${lines.filter((l) => !l.startsWith("\n")).map((l) => `<li>${escH(l)}</li>`).join("")}</ul>` +
-        (lead.message ? `<p><strong>Message :</strong></p><blockquote>${escH(lead.message)}</blockquote>` : "") +
-        (waLink ? `<p><a href="${escH(waLink)}">Répondre sur WhatsApp →</a></p>` : ""),
+      html: notificationEmail({
+        title: "Nouvelle demande", preview: lead.meta?.brief?.serviceName || lead.source,
+        details: [
+          ["Service ou source", lead.meta?.brief?.serviceName || lead.source],
+          ["Client", lead.name], ["E-mail", lead.email], ["Téléphone", lead.phone],
+          ...(lead.total != null ? [["Total", fmtMoney(lead.total, lead.currency)] as [string, string]] : []),
+        ],
+        paragraphs: lead.message ? [lead.message] : [],
+        action: waLink ? { label: "Répondre sur WhatsApp", href: waLink } : { label: "Ouvrir l’administration", href: `${SITE_URL}/admin` },
+      }),
     }).catch(() => { /* notification is best-effort */ });
   }
 
@@ -1661,33 +1622,6 @@ function followUpText(l: any, attempt: number): string {
     .join("\n");
 }
 
-function buildFollowUpHtml(l: any, attempt: number): string {
-  const first = escH(String(l.name ?? "").trim().split(/\s+/)[0] || "");
-  const ht = String(l.lang ?? "").toLowerCase() === "ht";
-  const hello = first ? (ht ? `Bonjou ${first},` : `Bonjour ${first},`) : (ht ? "Bonjou," : "Bonjour,");
-  const displayName = escH(Deno.env.get("BUSINESS_NAME") ?? "INOV Digital Services");
-  const totalStr =
-    typeof l.total === "number" ? escH(`${l.total.toLocaleString("fr-FR")} ${l.currency ?? ""}`.trim()) : "";
-  const waDigits = WHATSAPP_HUMAN.replace(/[^\d]/g, "");
-  const waMsg = encodeURIComponent(
-    `Bonjour, je reviens vers vous au sujet de mon devis${l.meta?.proformaNo ? ` (${l.meta.proformaNo})` : ""}.`,
-  );
-  const intro =
-    attempt <= 1
-      ? (ht ? "Nou tounen vin jwenn ou konsènan devis ou te mande a. Eske ou te gen tan gade li?" : "Nous revenons vers vous au sujet du devis que vous nous avez demandé. Avez-vous eu le temps d'y jeter un œil ?")
-      : (ht ? "Sa se dènye ti rapèl nou sou devis ou a. Si moman an pa ideyal, di nou senpleman." : "Nous nous permettons une dernière relance au sujet de votre devis. Si le moment n'est pas idéal, dites-le-nous simplement.");
-  const title = ht ? "Pwojè ou toujou ap tann ou" : "Votre projet est toujours prêt";
-  const eyebrow = attempt <= 1 ? (ht ? "DEVIS INOV" : "DEVIS INOV") : (ht ? "DÈNYE RAPÈL" : "DERNIÈRE RELANCE");
-  const amount = totalStr ? (ht ? `Pou rapèl, devis ou a se <strong>${totalStr}</strong>.` : `Pour rappel, votre devis s'élève à <strong>${totalStr}</strong>.`) : "";
-  const closing = ht ? "Pou avanse oswa poze yon kesyon, reponn e-mail sa a oswa ekri nou dirèkteman sou WhatsApp." : "Pour avancer ou poser une question, répondez simplement à cet e-mail, ou écrivez-nous directement sur WhatsApp.";
-  const cta = ht ? "Reponn sou WhatsApp" : "Répondre sur WhatsApp";
-  const signoff = ht ? "Na wè talè," : "À très vite,";
-  const team = ht ? `Ekip ${displayName} la` : `L'équipe ${displayName}`;
-  const foot = ht ? `Ou resevwa e-mail sa a paske ou te mande yon devis nan men ${displayName}. Si ou pa vle lòt rapèl, reponn senpleman « STOP ».` : `Vous recevez cet e-mail car vous avez demandé un devis à ${displayName}. Si vous ne souhaitez plus être relancé, répondez simplement « STOP ».`;
-  return `<!doctype html><html lang="${ht ? "ht" : "fr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${escH(displayName)}, ${escH(title)}</title></head>
-<body style="margin:0;padding:0;background:#f2f0ed;font-family:Arial,sans-serif;color:#171717;"><div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escH(title)}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f0ed;padding:28px 12px;"><tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#fff;"><tr><td style="background:#171717;padding:25px 32px 23px;border-bottom:4px solid #f7601b;"><img src="${EMAIL_LOGO}" alt="${displayName}" height="36" style="height:36px;width:auto;max-width:200px;border:0;display:block;"></td></tr><tr><td style="padding:30px 32px 10px;"><div style="font-size:11px;font-weight:700;letter-spacing:1.5px;color:#c24400;text-transform:uppercase;margin-bottom:18px;">${eyebrow}</div><div style="font-size:30px;line-height:1.18;font-weight:800;letter-spacing:-.5px;color:#171717;margin-bottom:20px;">${title}</div><p style="font-size:16px;line-height:1.7;color:#4a4a58;margin:0 0 13px;">${hello}</p><p style="font-size:15px;line-height:1.7;color:#4a4a58;margin:0 0 16px;">${intro}</p>${amount ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff4ed;border-left:3px solid #f7601b;margin:0 0 17px;"><tr><td style="padding:13px 16px;font-size:14px;line-height:1.55;color:#553426;">${amount}</td></tr></table>` : ""}<p style="font-size:15px;line-height:1.7;color:#4a4a58;margin:0 0 22px;">${closing}</p><table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 24px;"><tr><td style="background:#b83a0c;border-radius:8px;"><a href="https://wa.me/${waDigits}?text=${waMsg}" style="display:inline-block;padding:14px 20px;color:#fff;font-weight:700;font-size:14px;text-decoration:none;">${cta} &rarr;</a></td></tr></table><p style="font-size:13px;color:#555;line-height:1.6;margin:0 0 4px;">${signoff}</p><p style="font-size:13px;color:#171717;font-weight:700;margin:0 0 18px;">${team}</p></td></tr><tr><td style="background:#fafafa;border-top:1px solid #e6e3e0;padding:18px 32px 24px;text-align:center;font-size:11px;line-height:1.6;color:#888;">${foot}</td></tr></table></td></tr></table></body></html>`;
-}
-
 async function sendFollowUpEmail(l: any, attempt: number): Promise<void> {
   const displayName = Deno.env.get("BUSINESS_NAME") ?? "INOV Digital Services";
   const first = String(l.name ?? "").trim().split(/\s+/)[0] || "";
@@ -1699,7 +1633,7 @@ async function sendFollowUpEmail(l: any, attempt: number): Promise<void> {
     to: l.email,
     subject,
     text: followUpText(l, attempt),
-    html: buildFollowUpHtml(l, attempt),
+    html: buildFollowUpHtml(EMAIL_BRAND, WHATSAPP_HUMAN, l, attempt),
   });
 }
 
@@ -2050,9 +1984,9 @@ app.post(`${P}/webhook/whatsapp`, async (c) => {
         try {
           await sendMail({
             to: notifyTo,
-            subject: `💬 Réponse WhatsApp de ${contact}`,
+            subject: `Réponse WhatsApp de ${contact}`.replace(/[\r\n]/g, " "),
             text: `Message reçu de ${contact} (+${from}):\n\n${text}\n\nRépondez directement sur WhatsApp : https://wa.me/${from}`,
-            html: `<p><strong>Message WhatsApp reçu</strong></p><p><strong>De :</strong> ${escH(contact)} (+${escH(from)})</p><p><strong>Message :</strong></p><blockquote>${escH(text)}</blockquote><p><a href="https://wa.me/${encodeURIComponent(from)}">Répondre sur WhatsApp →</a></p>`,
+            html: notificationEmail({ title: "Message WhatsApp reçu", details: [["De", `${contact} (+${from})`]], paragraphs: [text], action: { label: "Répondre sur WhatsApp", href: `https://wa.me/${encodeURIComponent(from)}` } }),
           });
         } catch (_) { /* notification is best-effort */ }
       }
@@ -2243,7 +2177,7 @@ async function notifyAdminSocial(subject: string, body: string): Promise<void> {
   const to = ADMIN_EMAILS[0];
   if (!to) return;
   try {
-    await sendMail({ to, subject, text: body, html: `<p>${body.replace(/\n/g, "<br>")}</p>` });
+    await sendMail({ to, subject, text: body, html: notificationEmail({ title: subject, paragraphs: [body] }) });
   } catch (_) { /* best-effort */ }
 }
 
@@ -2446,7 +2380,7 @@ app.post(`${P}/formations/enroll`, async (c) => {
         to: notifyTo,
         subject: `Nouvelle inscription formation, ${f.title}`,
         text: `Formation : ${f.title} (${f.free ? "gratuite" : "payante"})\nNom : ${name}\nE-mail : ${email}\nWhatsApp : ${b.phone || "-"}\nMessage : ${b.message || "-"}`,
-        html: `<p><strong>Nouvelle inscription, ${escH(f.title)}</strong></p><p>Nom : ${escH(name)}<br>E-mail : ${escH(email)}<br>WhatsApp : ${escH(b.phone || "-")}</p>`,
+        html: notificationEmail({ title: "Nouvelle inscription", details: [["Formation", f.title], ["Nom", name], ["E-mail", email], ["WhatsApp", lead.phone]], paragraphs: lead.message ? [lead.message] : [] }),
       });
     } catch (_) { /* best-effort */ }
   }
@@ -2594,7 +2528,7 @@ app.post(`${P}/collaborateurs`, async (c) => {
         to: notifyTo,
         subject: `Nouvelle candidature collaborateur, ${clean.name} (${clean.profession})`,
         text: `Nom : ${clean.name}\nMétier : ${clean.profession}\nService : ${clean.service}\nTarif : ${clean.price || "-"}\nVille : ${clean.city || "-"}\nWhatsApp : ${clean.whatsapp || clean.phone || "-"}\nE-mail : ${clean.email || "-"}\n\nÀ valider dans l'espace admin → Collaborateurs.`,
-        html: `<p><strong>Nouvelle candidature collaborateur</strong></p><p>${escH(clean.name)}, ${escH(clean.profession)}<br>Service : ${escH(clean.service)}<br>Tarif : ${escH(clean.price || "-")}</p><p>À valider dans l'espace admin → Collaborateurs.</p>`,
+        html: notificationEmail({ title: "Nouvelle candidature collaborateur", details: [["Nom", clean.name], ["Métier", clean.profession], ["Service", clean.service], ["Tarif", clean.price], ["Ville", clean.city], ["WhatsApp", clean.whatsapp || clean.phone], ["E-mail", clean.email]], action: { label: "Ouvrir l’administration", href: `${SITE_URL}/admin` } }),
       });
     } catch (_) { /* best-effort */ }
   }
@@ -3100,6 +3034,6 @@ app.get(`${P}/tiktok/publish-status/:id`, async (c) => {
   }
 });
 
-registerFreelanceRoutes(app, P, { db: admin, requireAdmin, sendMail });
+registerFreelanceRoutes(app, P, { db: admin, requireAdmin, sendMail, emailBrand: EMAIL_BRAND });
 registerSiteContentRoutes(app, P, { db: admin, kv, requireAdmin, newId, safeName });
 Deno.serve(app.fetch);

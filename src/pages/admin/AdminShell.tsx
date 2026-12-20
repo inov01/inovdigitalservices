@@ -33,6 +33,7 @@ import { StepUpModal } from "./auth"
 import { LeadsTab, PaymentsTab, ReviewsTab, DocumentsTab } from "./tabs/commercial"
 import { FormationTab, CollaborateursTab, PricingTab, ServicesTab, PortfolioTab, BlogTab } from "./tabs/contenu"
 import { NewsletterTab, CampaignsTab, LinksTab, RemindersEmailTab } from "./tabs/marketing"
+import EmailPreviews from "./EmailPreviews"
 import { SocialRepliesTab } from "./tabs/social"
 import { ProceduresTab, AssistantTab, RemindersTab, EventualitesTab } from "./tabs/outils"
 import { SettingsTab } from "./tabs/systeme"
@@ -257,6 +258,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
             {tab === "newsletter" && <NewsletterTab subs={subs} loading={loading} onChange={refresh} />}
             {tab === "campaigns" && <CampaignsTab subs={subs} adminEmail={email} />}
             {tab === "reminder-emails" && <RemindersEmailTab adminEmail={email} />}
+            {tab === "email-previews" && <EmailPreviews />}
             {tab === "cv" && <ProfilTab />}
             {tab === "settings" && <SettingsTab />}
           </main>

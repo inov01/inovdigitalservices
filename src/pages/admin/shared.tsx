@@ -27,11 +27,12 @@ import { useSettings } from "../../context/AppSettings"
 import logoDark from "../../imports/logo_pour_fond_noir.webp"
 import logoLight from "../../imports/logo.webp"
 import { siteOrigin } from "../../lib/site"
+import { emailHeaderCell, emailLogoUrl, renderEmail } from "../../../supabase/functions/make-server-df4bb120/emailTemplates"
 
 // Public site + stable logo assets for branding e-mails. Follows the live site address,
 // and never uses localhost or an editor preview in outgoing links.
 const SITE_URL = siteOrigin()
-const EMAIL_LOGO_DARK = `${SITE_URL}/email-logo-dark.webp`
+const EMAIL_LOGO_DARK = emailLogoUrl(SITE_URL, "dark")
 const NL_LANGS: { code: string; label: string }[] = [
   { code: "all", label: "Toutes les langues" },
   { code: "fr", label: "Français" }, { code: "en", label: "English" },
@@ -908,11 +909,9 @@ function buildNewsletterHtml(args: { subject: string; intro: string; articles: N
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(intro).slice(0, 120)}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:24px 12px;">
     <tr><td align="center">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;">
         <!-- Header -->
-        <tr><td style="background:#111;border-radius:14px 14px 0 0;padding:26px;text-align:center;">
-          <img src="${esc(EMAIL_LOGO_DARK)}" alt="INOV Digital Services" height="40" style="height:40px;width:auto;display:inline-block;" />
-        </td></tr>
+        <tr>${emailHeaderCell({ siteUrl: SITE_URL })}</tr>
         <!-- Body -->
         <tr><td style="background:#fff;padding:30px 32px 8px;">
           <div style="font-size:15.5px;line-height:1.7;color:#333;margin-bottom:26px;">${introHtml}</div>
@@ -972,9 +971,12 @@ function buildReminderEmailHtml({ kind, lang, firstName, detail, actionUrl }: Re
   }[kind]
   const name = firstName.trim() || (ht ? "zanmi" : "bonjour")
   const greeting = ht ? `Bonjou ${name},` : `Bonjour ${name},`
-  const detailBlock = detail.trim() ? `<tr><td style="padding:0 32px 22px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff4ed;border-left:3px solid #f7601b;"><tr><td style="padding:14px 16px;font-size:14px;line-height:1.55;color:#553426;">${esc(detail.trim()).replace(/\n/g, "<br>")}</td></tr></table></td></tr>` : ""
-  const safeUrl = esc(actionUrl.trim() || SITE_URL)
-  const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(copy.subject)}</title></head><body style="margin:0;padding:0;background:#f2f0ed;font-family:Arial,sans-serif;"><div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(copy.title)}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f0ed;padding:28px 12px;"><tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#ffffff;"><tr><td style="background:#171717;padding:25px 32px 23px;border-bottom:4px solid #f7601b;"><img src="${esc(EMAIL_LOGO_DARK)}" alt="INOV Digital Services" height="36" style="height:36px;width:auto;display:block;"></td></tr><tr><td style="padding:30px 32px 12px;"><div style="font-size:11px;font-weight:700;letter-spacing:1.5px;color:#c24400;text-transform:uppercase;margin-bottom:18px;">${copy.eyebrow}</div><div style="font-size:30px;line-height:1.18;font-weight:800;color:#171717;letter-spacing:-.5px;margin-bottom:20px;">${copy.title}</div><div style="font-size:16px;line-height:1.7;color:#4a4a58;margin-bottom:17px;">${greeting}</div><div style="font-size:15px;line-height:1.7;color:#4a4a58;padding-bottom:6px;">${copy.body}</div></td></tr>${detailBlock}<tr><td style="padding:4px 32px 34px;"><a href="${safeUrl}" style="display:inline-block;background:#b83a0c;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:14px 20px;border-radius:8px;">${copy.action} &rarr;</a></td></tr><tr><td style="background:#fafafa;border-top:1px solid #e6e3e0;padding:22px 32px 28px;text-align:center;"><div style="font-size:12.5px;line-height:1.7;color:#77727a;"><strong style="color:#171717;">INOV Digital Services</strong><br>Design · Branding · Web · Formations<br><a href="${esc(SITE_URL)}" style="color:#c24400;text-decoration:none;">inovdigitalservices.com</a> &nbsp;·&nbsp; (+509) 3625-5920</div></td></tr></table></td></tr></table></body></html>`
+  const html = renderEmail({ siteUrl: SITE_URL }, {
+    lang, title: copy.title, label: copy.eyebrow, preview: copy.body,
+    paragraphs: [greeting, copy.body],
+    details: detail.trim() ? [[ht ? "Detay" : "Détails", detail.trim()]] : [],
+    action: { label: copy.action, href: actionUrl.trim() || SITE_URL },
+  })
   return { subject: copy.subject, html }
 }
 
