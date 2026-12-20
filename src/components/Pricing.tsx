@@ -14,7 +14,19 @@ import { computeQuote } from "../lib/quoteMath"
 import { watchPortfolioServices } from "../lib/portfolioQuote"
 import { buildProformaSheet, escHtml } from "../lib/proformaSheet"
 import ServiceConfigurator from "./ServiceConfigurator"
+import PricingVisual from "./PricingVisual"
 import logo from "../imports/logo.webp"
+
+const VISUAL_LABELS: Record<Lang, [string, string]> = {
+  fr: ["Exemple", "Maquette"],
+  en: ["Example", "Mockup"],
+  es: ["Ejemplo", "Maqueta"],
+  ht: ["Egzanp", "Modèl"],
+  pt: ["Exemplo", "Maquete"],
+  it: ["Esempio", "Mockup"],
+  de: ["Beispiel", "Entwurf"],
+  ar: ["مثال", "نموذج"],
+}
 
 // Tier labels live here (local, like CookieConsent) so the same service can be
 // offered at three chosen levels without touching the 8 translation files.
@@ -1313,24 +1325,25 @@ function ServiceRow({ s, name, desc, idx, updateQty, fmt, tier, onTier, tl, onCo
   const isShort = !!s.projectUrl && s.projectUrl.includes("/shorts/")
   const [playing, setPlaying] = useState(false)
   const [showImg, setShowImg] = useState(false)
+  const [exampleLabel, maquetteLabel] = VISUAL_LABELS[lang]
   return (
     <div
       className={`tarifs-row ${s.qty > 0 ? "selected" : ""}`}
       style={{ marginBottom: 6 }}
     >
-      {/* Stepper, hidden for quote-only services */}
-      {s.quoteOnly ? (
-        <div style={{ flexShrink: 0, width: 80 }} />
-      ) : (
-      <div className="qty-stepper" onClick={(e) => e.stopPropagation()}>
-        <button className="qty-btn" aria-label={`− ${name}`} onClick={(e) => updateQty(idx, -1, e)}>−</button>
-        <span className="qty-val" aria-live="polite">{s.qty}</span>
-        <button className="qty-btn" aria-label={`+ ${name}`} onClick={(e) => updateQty(idx, 1, e)}>+</button>
+      <div className="flex min-w-0 flex-col items-center gap-3 self-start">
+        <PricingVisual service={s} exampleLabel={exampleLabel} maquetteLabel={maquetteLabel} />
+        {!s.quoteOnly && (
+          <div className="qty-stepper" onClick={(e) => e.stopPropagation()}>
+            <button className="qty-btn" aria-label={`− ${name}`} onClick={(e) => updateQty(idx, -1, e)}>−</button>
+            <span className="qty-val" aria-live="polite">{s.qty}</span>
+            <button className="qty-btn" aria-label={`+ ${name}`} onClick={(e) => updateQty(idx, 1, e)}>+</button>
+          </div>
+        )}
       </div>
-      )}
 
       {/* Name + desc */}
-      <div>
+      <div className="min-w-0">
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 15, fontWeight: 700, color: "var(--ds-text)" }}>{name}</span>
           {s.featured && (
@@ -1435,9 +1448,7 @@ function ServiceRow({ s, name, desc, idx, updateQty, fmt, tier, onTier, tl, onCo
             </button>
             <div style={{ display: "grid", gridTemplateRows: showImg ? "1fr" : "0fr", transition: "grid-template-rows 0.35s ease" }}>
               <div style={{ overflow: "hidden" }}>
-                <div style={{ marginTop: 10, width: "100%", maxWidth: 280, borderRadius: "var(--r-md)", overflow: "hidden", border: "1px solid #EEE", lineHeight: 0, boxShadow: "0 8px 24px rgba(0,0,0,0.1)" }}>
-                  <img src={s.exampleImg} alt={`${name}, ${t.services.seeExample}`} loading="lazy" style={{ width: "100%", height: "auto", display: "block", objectFit: "contain" }} />
-                </div>
+                {showImg && <div className="mt-2.5"><PricingVisual service={s} exampleLabel={exampleLabel} maquetteLabel={maquetteLabel} enlarged /></div>}
               </div>
             </div>
           </div>
