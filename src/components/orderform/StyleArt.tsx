@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from "react"
+import { DESIGN_STYLE_ART } from "./DesignStyleArt"
 
 // Video style thumbnails use distinct palettes and framing, like six sample shots.
 const VIDEO_SHOTS: Readonly<Partial<Record<string, ReactNode>>> = {
@@ -79,6 +80,15 @@ function hash(text: string) {
 
 export default function StyleArt({ seed }: { seed: string }) {
   const gradientId = useId()
+  const design = DESIGN_STYLE_ART[seed]
+  if (design) {
+    return (
+      <svg viewBox="0 0 240 160" className="block size-full" aria-hidden="true">
+        <rect width="240" height="160" fill={design.background} />
+        {design.scene}
+      </svg>
+    )
+  }
   const shot = VIDEO_SHOTS[seed]
   if (shot) {
     return <svg viewBox="0 0 240 160" className="block size-full" aria-hidden="true">{shot}</svg>
