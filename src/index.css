@@ -2,6 +2,21 @@
    external Google Fonts network request. Family names carry the "Variable" suffix. */
 @import 'tailwindcss';
 
+@keyframes brief-paper-fold {
+  0%, 52% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translate(4px, -3px) rotate(-14deg) scale(.48, .7); }
+}
+@keyframes brief-plane-send {
+  0% { opacity: 0; transform: translate(-8px, 10px) scale(.92); }
+  32% { opacity: 1; }
+  70% { transform: translate(4px, -4px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes brief-check-in {
+  from { opacity: 0; transform: scale(.7); }
+  to { opacity: 1; transform: none; }
+}
+
 :root {
   --header-h: 64px;
   /* Fluid horizontal gutter shared by every section wrapper (mobile → tablet → PC) */

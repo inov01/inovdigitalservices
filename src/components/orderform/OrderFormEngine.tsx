@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Link } from "react-router"
-import { ArrowLeft, ArrowRight, CheckCircle2, CircleHelp, Lightbulb, Paperclip, Plus, Send, X } from "lucide-react"
+import { ArrowLeft, ArrowRight, CircleHelp, Lightbulb, Paperclip, Plus, Send, X } from "lucide-react"
 import { useSettings } from "../../context/AppSettings"
 import { api, type BriefAttachment } from "../../lib/api"
 import { supabase } from "../../lib/supabaseClient"
@@ -78,6 +78,7 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
   }, [answers, q.id, draftKey, done])
 
   useEffect(() => { heading.current?.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); setError(""); setHelpOpen(false); setIdeasOpen(false); setLinkDraft("") }, [q.id])
+  useEffect(() => { if (done) heading.current?.focus({ preventScroll: true }) }, [done])
 
   const set = (id: string, v: Answer) => setAnswers((p) => ({ ...p, [id]: v }))
   function toggle(id: string, value: string, max?: number) {
@@ -166,8 +167,8 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
     return (
       <Shell>
         <div style={{ textAlign: "center", padding: "40px 8px" }}>
-          <CheckCircle2 size={48} color="var(--ds-accent-text)" aria-hidden="true" />
-          <h1 style={{ ...font, fontWeight: 800, fontSize: 28, margin: "16px 0 10px", color: "var(--ds-text)" }}>Votre demande est envoyée</h1>
+          <BriefArtwork scene="sent" />
+          <h1 ref={heading} tabIndex={-1} style={{ ...font, fontWeight: 800, fontSize: 28, margin: "16px 0 10px", color: "var(--ds-text)" }}>Votre demande est envoyée</h1>
           <p style={{ ...font, color: "var(--ds-text-sec)", lineHeight: 1.6 }}>L’équipe INOV va lire vos réponses et vous recontacter pour discuter des livrables et du délai. Aucun paiement n’a été effectué.</p>
           <Link to="/" className="btn-orange" style={{ display: "inline-flex", marginTop: 24 }}>Retour au site</Link>
         </div>
@@ -215,10 +216,13 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
         {helpOpen && q.help && <p role="note" style={{ ...font, margin: 0, padding: 12, borderRadius: 12, background: "var(--ds-bg-sec)", fontSize: 14, lineHeight: 1.55, color: "var(--ds-text)" }}>{q.help}</p>}
 
         {q.type === "intro" && (
-          <div className="grid gap-3 text-[var(--ds-text-sec)]">
-            <p>{guide.value}</p>
-            <p><strong className="text-[var(--ds-text)]">Comment on travaille :</strong> {guide.delivery}</p>
-            <p className="text-sm">Pas besoin de connaître les termes du design. Il y a {essentials} questions essentielles (votre contact compris), soit environ 2 minutes, puis un temps facultatif pour affiner. À chaque question, « Je ne sais pas » est une réponse acceptée.</p>
+          <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_9rem]">
+            <BriefArtwork scene="welcome" />
+            <div className="grid gap-3 text-[var(--ds-text-sec)] sm:col-start-1 sm:row-start-1">
+              <p>{guide.value}</p>
+              <p><strong className="text-[var(--ds-text)]">Comment on travaille :</strong> {guide.delivery}</p>
+              <p className="text-sm">Pas besoin de connaître les termes du design. Il y a {essentials} questions essentielles (votre contact compris), soit environ 2 minutes, puis un temps facultatif pour affiner. À chaque question, « Je ne sais pas » est une réponse acceptée.</p>
+            </div>
           </div>
         )}
 
@@ -344,6 +348,61 @@ export default function OrderFormEngine({ service, param, quickAvailable }: { se
         )}
       </div>
     </Shell>
+  )
+}
+
+function BriefArtwork({ scene }: { scene: "welcome" | "sent" }) {
+  const welcome = scene === "welcome"
+  return (
+    <svg
+      viewBox="0 0 160 160"
+      width="160"
+      height="160"
+      aria-hidden="true"
+      className={`mx-auto block size-32 ${welcome ? "sm:col-start-2 sm:row-start-1 sm:size-36" : "sm:size-40"}`}
+    >
+      <rect x="1" y="1" width="158" height="158" rx="25" fill="#1b1918" stroke="#45352d" />
+      {welcome ? (
+        <>
+          <ellipse cx="80" cy="122" rx="52" ry="10" fill="#110f0e" />
+          <g transform="rotate(-12 67 75)">
+            <rect x="31" y="37" width="71" height="81" rx="6" fill="#8c6350" />
+            <rect x="31" y="33" width="71" height="80" rx="6" fill="#ffe5ce" />
+            <path d="M43 49h45M43 99h37" stroke="#c8a38b" strokeWidth="2" strokeLinecap="round" />
+            <path d="M50 84 64 57l19 27H50Z" fill="none" stroke="#6e3726" strokeWidth="2" strokeLinejoin="round" />
+            <circle cx="74" cy="73" r="12" fill="none" stroke="#b54e26" strokeWidth="1.5" />
+          </g>
+          <g transform="rotate(16 103 93)">
+            <rect x="83" y="79" width="49" height="25" rx="4" fill="#f7d7bf" />
+            <rect x="87" y="83" width="12" height="16" rx="1.5" fill="var(--ds-accent)" />
+            <rect x="101" y="83" width="12" height="16" rx="1.5" fill="#aa533b" />
+            <rect x="115" y="83" width="12" height="16" rx="1.5" fill="#58312b" />
+          </g>
+          <g transform="rotate(35 111 55)">
+            <path d="M107 27h8v52l-4 9-4-9Z" fill="var(--ds-accent)" />
+            <path d="M107 79h8l-4 9Z" fill="#ffe5ce" />
+            <path d="m109 84 2 4 2-4Z" fill="#312521" />
+            <path d="M107 32v-5a4 4 0 0 1 8 0v5Z" fill="#ffbd93" />
+          </g>
+        </>
+      ) : (
+        <>
+          <g className="opacity-0 motion-safe:animate-[brief-paper-fold_550ms_ease-in-out_both]" style={{ transformOrigin: "80px 80px" }}>
+            <path d="M54 48h35l17 17v47H54Z" fill="#ffe5ce" stroke="#ffbd93" strokeWidth="2" strokeLinejoin="round" />
+            <path d="M89 48v17h17M65 78h29M65 89h22" fill="none" stroke="#8c6350" strokeWidth="2" strokeLinecap="round" />
+          </g>
+          <g className="motion-safe:animate-[brief-plane-send_950ms_cubic-bezier(.2,.7,.3,1)_450ms_both]">
+            <path d="M32 74 119 41 100 111 75 92 59 108 61 88Z" fill="#ffb48a" stroke="#ffe5ce" strokeWidth="2" strokeLinejoin="round" />
+            <path d="m61 88 58-47-44 51-16 16Z" fill="#b54e26" />
+            <path d="m75 92 44-51-19 70Z" fill="var(--ds-accent)" />
+          </g>
+          <g className="motion-safe:animate-[brief-check-in_350ms_ease-out_1400ms_both]" style={{ transformOrigin: "115px 117px" }}>
+            <circle cx="115" cy="117" r="16" fill="#ffe5ce" stroke="#1b1918" strokeWidth="3" />
+            <path d="m108 117 5 5 9-10" fill="none" stroke="#74331d" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        </>
+      )}
+    </svg>
   )
 }
 
