@@ -8,6 +8,7 @@ import { useSettings } from "../context/AppSettings"
 import { renderRich } from "../i18n/renderRich"
 
 import rosie from "../imports/Rosie_Cocktail.webp"
+import rosieLabel from "../imports/Cocktail_Rosie.webp"
 import missMister from "../imports/1-1_jpg.webp"
 import sdi from "../imports/4-1.webp"
 import oxeBeerWings from "../imports/2-2_jpg.webp"
@@ -28,6 +29,7 @@ const SHOWCASE = [
   { id: "physio", client: "PhysioHaiti", image: physioBirthdayMassage },
   { id: "moni-k-boutik", client: "Moni-K Boutik", image: moniKBoutikProducts },
   { id: "ralines-cosmetics", client: "Raline's Cosmetics", image: ralinesLogo },
+  { id: "rosie", client: "Rosie Cocktail", image: rosieLabel },
 ] as const
 
 const COPY = {
@@ -51,6 +53,17 @@ const CAPTIONS = {
   de: ["Ein Produktvisual, das ein Getränk in Szene setzt.", "Ein elegantes Veranstaltungsplakat für einen Wettbewerb.", "Ein visuelles Erscheinungsbild auf einem Firmenschild.", "Ein appetitlicher Flyer für ein Bier-und-Chicken-Wings-Angebot.", "Eine Markenübersicht mit Logo, Farben und Typografie.", "Ein Motiv zur Bewerbung von Sprachkursen.", "Ein festlicher Flyer mit vier Massagepaketen zum Geburtstag.", "Ein Produktmotiv, das Kafelakou, Manbayiti und Chokolakay in natürlicher Umgebung zeigt.", "Ein flammenförmiges Monogramm für eine Kosmetikmarke."],
   ar: ["تصميم منتج يُبرز مشروباً.", "ملصق فعالية أنيق لمسابقة.", "هوية بصرية مطبقة على لافتة.", "منشور ترويجي شهي لعرض البيرة وأجنحة الدجاج.", "لوحة هوية بصرية تجمع الشعار والألوان والخطوط.", "تصميم للترويج لدورات اللغة.", "منشور احتفالي يعرض أربع باقات تدليك لأعياد الميلاد.", "تصميم يعرض منتجات Kafelakou وManbayiti وChokolakay في أجواء طبيعية.", "شعار يصوغ حرف R على هيئة لهب لعلامة مستحضرات تجميل."],
 } as const
+
+const ROSIE_LABEL_CAPTION: Record<keyof typeof CAPTIONS, string> = {
+  fr: "Une étiquette fruitée pour le cocktail Grenadia Melon.",
+  en: "A fruit-inspired label for the Grenadia Melon cocktail.",
+  es: "Una etiqueta de inspiración frutal para el cóctel Grenadia Melon.",
+  ht: "Yon etikèt ki mete fwi yo an valè pou koktèl Grenadia Melon an.",
+  pt: "Um rótulo com inspiração nas frutas para o coquetel Grenadia Melon.",
+  it: "Un’etichetta ispirata alla frutta per il cocktail Grenadia Melon.",
+  de: "Ein fruchtiges Etikett für den Grenadia-Melon-Cocktail.",
+  ar: "ملصق مستوحى من الفاكهة لكوكتيل Grenadia Melon.",
+}
 
 // Animated count-up for the hero stat numbers. Eases from 0 to `end` on mount;
 // jumps straight to the value when the user prefers reduced motion.
@@ -168,7 +181,9 @@ function HeroShowcase({ isMobile, reduced }: { isMobile: boolean; reduced: boole
         <Link to={`/portfolio/${SHOWCASE[principal].id}`} onFocus={() => setPaused(true)} className="justify-self-center font-bold text-[var(--ds-text)] underline decoration-[var(--ds-accent)] underline-offset-4">
           {SHOWCASE[principal].client}
         </Link>
-        <p className="m-0 min-h-10 text-sm text-[var(--ds-text-sec)]">{CAPTIONS[lang][principal]}</p>
+        <p className="m-0 min-h-10 text-sm text-[var(--ds-text-sec)]">
+          {SHOWCASE[principal].image === rosieLabel ? ROSIE_LABEL_CAPTION[lang] : CAPTIONS[lang][principal]}
+        </p>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-1" dir="ltr">
         {SHOWCASE.map(({ image, client }, i) => (
