@@ -1,0 +1,26 @@
+name: Apply Supabase migrations
+
+# Manual only. "check" lists what is missing; "apply" runs the missing files.
+# Uses the same repository secrets as the edge function deployment.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = report only, apply = run missing migrations"
+        type: choice
+        options: [check, apply]
+        default: check
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+      MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/apply-supabase-migrations.mjs
