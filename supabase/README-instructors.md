@@ -3,7 +3,7 @@
 ## Ce lot contient
 
 - Invitation depuis **Admin → Collaborateurs → Comptes freelance**, sur la fiche d’un collaborateur approuvé. L’invitation apparaît dans **Compte → Mon espace collaborateur**. Faire prévenir les invités manuellement pour le pilote.
-- Candidature privée, décisions depuis le bloc **Formateurs**, et acceptation d’un contrat versionné après approbation. Il n’y a volontairement aucun contrat prépublié. Le taux de mission freelance et le parrainage n’ont pas changé.
+- Candidature privée propre au formateur (sujet, domaine, niveaux, formats, langues, expérience d’enseignement, plus des questions facultatives : public, durée, production, démarrage, plan, exemple, message), validée côté base par `submit_instructor_application_v2` (migration `20261213090000_instructor_application_details.sql`, test `tests/instructor_application_v2.sql`). Le lien d’exemple est facultatif. Les décisions se prennent depuis le bloc **Formateurs**, et acceptation d’un contrat versionné après approbation. Il n’y a volontairement aucun contrat prépublié. Le taux de mission freelance et le parrainage n’ont pas changé.
 - Base privée pour les commandes Pay’m et le calcul d’une part formateur, par défaut **85 %**. Le taux est fixé lorsque la commande est créée, selon `formation > formateur > défaut`. L’arrondi s’effectue à l’unité monétaire minimale, une seule fois. Le montant, la devise et la base sont figés avec le taux. Le solde contractuel d’INOV est de 15 % à ce taux, avant ses propres coûts selon la base qui sera validée. Les achats ne sont pas activés.
 - Pas de studio, paiement, remboursement, e-mails automatiques de formateur, vidéo privée ni versement branchés dans ce lot.
 

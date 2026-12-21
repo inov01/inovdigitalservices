@@ -1,11 +1,13 @@
 import { useEffect, useState, type FormEvent } from "react"
 import { freelanceAdmin, FREELANCE_STATUS, type FreelanceStatus } from "../../lib/freelance"
 import { btn, input } from "./shared"
+import { describeApplication } from "../../lib/instructorApplication"
 
 const labels = { invited: "Invité", ...FREELANCE_STATUS }
 type Status = keyof typeof labels
 type Profile = {
   user_id: string; status: Status; topic: string | null; experience: string | null; example_url: string | null
+  details: Record<string, unknown> | null
   freelance_profiles: { display_name: string } | null
 }
 type Data = {
@@ -98,6 +100,13 @@ export default function InstructorAdmin({ invitationRevision }: { invitationRevi
             <h3 className="font-bold">{profile.freelance_profiles?.display_name ?? "Collaborateur"}</h3>
             {profile.topic && <p>Sujet : {profile.topic}</p>}
             {profile.experience && <p>Expérience : {profile.experience}</p>}
+            {describeApplication(profile.details).length > 0 && (
+              <dl className="m-0 grid gap-1">
+                {describeApplication(profile.details).map(([label, value]) => (
+                  <div key={label}><dt className="inline font-semibold">{label} : </dt><dd className="m-0 inline whitespace-pre-wrap">{value}</dd></div>
+                ))}
+              </dl>
+            )}
             {profile.example_url?.startsWith("https://") && <a className="underline" href={profile.example_url} target="_blank" rel="noopener noreferrer">Consulter l’exemple</a>}
             {decisions[profile.status].length > 0 && <form className="grid gap-2" onSubmit={(e) => review(e, profile)}>
               <label className="grid gap-1">Note interne<input name="note" style={input} maxLength={1000} /></label>

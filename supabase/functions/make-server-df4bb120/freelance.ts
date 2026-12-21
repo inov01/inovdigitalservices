@@ -65,7 +65,7 @@ export function registerFreelanceRoutes(app: Hono, prefix: string, { db, require
     }
     const [settings, profiles] = await Promise.all([
       db.from("instructor_settings").select("default_rate_bps,active_terms_version").single(),
-      db.from("instructor_profiles").select("user_id,status,topic,experience,example_url,freelance_profiles(display_name)")
+      db.from("instructor_profiles").select("user_id,status,topic,experience,example_url,details,freelance_profiles(display_name)")
         .eq("status", status).order("updated_at", { ascending: false }).order("user_id").range(page * 20, page * 20 + 20),
     ]);
     if (settings.error || profiles.error) return failed(c, (settings.error || profiles.error)!);
