@@ -9,7 +9,7 @@ type Account = {
 
 const field = "w-full rounded-lg border border-[var(--ds-border)] bg-[var(--ds-bg)] p-2"
 
-export default function InstructorAccount() {
+export default function InstructorAccount({ standalone = false }: { standalone?: boolean }) {
   const [account, setAccount] = useState<Account | null>(null)
   const [revision, setRevision] = useState(0)
   const [busy, setBusy] = useState(false)
@@ -55,7 +55,7 @@ export default function InstructorAccount() {
   if (!account) return null
   const { status, terms } = account
   return (
-    <div className="mt-5 grid gap-3 border-t border-[var(--ds-border)] pt-5">
+    <div className={standalone ? "grid gap-3" : "mt-5 grid gap-3 border-t border-[var(--ds-border)] pt-5"}>
       <h3 className="font-extrabold">Mon espace formateur</h3>
       <p className="text-sm">Statut : <strong>{status === "invited" ? "Invité à candidater" : FREELANCE_STATUS[status]}</strong></p>
       {status === "invited" && (

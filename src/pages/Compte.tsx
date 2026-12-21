@@ -1,5 +1,5 @@
-import { useEffect, useState, useCallback } from "react"
-import { Link } from "react-router"
+import { useEffect, useRef, useState, useCallback } from "react"
+import { Link, useSearchParams } from "react-router"
 import type { Session } from "@supabase/supabase-js"
 import {
   ArrowLeft, LogOut, Copy, Check, Gift, Users, Package,
@@ -14,7 +14,12 @@ import {
 } from "../lib/accounts"
 import { albums, workPoster } from "../data/portfolio"
 import SmartImage from "../components/SmartImage"
+import StudentCourses from "../components/StudentCourses"
 import FreelanceAccountStatus from "../components/FreelanceAccountStatus"
+import InstructorAccount from "../components/InstructorAccount"
+import SpacesHub, { useSpaceStatuses } from "../components/account/SpacesHub"
+import { HUB_COPY } from "../components/account/spacesCopy"
+import { resolveSpace, SPACE_PARAM, type SpaceKey } from "../lib/accountSpaces"
 
 type Copy = {
   back: string
@@ -404,9 +409,15 @@ export default function Compte() {
   const { lang } = useSettings()
   const c = COPY[lang] ?? COPY.fr
   const x = EXTRA[lang] ?? EXTRA.fr
+  const hub = HUB_COPY[lang] ?? HUB_COPY.fr
 
   const [session, setSession] = useState<Session | null>(null)
   const [ready, setReady] = useState(false)
+  const statuses = useSpaceStatuses(session?.user.id)
+  const [params, setParams] = useSearchParams()
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  const space = resolveSpace(params.get("espace"), statuses)
+  const openSpace = (key: SpaceKey | null) => setParams(key ? { espace: SPACE_PARAM[key] } : {})
 
   // Auth form
   const [mode, setMode] = useState<"login" | "signup" | "reset">("login")
@@ -478,6 +489,13 @@ export default function Compte() {
     if (session) loadData()
     else { setProfile(null); setOrders([]); setReferrals([]); setStats(null) }
   }, [session, loadData])
+
+  // Move to the top and focus the page heading whenever the visitor changes space.
+  useEffect(() => {
+    if (!session) return
+    window.scrollTo({ top: 0 })
+    headingRef.current?.focus({ preventScroll: true })
+  }, [space, session])
 
   async function submitAuth(e: React.FormEvent) {
     e.preventDefault()
@@ -670,7 +688,7 @@ export default function Compte() {
             <span className="section-tag"><span className="dot-pulse" />{c.title}</span>
           </div>
           <h1 className="section-title" style={{ marginBottom: 10 }}>{c.title}</h1>
-          <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 15.5, color: "var(--ds-text-sec)", lineHeight: 1.65 }}>{c.sub}</p>
+          <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 15.5, color: "var(--ds-text-sec)", lineHeight: 1.65 }}>{hub.tagline}</p>
         </div>
 
         <div className="glass" style={{ padding: 32, borderRadius: "var(--r-xl)" }}>
@@ -777,25 +795,41 @@ export default function Compte() {
     </div>
   )
 
-  return shell(
-    <>
-      {/* Header row */}
-      <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16, flexWrap: "wrap", marginBottom: 32 }}>
-        <div>
-          <h1 className="section-title" style={{ marginBottom: 6 }}>{c.hi}, {displayName}</h1>
-          <p style={{ fontFamily: "'Outfit', sans-serif", fontSize: 15, color: "var(--ds-text-sec)" }}>{c.sub}</p>
-        </div>
-        <button onClick={() => supabase.auth.signOut()} style={{
-          display: "inline-flex", alignItems: "center", gap: 7, padding: "10px 16px", borderRadius: "var(--r-md)",
-          border: "1px solid var(--ds-border)", background: "var(--ds-bg-card)", cursor: "pointer",
-          fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 600, color: "var(--ds-text-sec)",
-        }}>
-          <LogOut size={16} /> {c.logout}
-        </button>
-      </div>
+  const ordersKnown = !dataBusy && (!!profile || profileErr)
+  const panels: Record<SpaceKey, React.ReactNode> = {
+    client: <>
+      {/* Orders */}
+      <section style={{ marginBottom: 28 }}>
+        <h2 style={{ fontFamily: "'Outfit', sans-serif", fontSize: 18, fontWeight: 800, color: "var(--ds-text)", marginBottom: 14 }}>{c.ordersTitle}</h2>
+        {dataBusy && orders.length === 0 ? (
+          <div className="card" style={{ padding: 22, display: "flex", alignItems: "center", gap: 10, color: "var(--ds-text-sec)", fontFamily: "'Outfit', sans-serif", fontSize: 14 }}>
+            <Loader2 size={16} className="spin" /> {c.loading}
+          </div>
+        ) : orders.length === 0 ? (
+          <div className="card" style={{ padding: 28, textAlign: "center", color: "var(--ds-text-faint)", fontFamily: "'Outfit', sans-serif", fontSize: 14, lineHeight: 1.6 }}>{c.ordersEmpty}</div>
+        ) : (
+          <div className="card" style={{ padding: 0, overflow: "hidden" }}>
+            {orders.map((o, i) => (
+              <div key={o.id} style={{
+                display: "grid", gridTemplateColumns: "1fr auto auto", gap: 14, alignItems: "center",
+                padding: "16px 20px", borderTop: i === 0 ? "none" : "1px solid var(--ds-border)",
+              }}>
+                <div>
+                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14.5, fontWeight: 600, color: "var(--ds-text)", textTransform: "capitalize" }}>{o.source}</div>
+                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12.5, color: "var(--ds-text-faint)" }}>{fmtDate(o.createdAt, lang)}</div>
+                </div>
+                {statusBadge(o.status, lang)}
+                <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 14, fontWeight: 700, color: "var(--ds-text)", whiteSpace: "nowrap", textAlign: "end" }}>
+                  {o.total != null ? `${o.total.toLocaleString(lang)}${o.currency ? " " + o.currency : ""}` : "-"}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
 
-      <FreelanceAccountStatus key={`freelance-${session.user.id}`} />
-
+    </>,
+    ambassador: <>
       {/* Referral zone, always visible so the client can find and copy their
           link at any time, with no "activation" step required. */}
       {profile ? (
@@ -946,36 +980,6 @@ export default function Compte() {
         )}
       </section>
 
-      {/* Orders */}
-      <section style={{ marginBottom: 28 }}>
-        <h2 style={{ fontFamily: "'Outfit', sans-serif", fontSize: 18, fontWeight: 800, color: "var(--ds-text)", marginBottom: 14 }}>{c.ordersTitle}</h2>
-        {dataBusy && orders.length === 0 ? (
-          <div className="card" style={{ padding: 22, display: "flex", alignItems: "center", gap: 10, color: "var(--ds-text-sec)", fontFamily: "'Outfit', sans-serif", fontSize: 14 }}>
-            <Loader2 size={16} className="spin" /> {c.loading}
-          </div>
-        ) : orders.length === 0 ? (
-          <div className="card" style={{ padding: 28, textAlign: "center", color: "var(--ds-text-faint)", fontFamily: "'Outfit', sans-serif", fontSize: 14, lineHeight: 1.6 }}>{c.ordersEmpty}</div>
-        ) : (
-          <div className="card" style={{ padding: 0, overflow: "hidden" }}>
-            {orders.map((o, i) => (
-              <div key={o.id} style={{
-                display: "grid", gridTemplateColumns: "1fr auto auto", gap: 14, alignItems: "center",
-                padding: "16px 20px", borderTop: i === 0 ? "none" : "1px solid var(--ds-border)",
-              }}>
-                <div>
-                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14.5, fontWeight: 600, color: "var(--ds-text)", textTransform: "capitalize" }}>{o.source}</div>
-                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 12.5, color: "var(--ds-text-faint)" }}>{fmtDate(o.createdAt, lang)}</div>
-                </div>
-                {statusBadge(o.status, lang)}
-                <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 14, fontWeight: 700, color: "var(--ds-text)", whiteSpace: "nowrap", textAlign: "end" }}>
-                  {o.total != null ? `${o.total.toLocaleString(lang)}${o.currency ? " " + o.currency : ""}` : "-"}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
-
       {/* Referrals */}
       {profile && (
         <section>
@@ -1002,6 +1006,45 @@ export default function Compte() {
             </div>
           )}
         </section>
+      )}
+    </>,
+    collaborator: <FreelanceAccountStatus key={`freelance-${session.user.id}`} withInstructor={false} />,
+    student: <StudentCourses key={session.user.id} lang={lang} />,
+    instructor: <section className="card mb-7 p-5 sm:p-7"><InstructorAccount standalone /></section>,
+  }
+
+  return shell(
+    <>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap", marginBottom: 28 }}>
+        {space ? (
+          <button type="button" onClick={() => openSpace(null)} style={{
+            display: "inline-flex", alignItems: "center", gap: 8, minHeight: 44, padding: "0 4px", border: "none", background: "none", cursor: "pointer",
+            fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 700, color: "var(--ds-accent-text)",
+          }}>
+            <ArrowLeft size={16} aria-hidden="true" /> {hub.back}
+          </button>
+        ) : (
+          <span className="section-tag"><span className="dot-pulse" />{c.title}</span>
+        )}
+        <button onClick={() => supabase.auth.signOut()} style={{
+          display: "inline-flex", alignItems: "center", gap: 7, minHeight: 44, padding: "0 16px", borderRadius: "var(--r-md)",
+          border: "1px solid var(--ds-border)", background: "var(--ds-bg-card)", cursor: "pointer",
+          fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 600, color: "var(--ds-text-sec)",
+        }}>
+          <LogOut size={16} /> {c.logout}
+        </button>
+      </div>
+
+      {space ? (
+        <>
+          <h1 ref={headingRef} tabIndex={-1} className="section-title" style={{ marginBottom: 24, outline: "none" }}>{hub[space].name}</h1>
+          {panels[space]}
+        </>
+      ) : (
+        <SpacesHub
+          lang={lang} name={displayName} statuses={statuses} headingRef={headingRef}
+          orderCount={ordersKnown ? orders.length : undefined} onOpen={openSpace}
+        />
       )}
     </>,
   )
