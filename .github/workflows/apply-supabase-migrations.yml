@@ -1,14 +1,15 @@
 name: Apply Supabase migrations
 
-# Manual only. "check" lists what is missing; "apply" runs the missing files.
+# Manual only. "check" lists what is missing; "apply" runs the missing files;
+# "test" runs the rolled-back SQL tests of applied migrations.
 # Uses the same repository secrets as the edge function deployment.
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = report only, apply = run missing migrations"
+        description: "check = report only, apply = run missing migrations, test = run SQL tests"
         type: choice
-        options: [check, apply]
+        options: [check, apply, test]
         default: check
 
 jobs:

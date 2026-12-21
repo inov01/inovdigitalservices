@@ -5,6 +5,7 @@
 //
 //   MODE=check  only reports what would be applied (default)
 //   MODE=apply  applies the missing files in order
+//   MODE=test   runs the self-cleaning SQL tests (fixtures are rolled back)
 //
 // Needs SUPABASE_ACCESS_TOKEN and SUPABASE_PROJECT_ID. Nothing secret is printed.
 import { readFile } from "node:fs/promises"
@@ -12,10 +13,16 @@ import { readFile } from "node:fs/promises"
 const { SUPABASE_ACCESS_TOKEN: token, SUPABASE_PROJECT_ID: project, MODE = "check" } = process.env
 if (!token || !project) throw new Error("SUPABASE_ACCESS_TOKEN and SUPABASE_PROJECT_ID are required")
 
+const table = (name) => `to_regclass('${name}') is not null`
 const MIGRATIONS = [
-  { file: "20261212100000_learning_accounts.sql", marker: "learning.courses" },
-  { file: "20261212110000_freelance_accounts.sql", marker: "public.freelance_profiles" },
-  { file: "20261212120000_instructor_pilot.sql", marker: "public.instructor_profiles" },
+  { file: "20261212100000_learning_accounts.sql", applied: table("learning.courses") },
+  { file: "20261212110000_freelance_accounts.sql", applied: table("public.freelance_profiles") },
+  { file: "20261212120000_instructor_pilot.sql", applied: table("public.instructor_profiles") },
+  {
+    file: "20261213090000_instructor_application_details.sql",
+    applied: `exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'instructor_profiles' and column_name = 'details')`,
+    test: "instructor_application_v2.sql",
+  },
 ]
 
 async function query(sql) {
@@ -30,13 +37,27 @@ async function query(sql) {
 }
 
 let failed = false
-for (const { file, marker } of MIGRATIONS) {
-  const [{ present }] = await query(`select to_regclass('${marker}') is not null as present`)
+if (MODE === "test") {
+  for (const { file, applied, test } of MIGRATIONS.filter((m) => m.test)) {
+    const [{ present }] = await query(`select ${applied} as present`)
+    if (!present) { console.log(`TEST SKIPPED    ${test} (${file} is not applied)`); failed = true; continue }
+    try {
+      await query(await readFile(new URL(`../supabase/tests/${test}`, import.meta.url), "utf8"))
+      console.log(`test passed      ${test}`)
+    } catch (error) {
+      console.error(`TEST FAILED      ${test}\n${error.message}`)
+      failed = true
+    }
+  }
+  process.exit(failed ? 1 : 0)
+}
+for (const { file, applied } of MIGRATIONS) {
+  const [{ present }] = await query(`select ${applied} as present`)
   if (present) { console.log(`already applied  ${file}`); continue }
   if (MODE !== "apply") { console.log(`would apply      ${file}`); continue }
   try {
     await query(await readFile(new URL(`../supabase/migrations/${file}`, import.meta.url), "utf8"))
-    const [{ present: ok }] = await query(`select to_regclass('${marker}') is not null as present`)
+    const [{ present: ok }] = await query(`select ${applied} as present`)
     console.log(ok ? `applied          ${file}` : `NOT VERIFIED    ${file}`)
     if (!ok) failed = true
   } catch (error) {
