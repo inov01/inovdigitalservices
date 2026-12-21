@@ -23,6 +23,7 @@ import { useAdminAuth } from "../../../hooks/useAdminAuth"
 import { useSessionTimeout, ADMIN_SESSION_POLICY } from "../../../hooks/useSessionTimeout"
 import { supabase } from "../../../lib/supabaseClient"
 import { siteOrigin } from "../../../lib/site"
+import { formationShareLinks, MEMBERSHIP_LINKS, type ShareLink } from "../../../lib/shareLinks"
 import { adminApi, api, type Lead, type LeadItem, type Subscriber, type SiteSettings, type Campaign, type AdminService, type AdminWork, type AdminAlbum, type AdminBlog, type AssistantMessage, type Testimonial, type Formation, type Collaborateur, type Eventualite, type EventualiteInput, type FollowUpPreview } from "../../../lib/api"
 import { useSettings } from "../../../context/AppSettings"
 import logoDark from "../../../imports/logo_pour_fond_noir.webp"
@@ -336,7 +337,7 @@ function CampaignsTab({ subs, adminEmail }: { subs: Subscriber[]; adminEmail: st
 
 const SITE_BASE = siteOrigin()
 
-type LinkItem = { label: string; path: string; hint?: string }
+type LinkItem = ShareLink
 
 const PAGE_LINKS: LinkItem[] = [
   { label: "Accueil", path: "/", hint: "Page d'accueil complète" },
@@ -374,7 +375,7 @@ const BRIEF_LINKS: LinkItem[] = [
   { label: "Brief, Autre projet", path: "/brief/other", hint: "Besoin sur mesure" },
 ]
 
-function LinkRow({ label, path, hint }: LinkItem) {
+function LinkRow({ label, path, hint, message }: LinkItem) {
   const [copied, setCopied] = useState(false)
   const url = SITE_BASE + path
 
@@ -385,7 +386,7 @@ function LinkRow({ label, path, hint }: LinkItem) {
     } catch { /* clipboard blocked, the field is still selectable below */ }
   }
   // Friendly, company-branded message so the client instantly knows the sender.
-  const waText = `Bonjour ! Voici le lien vers « ${label} » sur INOV Digital Services :\n${url}`
+  const waText = `${message ?? `Bonjour ! Voici le lien vers « ${label} » sur INOV Digital Services :`}\n${url}`
   const waHref = `https://wa.me/?text=${encodeURIComponent(waText)}`
 
   return (
@@ -417,6 +418,33 @@ function LinkRow({ label, path, hint }: LinkItem) {
 // interface language, ?region=/?currency= pin the pricing to that country so the
 // visitor lands already in their language and local prices, no auto-detection.
 const LINK_DESTINATIONS: LinkItem[] = [...PAGE_LINKS, ...BRIEF_LINKS]
+
+function FormationLinks() {
+  const [formations, setFormations] = useState<Formation[] | null>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    let active = true
+    adminApi.listFormations()
+      .then((r) => { if (active) setFormations(r.formations) })
+      .catch(() => { if (active) setFailed(true) })
+    return () => { active = false }
+  }, [])
+  const links = formations ? formationShareLinks(formations) : []
+  return (
+    <div style={{ ...card, padding: 0, overflow: "hidden" }}>
+      <div style={{ padding: "16px 16px 4px" }}>
+        <h2 style={{ margin: 0, fontSize: 18, fontWeight: 800, fontFamily: "var(--font-space), sans-serif" }}>Inscriptions aux formations</h2>
+        <p style={{ margin: "6px 0 8px", fontSize: 13, color: "var(--ds-text-muted)", lineHeight: 1.5 }}>
+          Un lien par formation : la page présente le cours et contient le formulaire de candidature de l’étudiant. Les inscriptions arrivent dans « Formations ».
+        </p>
+      </div>
+      {failed && <p role="alert" style={{ margin: 0, padding: "12px 16px", fontSize: 13 }}>Impossible de charger les formations. Rechargez la page pour réessayer.</p>}
+      {!failed && !formations && <p role="status" style={{ margin: 0, padding: "12px 16px", fontSize: 13 }}>Chargement des formations…</p>}
+      {formations && links.length === 0 && <p style={{ margin: 0, padding: "12px 16px", fontSize: 13 }}>Aucune formation pour l’instant. Créez-en une dans l’onglet « Formations ».</p>}
+      {links.map((l) => <LinkRow key={l.path} {...l} />)}
+    </div>
+  )
+}
 
 function LangCountryLinks() {
   const [dest, setDest] = useState("/")
@@ -526,6 +554,18 @@ function LinksTab() {
         </div>
         {PAGE_LINKS.map((l) => <LinkRow key={l.path} {...l} />)}
       </div>
+
+      <div style={{ ...card, padding: 0, overflow: "hidden" }}>
+        <div style={{ padding: "16px 16px 4px" }}>
+          <h2 style={{ margin: 0, fontSize: 18, fontWeight: 800, fontFamily: "var(--font-space), sans-serif" }}>Candidatures et espaces</h2>
+          <p style={{ margin: "6px 0 8px", fontSize: 13, color: "var(--ds-text-muted)", lineHeight: 1.5 }}>
+            Partagez le lien qui correspond au profil recherché. Les candidatures collaborateur et formateur sont examinées dans « Collaborateurs ».
+          </p>
+        </div>
+        {MEMBERSHIP_LINKS.map((l) => <LinkRow key={l.path} {...l} />)}
+      </div>
+
+      <FormationLinks />
 
       <LangCountryLinks />
 
