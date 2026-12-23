@@ -99,9 +99,10 @@ function HeroShowcase({ isMobile, reduced }: { isMobile: boolean; reduced: boole
     return () => clearInterval(timer)
   }, [reduced, paused, interacting])
 
-  const cardW = isMobile ? 188 : 256
-  const sideX = isMobile ? 110 : 152
-  const height = isMobile ? 280 : 410
+  // A little smaller on phones: the carousel now sits above the main button.
+  const cardW = isMobile ? 176 : 256
+  const sideX = isMobile ? 104 : 152
+  const height = isMobile ? 252 : 410
 
   const total = SHOWCASE.length
 
@@ -329,11 +330,18 @@ export default function Hero() {
               lineHeight: 1.7,
               color: "var(--ds-text-sec)",
               maxWidth: 540,
-              marginBottom: isMobile ? 30 : 40,
+              marginBottom: isMobile ? 20 : 40,
             }}
           >
             {subtitle}
           </p>
+
+          {/* Phones: the moving projects come first, right above the main button. */}
+          {isMobile && (
+            <div className={anim("hero-slide-in-delay2")} style={{ marginBottom: 28 }}>
+              <HeroShowcase isMobile reduced={reduced} />
+            </div>
+          )}
 
           {/* Actions */}
           <div
@@ -384,7 +392,7 @@ export default function Hero() {
 
         </div>
 
-        <HeroShowcase isMobile={isMobile} reduced={reduced} />
+        {!isMobile && <HeroShowcase isMobile={false} reduced={reduced} />}
       </div>
     </section>
   )
